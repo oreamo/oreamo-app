@@ -84,10 +84,11 @@ export function ActionGrid({
   };
 
   return (
-    <Card>
+    <Card grow>
       <DataGrid<Action>
         gridId="action-grid"
         title={translate(TRANSLATION_KEY.authority.label.ACTION)}
+        grow
         readonly={doesNotHaveWriteAction}
         rowData={rowData}
         columnDefs={[

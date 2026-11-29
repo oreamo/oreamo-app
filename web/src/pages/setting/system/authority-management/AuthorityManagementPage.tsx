@@ -49,17 +49,23 @@ export function AuthorityManagementPage() {
         onSearch={handleRoleSearchValueChange}
         onRefresh={handleRoleRefresh}
       />
-      <RoleGrid
-        rowData={rolesPageInfo?.list}
-        pageInfo={rolesPageInfo}
-        onRoleSelected={handleRoleSelected}
-        onPaginationChange={handleRolePageChange}
-      />
-      <ActionGrid
-        rowData={actionsPageInfo?.list}
-        pageInfo={actionsPageInfo}
-        onPaginationChange={handleActionPageChange}
-      />
+      <PageLayout.Row grow>
+        <PageLayout.Column>
+          <RoleGrid
+            rowData={rolesPageInfo?.list}
+            pageInfo={rolesPageInfo}
+            onRoleSelected={handleRoleSelected}
+            onPaginationChange={handleRolePageChange}
+          />
+        </PageLayout.Column>
+        <PageLayout.Column>
+          <ActionGrid
+            rowData={actionsPageInfo?.list}
+            pageInfo={actionsPageInfo}
+            onPaginationChange={handleActionPageChange}
+          />
+        </PageLayout.Column>
+      </PageLayout.Row>
     </PageLayout>
   );
 }

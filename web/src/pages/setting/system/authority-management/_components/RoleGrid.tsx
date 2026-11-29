@@ -93,12 +93,12 @@ export function RoleGrid({
   };
 
   return (
-    <Card>
+    <Card grow>
       <DataGrid<Role>
         gridId="role-grid"
         childGridIds={["action-grid"]}
         title={translate(TRANSLATION_KEY.authority.label.ROLE)}
-        visibleRowCount={5}
+        grow
         readonly={doesNotHaveWriteAction}
         rowData={rowData}
         columnDefs={[
