@@ -32,6 +32,9 @@ public class MenuUpdate extends OperationAuthor {
     @Size(max = 50, message = TranslationKey.Menu.Label.ICON_NAME)
     private String iconName;
 
+    @Schema(description = "Action Code")
+    private String actionCode;
+
     @Schema(description = "Data Status", example = "ENABLED")
     @NotNull(message = TranslationKey.Common.Label.DATA_STATUS)
     private String dataStatus;

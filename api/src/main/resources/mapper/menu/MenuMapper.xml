@@ -12,6 +12,7 @@
              , M.PARENT_MENU_ID
              , M.SORT_ORDER
              , M.ICON_NAME
+             , M.ACTION_CODE
              , M.DATA_STATUS
              , M.CREATED_BY
              , M.CREATED_AT
@@ -53,6 +54,7 @@
              , M.PARENT_MENU_ID
              , M.SORT_ORDER
              , M.ICON_NAME
+             , M.ACTION_CODE
              , M.DATA_STATUS
              , M.CREATED_BY
              , M.CREATED_AT
@@ -79,9 +81,9 @@
                  , M.SORT_ORDER
                  , M.ICON_NAME
               FROM TB_MENU M
-             WHERE M.MENU_ID IN
-            <foreach item="menuId" collection="menuIds" open="(" separator="," close=")">
-                #{menuId}
+             WHERE M.ACTION_CODE IN
+            <foreach item="actionCode" collection="actionCodes" open="(" separator="," close=")">
+                #{actionCode}
             </foreach>
                AND M.DATA_STATUS = 'ENABLED'
 
@@ -119,6 +121,7 @@
           , PARENT_MENU_ID
           , SORT_ORDER
           , ICON_NAME
+          , ACTION_CODE
           , DATA_STATUS
           , CREATED_BY
           , UPDATED_BY
@@ -130,6 +133,7 @@
           , #{parentMenuId}
           , #{sortOrder}
           , #{iconName}
+          , NULLIF(#{actionCode}, '')
           , #{dataStatus}
           , #{author}
           , #{author}
@@ -141,6 +145,7 @@
         UPDATE TB_MENU
            SET MENU_NAME   = #{menuName}
              , ICON_NAME   = #{iconName}
+             , ACTION_CODE = NULLIF(#{actionCode}, '')
              , DATA_STATUS = #{dataStatus}
              , UPDATED_BY  = #{author}
              , UPDATED_AT  = NOW()

@@ -51,6 +51,9 @@ public class MenuSave extends OperationAuthor {
     @Size(max = 50, message = TranslationKey.Menu.Label.ICON_NAME)
     private String iconName;
 
+    @Schema(description = "Action Code")
+    private String actionCode;
+
     @Schema(description = "Data Status")
     @NotBlank(message = TranslationKey.Common.Label.DATA_STATUS)
     private String dataStatus;

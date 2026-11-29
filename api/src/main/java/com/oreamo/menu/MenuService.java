@@ -46,15 +46,15 @@ public class MenuService {
 
     @Transactional(readOnly = true)
     public List<MenuTreeNode> getMenuTree(String roleCode) {
-        List<String> readableMenuIds = actionService.getRoleActions(ActionsSearch.ofEnabledRoleCode(roleCode)).stream()
-                .filter(RoleAction::isReadable)
-                .map(RoleAction::getMenuId)
-                .toList();
-        if (CollectionUtils.isEmpty(readableMenuIds)) {
+        List<String> grantedActionCodes =
+                actionService.getRoleActions(ActionsSearch.ofEnabledRoleCode(roleCode)).stream()
+                        .map(RoleAction::getActionCode)
+                        .toList();
+        if (CollectionUtils.isEmpty(grantedActionCodes)) {
             return List.of();
         }
 
-        List<MenuTreeNode> menus = menuRepository.selectMenuTreeNodes(readableMenuIds);
+        List<MenuTreeNode> menus = menuRepository.selectMenuTreeNodes(grantedActionCodes);
 
         Map<String, MenuTreeNode> map = menus.stream().collect(Collectors.toMap(MenuTreeNode::getMenuId, menu -> menu));
 

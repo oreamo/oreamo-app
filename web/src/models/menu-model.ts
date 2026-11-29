@@ -8,6 +8,7 @@ export interface Menu extends DataRecord {
   parentMenuId?: string;
   sortOrder: number;
   iconName?: string;
+  actionCode?: string;
 }
 
 export interface MenuTreeNode {
@@ -34,6 +35,7 @@ export interface MenuSave {
   parentMenuId?: string;
   sortOrder: number;
   iconName?: string;
+  actionCode?: string;
   dataStatus: string;
 }
 
@@ -41,6 +43,7 @@ export interface MenuUpdate {
   menuId: string;
   menuName: string;
   iconName?: string;
+  actionCode?: string;
   dataStatus: string;
 }
 

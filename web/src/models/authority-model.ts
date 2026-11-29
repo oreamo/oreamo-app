@@ -7,7 +7,6 @@ export interface Role extends DataRecord {
 }
 
 export interface RoleAction {
-  menuId: string;
   actionCode: string;
 }
 

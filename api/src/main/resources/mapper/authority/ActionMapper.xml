@@ -31,22 +31,18 @@
     <select id="selectRoleActions"
             parameterType="com.oreamo.authority.model.ActionsSearch"
             resultType="com.oreamo.authority.model.RoleAction">
-        SELECT RA.MENU_ID
-             , RA.ACTION_CODE
+        SELECT RA.ACTION_CODE
           FROM TB_ROLE_ACTION RA
          INNER JOIN TB_ROLE R
                  ON RA.ROLE_CODE = R.ROLE_CODE
          INNER JOIN TB_ACTION A
                  ON RA.ACTION_CODE = A.ACTION_CODE
-         INNER JOIN TB_MENU M
-                 ON RA.MENU_ID = M.MENU_ID
          WHERE RA.ROLE_CODE = #{roleCode}
         <if test="dataStatus != null and dataStatus != ''">
            AND R.DATA_STATUS = #{dataStatus}
            AND A.DATA_STATUS = #{dataStatus}
-           AND M.DATA_STATUS = #{dataStatus}
         </if>
-         ORDER BY M.SORT_ORDER, A.SORT_ORDER
+         ORDER BY A.SORT_ORDER
     </select>
 
     <select id="selectAction"

@@ -47,8 +47,8 @@ public class AuthorizeAspect {
 
         List<RoleAction> roleActions = actionService.getRoleActions(ActionsSearch.ofEnabledRoleCode(roleCode));
 
-        boolean isNotAuthorized = roleActions.stream()
-                .noneMatch(roleAction -> roleAction.isGranted(authorize.menuId(), authorize.actionCode()));
+        boolean isNotAuthorized =
+                roleActions.stream().noneMatch(roleAction -> roleAction.isGranted(authorize.action()));
         if (isNotAuthorized) {
             throw new AccessDeniedException(AUTHORIZATION_FAILURE_MESSAGE);
         }

@@ -30,7 +30,7 @@ public class MenuController {
 
     @Operation(summary = "Get Menus")
     @GetMapping
-    @Authorize(menuId = MenuId.MENU_MANAGEMENT, actionCode = ActionCode.READ)
+    @Authorize(action = ActionCode.MENU_READ)
     public RestResponse<PageResponse<Menu>> getMenus(@Valid @ModelAttribute MenusSearch menusSearch) {
         Page<Menu> pagedMenus = menuService.getMenus(menusSearch);
         return RestResponse.ofSuccess(PageResponse.ofPage(pagedMenus));
@@ -38,7 +38,7 @@ public class MenuController {
 
     @Operation(summary = "Get Menu")
     @GetMapping("/{menuId}")
-    @Authorize(menuId = MenuId.MENU_MANAGEMENT, actionCode = ActionCode.READ)
+    @Authorize(action = ActionCode.MENU_READ)
     public RestResponse<Menu> getMenu(@ModelAttribute MenuSearch menuSearch) {
         Menu foundMenu = menuService.getMenu(menuSearch);
         return RestResponse.ofSuccess(foundMenu);
@@ -52,7 +52,7 @@ public class MenuController {
 
     @Operation(summary = "Post Menu")
     @PostMapping
-    @Authorize(menuId = MenuId.MENU_MANAGEMENT, actionCode = ActionCode.WRITE)
+    @Authorize(action = ActionCode.MENU_WRITE)
     public RestResponse<Menu> postMenu(@Valid @RequestBody MenuSave menuSave) {
         Menu createdMenu = menuService.saveMenu(menuSave);
         return RestResponse.ofSuccess(createdMenu);
@@ -60,7 +60,7 @@ public class MenuController {
 
     @Operation(summary = "Put Menu")
     @PutMapping("/{menuId}")
-    @Authorize(menuId = MenuId.MENU_MANAGEMENT, actionCode = ActionCode.WRITE)
+    @Authorize(action = ActionCode.MENU_WRITE)
     public RestResponse<Void> putMenu(@Valid @RequestBody MenuUpdate menuUpdate) {
         menuService.updateMenu(menuUpdate);
         return RestResponse.ofSuccess(null);
@@ -68,7 +68,7 @@ public class MenuController {
 
     @Operation(summary = "Delete Menu")
     @DeleteMapping("/{menuId}")
-    @Authorize(menuId = MenuId.MENU_MANAGEMENT, actionCode = ActionCode.WRITE)
+    @Authorize(action = ActionCode.MENU_WRITE)
     public RestResponse<Boolean> deleteMenu(@Valid @RequestBody MenuDelete menuDelete) {
         menuService.deleteMenu(menuDelete);
         return RestResponse.ofSuccess(true);
@@ -76,7 +76,7 @@ public class MenuController {
 
     @Operation(summary = "Operate Menus")
     @PostMapping("/operation")
-    @Authorize(menuId = MenuId.MENU_MANAGEMENT, actionCode = ActionCode.WRITE)
+    @Authorize(action = ActionCode.MENU_WRITE)
     public RestResponse<Boolean> operationMenus(@Valid @RequestBody MenuOperate menuOperate) {
         menuService.operateMenus(menuOperate);
         return RestResponse.ofSuccess(true);

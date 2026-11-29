@@ -20,11 +20,10 @@ export function useAuthorization() {
     return menus.some((menu) => menu.menuId === menuId);
   };
 
-  const hasAction = (menuId: string, actionCode: string) => {
+  const hasAction = (actionCode: string) => {
     return (
       userInfo?.roleActions.some(
-        (roleAction) =>
-          roleAction.menuId === menuId && roleAction.actionCode === actionCode,
+        (roleAction) => roleAction.actionCode === actionCode,
       ) ?? false
     );
   };

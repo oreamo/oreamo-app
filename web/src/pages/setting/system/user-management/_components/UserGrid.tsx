@@ -11,7 +11,6 @@ import {
 import { ACTION } from "@/constants/action-constant";
 import { DATE_TIME_FORMAT } from "@/constants/date-time-constant";
 import { GRID_WIDTH } from "@/constants/foundation-constant";
-import { ROUTE } from "@/constants/route-constant";
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useAuthorization } from "@/hooks/useAuthorization";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
@@ -46,10 +45,7 @@ export function UserGrid({
   const { translate } = useTranslate();
 
   const { hasAction } = useAuthorization();
-  const doesNotHaveWriteAction = !hasAction(
-    ROUTE.SETTING.SYSTEM_SETTING.USER_MANAGEMENT.ID,
-    ACTION.WRITE,
-  );
+  const doesNotHaveWriteAction = !hasAction(ACTION.USER_WRITE);
 
   const { data: roleInfos = [] } = useRoleInfos();
 
