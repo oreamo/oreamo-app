@@ -7,7 +7,7 @@ import lombok.RequiredArgsConstructor;
 
 @Getter
 @RequiredArgsConstructor
-public enum PermissionCode implements ValueEnum {
+public enum ActionCode implements ValueEnum {
     READ("READ"),
     WRITE("WRITE");
 

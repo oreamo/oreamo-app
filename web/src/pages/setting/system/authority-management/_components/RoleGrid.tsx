@@ -9,9 +9,9 @@ import {
   DataGridSaveCallbacks,
   DataGridSavePayload,
 } from "@/components/data-grid/DataGrid";
+import { ACTION } from "@/constants/action-constant";
 import { DATE_TIME_FORMAT } from "@/constants/date-time-constant";
 import { GRID_WIDTH } from "@/constants/foundation-constant";
-import { PERMISSION } from "@/constants/permission-constant";
 import { ROUTE } from "@/constants/route-constant";
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useAuthorization } from "@/hooks/useAuthorization";
@@ -42,10 +42,10 @@ export function RoleGrid({
     useCodeOptions(["DATA_STATUS"]);
   const { translate } = useTranslate();
 
-  const { hasPermission } = useAuthorization();
-  const doesNotHaveWritePermission = !hasPermission(
+  const { hasAction } = useAuthorization();
+  const doesNotHaveWriteAction = !hasAction(
     ROUTE.SETTING.SYSTEM_SETTING.AUTHORITY_MANAGEMENT.ID,
-    PERMISSION.WRITE,
+    ACTION.WRITE,
   );
 
   const { mutate: operateRoles } = useRoleOperation();
@@ -100,10 +100,10 @@ export function RoleGrid({
     <Card>
       <DataGrid<Role>
         gridId="role-grid"
-        childGridIds={["permission-grid"]}
+        childGridIds={["action-grid"]}
         title={translate(TRANSLATION_KEY.authority.label.ROLE)}
         visibleRowCount={5}
-        readonly={doesNotHaveWritePermission}
+        readonly={doesNotHaveWriteAction}
         rowData={rowData}
         columnDefs={[
           {
@@ -206,7 +206,7 @@ export function RoleGrid({
         <RoleDialog
           open={openRoleDialog}
           roleValue={editRoleTarget}
-          readonly={doesNotHaveWritePermission}
+          readonly={doesNotHaveWriteAction}
           onClose={handleCloseRoleDialog}
         />
       )}

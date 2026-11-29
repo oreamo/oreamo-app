@@ -8,9 +8,9 @@ import {
   DataGridSaveCallbacks,
   DataGridSavePayload,
 } from "@/components/data-grid/DataGrid";
+import { ACTION } from "@/constants/action-constant";
 import { DATE_TIME_FORMAT } from "@/constants/date-time-constant";
 import { GRID_WIDTH } from "@/constants/foundation-constant";
-import { PERMISSION } from "@/constants/permission-constant";
 import { ROUTE } from "@/constants/route-constant";
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useAuthorization } from "@/hooks/useAuthorization";
@@ -45,10 +45,10 @@ export function UserGrid({
   const { getCodeOptions: getOptions } = useCodeOptions(["DATA_STATUS"]);
   const { translate } = useTranslate();
 
-  const { hasPermission } = useAuthorization();
-  const doesNotHaveWritePermission = !hasPermission(
+  const { hasAction } = useAuthorization();
+  const doesNotHaveWriteAction = !hasAction(
     ROUTE.SETTING.SYSTEM_SETTING.USER_MANAGEMENT.ID,
-    PERMISSION.WRITE,
+    ACTION.WRITE,
   );
 
   const { data: roleInfos = [] } = useRoleInfos();
@@ -132,7 +132,7 @@ export function UserGrid({
       <DataGrid<User>
         title={translate(TRANSLATION_KEY.user.label.USER)}
         visibleRowCount={10}
-        readonly={doesNotHaveWritePermission}
+        readonly={doesNotHaveWriteAction}
         rowData={rowData}
         columnDefs={[
           {
@@ -266,7 +266,7 @@ export function UserGrid({
         <UserDialog
           open={openUserDialog}
           userValue={detailUserTarget}
-          readonly={doesNotHaveWritePermission}
+          readonly={doesNotHaveWriteAction}
           onClose={handleCloseUserDialog}
         />
       )}

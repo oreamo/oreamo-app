@@ -18,13 +18,13 @@
         <if test="roleName != null and roleName != ''">
            AND R.ROLE_NAME ILIKE CONCAT('%', #{roleName}, '%')
         </if>
-        <if test="permissionCodes != null and !permissionCodes.isEmpty()">
+        <if test="actionCodes != null and !actionCodes.isEmpty()">
            AND EXISTS (
-               SELECT 1 FROM TB_ROLE_PERMISSION RP
-                WHERE RP.ROLE_CODE = R.ROLE_CODE
-                  AND RP.PERMISSION_CODE IN
-                <foreach collection="permissionCodes" item="permissionCode" open="(" separator="," close=")">
-                    #{permissionCode}
+               SELECT 1 FROM TB_ROLE_ACTION RA
+                WHERE RA.ROLE_CODE = R.ROLE_CODE
+                  AND RA.ACTION_CODE IN
+                <foreach collection="actionCodes" item="actionCode" open="(" separator="," close=")">
+                    #{actionCode}
                 </foreach>
            )
         </if>
@@ -89,9 +89,9 @@
          WHERE ROLE_CODE = #{roleCode}
     </delete>
 
-    <delete id="deleteRolePermissionsByRoleDelete"
+    <delete id="deleteRoleActionsByRoleDelete"
             parameterType="com.oreamo.authority.model.RoleDelete">
-        DELETE FROM TB_ROLE_PERMISSION
+        DELETE FROM TB_ROLE_ACTION
          WHERE ROLE_CODE = #{roleCode}
     </delete>
 

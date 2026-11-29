@@ -5,50 +5,47 @@ import { TextInputField } from "@/components/data-form/components/TextInputField
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
 import { useTranslate } from "@/hooks/useTranslate";
-import { Permission } from "@/models/authority-model";
+import { Action } from "@/models/authority-model";
 import { DetailFormModal } from "@/pages/setting/system/_components/DetailFormModal";
-import { usePermission } from "@/resources/authority/usePermission";
-import { usePermissionDelete } from "@/resources/authority/usePermissionDelete";
-import { usePermissionSave } from "@/resources/authority/usePermissionSave";
-import { usePermissionUpdate } from "@/resources/authority/usePermissionUpdate";
+import { useAction } from "@/resources/authority/useAction";
+import { useActionDelete } from "@/resources/authority/useActionDelete";
+import { useActionSave } from "@/resources/authority/useActionSave";
+import { useActionUpdate } from "@/resources/authority/useActionUpdate";
 
-interface PermissionDialogProps {
+interface ActionDialogProps {
   open: boolean;
-  permissionValue?: string;
+  actionValue?: string;
   readonly?: boolean;
   onClose: () => void;
 }
 
-export function PermissionDialog({
+export function ActionDialog({
   open,
-  permissionValue,
+  actionValue,
   readonly = false,
   onClose,
-}: PermissionDialogProps) {
+}: ActionDialogProps) {
   const { getCodeOptions: getOptions } = useCodeOptions(["DATA_STATUS"]);
   const { translate } = useTranslate();
 
-  const { data: permission, isEnabled: isEditMode } = usePermission({
-    permissionCode: permissionValue,
+  const { data: action, isEnabled: isEditMode } = useAction({
+    actionCode: actionValue,
   });
 
-  const { mutate: savePermission } = usePermissionSave();
-  const { mutate: updatePermission } = usePermissionUpdate({
-    permissionCode: permissionValue,
+  const { mutate: saveAction } = useActionSave();
+  const { mutate: updateAction } = useActionUpdate({
+    actionCode: actionValue,
   });
-  const { mutate: deletePermission } = usePermissionDelete({
-    permissionCode: permissionValue,
+  const { mutate: deleteAction } = useActionDelete({
+    actionCode: actionValue,
   });
 
-  const handleSubmit = (
-    data: Permission,
-    options: { onSuccess: () => void },
-  ) => {
+  const handleSubmit = (data: Action, options: { onSuccess: () => void }) => {
     if (isEditMode) {
-      updatePermission(
+      updateAction(
         {
-          permissionCode: data.permissionCode,
-          permissionName: data.permissionName,
+          actionCode: data.actionCode,
+          actionName: data.actionName,
           sortOrder: data.sortOrder,
           dataStatus: data.dataStatus,
         },
@@ -57,10 +54,10 @@ export function PermissionDialog({
       return;
     }
 
-    savePermission(
+    saveAction(
       {
-        permissionCode: data.permissionCode,
-        permissionName: data.permissionName,
+        actionCode: data.actionCode,
+        actionName: data.actionName,
         sortOrder: data.sortOrder,
         dataStatus: data.dataStatus,
       },
@@ -69,41 +66,41 @@ export function PermissionDialog({
   };
 
   const handleDelete = (options: { onSuccess: () => void }) => {
-    deletePermission({ permissionCode: permissionValue as string }, options);
+    deleteAction({ actionCode: actionValue as string }, options);
   };
 
   return (
-    <DetailFormModal<Permission>
+    <DetailFormModal<Action>
       open={open}
-      keyValue={permissionValue}
-      labelKey={TRANSLATION_KEY.authority.label.PERMISSION}
-      formValue={permission}
+      keyValue={actionValue}
+      labelKey={TRANSLATION_KEY.authority.label.ACTION}
+      formValue={action}
       isEditMode={isEditMode}
       readonly={readonly}
-      getTargetValue={(data) => data.permissionCode}
+      getTargetValue={(data) => data.actionCode}
       onSubmit={handleSubmit}
       onDelete={handleDelete}
       onClose={onClose}
     >
       <DetailForm.Item
-        title={translate(TRANSLATION_KEY.authority.label.PERMISSION_CODE)}
+        title={translate(TRANSLATION_KEY.authority.label.ACTION_CODE)}
         required
       >
-        <TextInputField<Permission, "permissionCode">
-          name="permissionCode"
-          label={translate(TRANSLATION_KEY.authority.label.PERMISSION_CODE)}
+        <TextInputField<Action, "actionCode">
+          name="actionCode"
+          label={translate(TRANSLATION_KEY.authority.label.ACTION_CODE)}
           required
           readonly={isEditMode || readonly}
           maxLength={50}
         />
       </DetailForm.Item>
       <DetailForm.Item
-        title={translate(TRANSLATION_KEY.authority.label.PERMISSION_NAME)}
+        title={translate(TRANSLATION_KEY.authority.label.ACTION_NAME)}
         required
       >
-        <TextInputField<Permission, "permissionName">
-          name="permissionName"
-          label={translate(TRANSLATION_KEY.authority.label.PERMISSION_NAME)}
+        <TextInputField<Action, "actionName">
+          name="actionName"
+          label={translate(TRANSLATION_KEY.authority.label.ACTION_NAME)}
           required
           readonly={readonly}
           maxLength={100}
@@ -113,7 +110,7 @@ export function PermissionDialog({
         title={translate(TRANSLATION_KEY.common.label.SORT_ORDER)}
         required
       >
-        <NumberInputField<Permission, "sortOrder">
+        <NumberInputField<Action, "sortOrder">
           name="sortOrder"
           label={translate(TRANSLATION_KEY.common.label.SORT_ORDER)}
           required
@@ -127,7 +124,7 @@ export function PermissionDialog({
         title={translate(TRANSLATION_KEY.common.label.DATA_STATUS)}
         required
       >
-        <SelectInputField<Permission, "dataStatus">
+        <SelectInputField<Action, "dataStatus">
           name="dataStatus"
           label={translate(TRANSLATION_KEY.common.label.DATA_STATUS)}
           required

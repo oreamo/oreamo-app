@@ -1,10 +1,10 @@
 import { useSearchPagination } from "@/hooks/useSearchPagination";
-import { PermissionSearch, Role, RoleSearch } from "@/models/authority-model";
+import { ActionSearch, Role, RoleSearch } from "@/models/authority-model";
 import { PageLayout } from "@/pages/_components/PageLayout";
-import { PermissionGrid } from "@/pages/setting/system/authority-management/_components/PermissionGrid";
+import { ActionGrid } from "@/pages/setting/system/authority-management/_components/ActionGrid";
 import { RoleGrid } from "@/pages/setting/system/authority-management/_components/RoleGrid";
 import { RoleSearchForm } from "@/pages/setting/system/authority-management/_components/RoleSearchForm";
-import { usePermissions } from "@/resources/authority/usePermissions";
+import { useActions } from "@/resources/authority/useActions";
 import { useRoles } from "@/resources/authority/useRoles";
 
 export function AuthorityManagementPage() {
@@ -19,20 +19,20 @@ export function AuthorityManagementPage() {
   });
 
   const {
-    searchValue: permissionSearchValue,
-    pagination: permissionPagination,
-    handleSearchValueChange: handlePermissionSearchValueChange,
-    handlePageChange: handlePermissionPageChange,
-  } = useSearchPagination<PermissionSearch>();
+    searchValue: actionSearchValue,
+    pagination: actionPagination,
+    handleSearchValueChange: handleActionSearchValueChange,
+    handlePageChange: handleActionPageChange,
+  } = useSearchPagination<ActionSearch>();
 
   const { data: rolesPageInfo, fetch: fetchRoles } = useRoles({
     roleSearchValue,
     rolePagination,
   });
 
-  const { data: permissionsPageInfo } = usePermissions({
-    permissionSearchValue,
-    permissionPagination,
+  const { data: actionsPageInfo } = useActions({
+    actionSearchValue,
+    actionPagination,
   });
 
   const handleRoleRefresh = () => {
@@ -40,7 +40,7 @@ export function AuthorityManagementPage() {
   };
 
   const handleRoleSelected = (role: Role) => {
-    handlePermissionSearchValueChange({ roleCode: role.roleCode });
+    handleActionSearchValueChange({ roleCode: role.roleCode });
   };
 
   return (
@@ -55,10 +55,10 @@ export function AuthorityManagementPage() {
         onRoleSelected={handleRoleSelected}
         onPaginationChange={handleRolePageChange}
       />
-      <PermissionGrid
-        rowData={permissionsPageInfo?.list}
-        pageInfo={permissionsPageInfo}
-        onPaginationChange={handlePermissionPageChange}
+      <ActionGrid
+        rowData={actionsPageInfo?.list}
+        pageInfo={actionsPageInfo}
+        onPaginationChange={handleActionPageChange}
       />
     </PageLayout>
   );

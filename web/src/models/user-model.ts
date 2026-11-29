@@ -1,4 +1,4 @@
-import { RolePermission } from "@/models/authority-model";
+import { RoleAction } from "@/models/authority-model";
 import { DataRecord } from "@/models/common-model";
 
 export interface LoginInfo {
@@ -26,7 +26,7 @@ export interface UserInfo {
   name: string;
   email: string;
   roleCode: string;
-  rolePermissions: RolePermission[];
+  roleActions: RoleAction[];
   profileImageFileGroupId?: string;
   profileImageFileId?: string;
 }

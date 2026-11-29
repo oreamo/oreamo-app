@@ -5,6 +5,6 @@ export function useRoleSave() {
   return useAction<RoleSave, Role>({
     url: "/roles",
     method: "post",
-    invalidateUrls: ["/roles", "/permissions"],
+    invalidateUrls: ["/roles", "/actions"],
   });
 }

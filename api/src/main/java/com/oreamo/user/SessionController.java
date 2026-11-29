@@ -5,9 +5,9 @@ import java.util.List;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 
-import com.oreamo.authority.PermissionService;
-import com.oreamo.authority.model.PermissionsSearch;
-import com.oreamo.authority.model.RolePermission;
+import com.oreamo.authority.ActionService;
+import com.oreamo.authority.model.ActionsSearch;
+import com.oreamo.authority.model.RoleAction;
 import com.oreamo.common.dto.RestResponse;
 import com.oreamo.core.security.AuthenticationHandler;
 import com.oreamo.user.model.SessionUser;
@@ -35,19 +35,19 @@ public class SessionController {
 
     private final UserService userService;
 
-    private final PermissionService permissionService;
+    private final ActionService actionService;
 
     private final AuthenticationHandler authenticationHandler;
 
     @Operation(summary = "Get Session Info", description = "Get information about authenticated session user")
     @GetMapping("/user-info")
     public RestResponse<SessionUserInfo> getSessionUserInfo(@AuthenticationPrincipal SessionUser sessionUser) {
-        List<RolePermission> rolePermissions =
-                permissionService.getRolePermissions(PermissionsSearch.ofEnabledRoleCode(sessionUser.getRoleCode()));
+        List<RoleAction> roleActions =
+                actionService.getRoleActions(ActionsSearch.ofEnabledRoleCode(sessionUser.getRoleCode()));
         UserSearch userSearch = UserSearch.ofUsername(sessionUser.getUsername());
         User user = userService.getUser(userSearch);
         UserProfileImage userProfileImage = userService.getUserProfileImage(userSearch);
-        SessionUserInfo sessionUserInfo = sessionUser.toPublicInfo(user, rolePermissions, userProfileImage);
+        SessionUserInfo sessionUserInfo = sessionUser.toPublicInfo(user, roleActions, userProfileImage);
         return RestResponse.ofSuccess(sessionUserInfo);
     }
 

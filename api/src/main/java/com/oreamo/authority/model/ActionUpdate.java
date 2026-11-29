@@ -16,15 +16,15 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class PermissionSave extends OperationAuthor {
+public class ActionUpdate extends OperationAuthor {
 
-    @Schema(description = "Permission Code", example = "READ")
-    @NotBlank(message = TranslationKey.Authority.Label.PERMISSION_CODE)
-    private String permissionCode;
+    @Schema(description = "Action Code", example = "READ")
+    @NotBlank(message = TranslationKey.Authority.Label.ACTION_CODE)
+    private String actionCode;
 
-    @Schema(description = "Permission Name")
-    @NotBlank(message = TranslationKey.Authority.Label.PERMISSION_NAME)
-    private String permissionName;
+    @Schema(description = "Action Name")
+    @NotBlank(message = TranslationKey.Authority.Label.ACTION_NAME)
+    private String actionName;
 
     @Schema(description = "Data Status", example = "ENABLED")
     @NotBlank(message = TranslationKey.Common.Label.DATA_STATUS)

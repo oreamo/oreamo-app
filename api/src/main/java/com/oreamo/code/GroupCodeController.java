@@ -3,7 +3,7 @@ package com.oreamo.code;
 import jakarta.validation.Valid;
 
 import com.github.pagehelper.Page;
-import com.oreamo.authority.model.PermissionCode;
+import com.oreamo.authority.model.ActionCode;
 import com.oreamo.code.model.GroupCode;
 import com.oreamo.code.model.GroupCodeDelete;
 import com.oreamo.code.model.GroupCodeOperation;
@@ -33,7 +33,7 @@ public class GroupCodeController {
 
     @Operation(summary = "Get Group Codes")
     @GetMapping
-    @Authorize(menuId = MenuId.CODE_MANAGEMENT, permissionCode = PermissionCode.READ)
+    @Authorize(menuId = MenuId.CODE_MANAGEMENT, actionCode = ActionCode.READ)
     public RestResponse<PageResponse<GroupCode>> getGroupCodes(
             @Valid @ModelAttribute GroupCodesSearch groupCodesSearch) {
         Page<GroupCode> groupCodes = groupCodeService.getGroupCodes(groupCodesSearch);
@@ -42,7 +42,7 @@ public class GroupCodeController {
 
     @Operation(summary = "Get Group Code")
     @GetMapping("/{groupCode}")
-    @Authorize(menuId = MenuId.CODE_MANAGEMENT, permissionCode = PermissionCode.READ)
+    @Authorize(menuId = MenuId.CODE_MANAGEMENT, actionCode = ActionCode.READ)
     public RestResponse<GroupCode> getGroupCode(@ModelAttribute GroupCodeSearch groupCodeSearch) {
         GroupCode foundGroupCode = groupCodeService.getGroupCode(groupCodeSearch);
         return RestResponse.ofSuccess(foundGroupCode);
@@ -50,7 +50,7 @@ public class GroupCodeController {
 
     @Operation(summary = "Post Group Code")
     @PostMapping
-    @Authorize(menuId = MenuId.CODE_MANAGEMENT, permissionCode = PermissionCode.WRITE)
+    @Authorize(menuId = MenuId.CODE_MANAGEMENT, actionCode = ActionCode.WRITE)
     public RestResponse<GroupCode> postGroupCode(@Valid @RequestBody GroupCodeSave groupCodeSave) {
         GroupCode createdGroupCode = groupCodeService.saveGroupCode(groupCodeSave);
         return RestResponse.ofSuccess(createdGroupCode);
@@ -58,7 +58,7 @@ public class GroupCodeController {
 
     @Operation(summary = "Put Group Code")
     @PutMapping("/{groupCode}")
-    @Authorize(menuId = MenuId.CODE_MANAGEMENT, permissionCode = PermissionCode.WRITE)
+    @Authorize(menuId = MenuId.CODE_MANAGEMENT, actionCode = ActionCode.WRITE)
     public RestResponse<GroupCode> putGroupCode(@Valid @RequestBody GroupCodeUpdate groupCodeUpdate) {
         GroupCode updatedGroupCode = groupCodeService.updateGroupCode(groupCodeUpdate);
         return RestResponse.ofSuccess(updatedGroupCode);
@@ -66,7 +66,7 @@ public class GroupCodeController {
 
     @Operation(summary = "Delete Group Code")
     @DeleteMapping("/{groupCode}")
-    @Authorize(menuId = MenuId.CODE_MANAGEMENT, permissionCode = PermissionCode.WRITE)
+    @Authorize(menuId = MenuId.CODE_MANAGEMENT, actionCode = ActionCode.WRITE)
     public RestResponse<Boolean> deleteGroupCode(@Valid @RequestBody GroupCodeDelete groupCodeDelete) {
         groupCodeService.deleteGroupCode(groupCodeDelete);
         return RestResponse.ofSuccess(true);
@@ -74,7 +74,7 @@ public class GroupCodeController {
 
     @Operation(summary = "Operate Group Codes")
     @PostMapping("/operation")
-    @Authorize(menuId = MenuId.CODE_MANAGEMENT, permissionCode = PermissionCode.WRITE)
+    @Authorize(menuId = MenuId.CODE_MANAGEMENT, actionCode = ActionCode.WRITE)
     public RestResponse<Boolean> operationGroupCodes(@Valid @RequestBody GroupCodeOperation groupCodeOperation) {
         groupCodeService.operateGroupCodes(groupCodeOperation);
         return RestResponse.ofSuccess(true);

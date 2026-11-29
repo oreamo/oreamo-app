@@ -2,7 +2,7 @@ package com.oreamo.user.model;
 
 import java.util.List;
 
-import com.oreamo.authority.model.RolePermission;
+import com.oreamo.authority.model.RoleAction;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
@@ -26,8 +26,8 @@ public class SessionUserInfo {
     @Schema(description = "Role Code", example = "ROLE_ADMIN")
     private String roleCode;
 
-    @Schema(description = "Role Permissions")
-    private List<RolePermission> rolePermissions;
+    @Schema(description = "Role Actions")
+    private List<RoleAction> roleActions;
 
     @Schema(description = "Profile Image File Group ID")
     private String profileImageFileGroupId;

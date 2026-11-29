@@ -13,12 +13,12 @@ import lombok.Setter;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class PermissionSearch {
+public class ActionSearch {
 
-    @Schema(description = "Permission Code")
-    private String permissionCode;
+    @Schema(description = "Action Code")
+    private String actionCode;
 
-    public static PermissionSearch ofPermissionCode(String permissionCode) {
-        return PermissionSearch.builder().permissionCode(permissionCode).build();
+    public static ActionSearch ofActionCode(String actionCode) {
+        return ActionSearch.builder().actionCode(actionCode).build();
     }
 }

@@ -8,98 +8,96 @@ import {
   DataGridSaveCallbacks,
   DataGridSavePayload,
 } from "@/components/data-grid/DataGrid";
+import { ACTION } from "@/constants/action-constant";
 import { DATE_TIME_FORMAT } from "@/constants/date-time-constant";
 import { GRID_WIDTH } from "@/constants/foundation-constant";
-import { PERMISSION } from "@/constants/permission-constant";
 import { ROUTE } from "@/constants/route-constant";
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useAuthorization } from "@/hooks/useAuthorization";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
 import { useTranslate } from "@/hooks/useTranslate";
-import { Permission } from "@/models/authority-model";
+import { Action } from "@/models/authority-model";
 import { PageInfo } from "@/models/common-model";
-import { PermissionDialog } from "@/pages/setting/system/authority-management/_components/PermissionDialog";
-import { usePermissionOperation } from "@/resources/authority/usePermissionOperation";
+import { ActionDialog } from "@/pages/setting/system/authority-management/_components/ActionDialog";
+import { useActionOperation } from "@/resources/authority/useActionOperation";
 
-interface PermissionGridProps {
-  rowData?: Permission[];
-  pageInfo?: PageInfo<Permission>;
+interface ActionGridProps {
+  rowData?: Action[];
+  pageInfo?: PageInfo<Action>;
   onPaginationChange?: (page: number) => void;
 }
 
-export function PermissionGrid({
+export function ActionGrid({
   rowData = [],
   pageInfo,
   onPaginationChange,
-}: PermissionGridProps) {
-  const [openPermissionDialog, setOpenPermissionDialog] = useState(false);
-  const [editPermissionTarget, setEditPermissionTarget] = useState<string>();
+}: ActionGridProps) {
+  const [openActionDialog, setOpenActionDialog] = useState(false);
+  const [editActionTarget, setEditActionTarget] = useState<string>();
 
   const { getCodeOptions: getOptions, getCodeName: getOptionName } =
     useCodeOptions(["DATA_STATUS"]);
   const { translate } = useTranslate();
 
-  const { hasPermission } = useAuthorization();
-  const doesNotHaveWritePermission = !hasPermission(
+  const { hasAction } = useAuthorization();
+  const doesNotHaveWriteAction = !hasAction(
     ROUTE.SETTING.SYSTEM_SETTING.AUTHORITY_MANAGEMENT.ID,
-    PERMISSION.WRITE,
+    ACTION.WRITE,
   );
 
-  const { mutate: operatePermissions } = usePermissionOperation();
+  const { mutate: operateActions } = useActionOperation();
 
-  const handleAddPermission = () => {
-    setOpenPermissionDialog(true);
+  const handleAddAction = () => {
+    setOpenActionDialog(true);
   };
 
-  const handleSavePermissions = (
-    { newRows, editedRows, deletedRows }: DataGridSavePayload<Permission>,
+  const handleSaveActions = (
+    { newRows, editedRows, deletedRows }: DataGridSavePayload<Action>,
     { onSuccess }: DataGridSaveCallbacks,
   ) => {
-    operatePermissions(
+    operateActions(
       {
-        permissionSaves: newRows.map((row) => ({
-          permissionCode: row.permissionCode,
-          permissionName: row.permissionName,
+        actionSaves: newRows.map((row) => ({
+          actionCode: row.actionCode,
+          actionName: row.actionName,
           sortOrder: row.sortOrder,
           dataStatus: row.dataStatus,
         })),
-        permissionUpdates: editedRows.map((row) => ({
-          permissionCode: row.permissionCode,
-          permissionName: row.permissionName,
+        actionUpdates: editedRows.map((row) => ({
+          actionCode: row.actionCode,
+          actionName: row.actionName,
           sortOrder: row.sortOrder,
           dataStatus: row.dataStatus,
         })),
-        permissionDeletes: deletedRows.map((row) => ({
-          permissionCode: row.permissionCode,
+        actionDeletes: deletedRows.map((row) => ({
+          actionCode: row.actionCode,
         })),
       },
       { onSuccess },
     );
   };
 
-  const handleDetailPermission = (data: Permission) => {
-    setOpenPermissionDialog(true);
-    setEditPermissionTarget(data.permissionCode);
+  const handleDetailAction = (data: Action) => {
+    setOpenActionDialog(true);
+    setEditActionTarget(data.actionCode);
   };
 
-  const handleClosePermissionDialog = () => {
-    setOpenPermissionDialog(false);
-    setEditPermissionTarget(undefined);
+  const handleCloseActionDialog = () => {
+    setOpenActionDialog(false);
+    setEditActionTarget(undefined);
   };
 
   return (
     <Card>
-      <DataGrid<Permission>
-        gridId="permission-grid"
-        title={translate(TRANSLATION_KEY.authority.label.PERMISSION)}
-        readonly={doesNotHaveWritePermission}
+      <DataGrid<Action>
+        gridId="action-grid"
+        title={translate(TRANSLATION_KEY.authority.label.ACTION)}
+        readonly={doesNotHaveWriteAction}
         rowData={rowData}
         columnDefs={[
           {
-            field: "permissionCode",
-            headerName: translate(
-              TRANSLATION_KEY.authority.label.PERMISSION_CODE,
-            ),
+            field: "actionCode",
+            headerName: translate(TRANSLATION_KEY.authority.label.ACTION_CODE),
             minWidth: GRID_WIDTH.lg,
             flex: 1,
             editable: true,
@@ -112,10 +110,8 @@ export function PermissionGrid({
             },
           },
           {
-            field: "permissionName",
-            headerName: translate(
-              TRANSLATION_KEY.authority.label.PERMISSION_NAME,
-            ),
+            field: "actionName",
+            headerName: translate(TRANSLATION_KEY.authority.label.ACTION_NAME),
             minWidth: GRID_WIDTH.lg,
             flex: 1,
             editable: true,
@@ -190,16 +186,16 @@ export function PermissionGrid({
         ]}
         pageInfo={pageInfo}
         onPaginationChange={onPaginationChange}
-        onAdd={handleAddPermission}
-        onDetail={handleDetailPermission}
-        onSave={handleSavePermissions}
+        onAdd={handleAddAction}
+        onDetail={handleDetailAction}
+        onSave={handleSaveActions}
       />
-      {openPermissionDialog && (
-        <PermissionDialog
-          open={openPermissionDialog}
-          permissionValue={editPermissionTarget}
-          readonly={doesNotHaveWritePermission}
-          onClose={handleClosePermissionDialog}
+      {openActionDialog && (
+        <ActionDialog
+          open={openActionDialog}
+          actionValue={editActionTarget}
+          readonly={doesNotHaveWriteAction}
+          onClose={handleCloseActionDialog}
         />
       )}
     </Card>

@@ -8,9 +8,9 @@ import {
   DataGridSaveCallbacks,
   DataGridSavePayload,
 } from "@/components/data-grid/DataGrid";
+import { ACTION } from "@/constants/action-constant";
 import { DATE_TIME_FORMAT } from "@/constants/date-time-constant";
 import { GRID_WIDTH } from "@/constants/foundation-constant";
-import { PERMISSION } from "@/constants/permission-constant";
 import { ROUTE } from "@/constants/route-constant";
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useAuthorization } from "@/hooks/useAuthorization";
@@ -40,10 +40,10 @@ export function MenuGrid({
     useCodeOptions(["DATA_STATUS", "MENU_TYPE"]);
   const { translate } = useTranslate();
 
-  const { hasPermission } = useAuthorization();
-  const doesNotHaveWritePermission = !hasPermission(
+  const { hasAction } = useAuthorization();
+  const doesNotHaveWriteAction = !hasAction(
     ROUTE.SETTING.SYSTEM_SETTING.MENU_MANAGEMENT.ID,
-    PERMISSION.WRITE,
+    ACTION.WRITE,
   );
 
   const { mutate: operateMenus } = useMenuOperation();
@@ -97,7 +97,7 @@ export function MenuGrid({
       <DataGrid<Menu>
         title={translate(TRANSLATION_KEY.menu.label.MENU)}
         visibleRowCount={10}
-        readonly={doesNotHaveWritePermission}
+        readonly={doesNotHaveWriteAction}
         rowData={rowData}
         columnDefs={[
           {
@@ -246,7 +246,7 @@ export function MenuGrid({
         <MenuDialog
           open={openMenuDialog}
           menuValue={editMenuTarget}
-          readonly={doesNotHaveWritePermission}
+          readonly={doesNotHaveWriteAction}
           onClose={handleCloseMenuDialog}
         />
       )}

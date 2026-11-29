@@ -7,7 +7,7 @@ import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
 import { useTranslate } from "@/hooks/useTranslate";
 import { RoleSearch } from "@/models/authority-model";
-import { usePermissionInfos } from "@/resources/authority/usePermissionInfos";
+import { useActionInfos } from "@/resources/authority/useActionInfos";
 
 interface RoleSearchFormProps {
   onSearch: (roleSearchValue: Partial<RoleSearch>) => void;
@@ -19,7 +19,7 @@ export function RoleSearchForm({ onSearch, onRefresh }: RoleSearchFormProps) {
 
   const { getCodeOptions: getOptions } = useCodeOptions(["DATA_STATUS"]);
 
-  const { data: permissionInfos = [] } = usePermissionInfos();
+  const { data: actionInfos = [] } = useActionInfos();
 
   const { form, handleSubmit, handleEnter } = useDataForm<RoleSearch>({
     onValid: (data) => {
@@ -41,12 +41,12 @@ export function RoleSearchForm({ onSearch, onRefresh }: RoleSearchFormProps) {
         />
       </SearchForm.Item>
       <SearchForm.Item>
-        <MultiSelectInputField<RoleSearch, "permissionCodes">
-          name="permissionCodes"
-          label={translate(TRANSLATION_KEY.authority.label.PERMISSION)}
-          options={permissionInfos.map((permissionInfo) => ({
-            value: permissionInfo.permissionCode,
-            label: permissionInfo.permissionName,
+        <MultiSelectInputField<RoleSearch, "actionCodes">
+          name="actionCodes"
+          label={translate(TRANSLATION_KEY.authority.label.ACTION)}
+          options={actionInfos.map((actionInfo) => ({
+            value: actionInfo.actionCode,
+            label: actionInfo.actionName,
           }))}
         />
       </SearchForm.Item>

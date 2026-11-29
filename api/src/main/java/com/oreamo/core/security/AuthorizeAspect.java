@@ -3,9 +3,9 @@ package com.oreamo.core.security;
 import java.util.List;
 import java.util.Optional;
 
-import com.oreamo.authority.PermissionService;
-import com.oreamo.authority.model.PermissionsSearch;
-import com.oreamo.authority.model.RolePermission;
+import com.oreamo.authority.ActionService;
+import com.oreamo.authority.model.ActionsSearch;
+import com.oreamo.authority.model.RoleAction;
 import com.oreamo.user.model.SessionUser;
 
 import org.aspectj.lang.JoinPoint;
@@ -32,7 +32,7 @@ public class AuthorizeAspect {
     private static final String AUTHORIZATION_FAILURE_MESSAGE =
             "[AuthorizeAspect] Authorization failed because user is not authorized.";
 
-    private final PermissionService permissionService;
+    private final ActionService actionService;
 
     @Before("@annotation(com.oreamo.core.security.Authorize)")
     public void authorize(JoinPoint joinPoint) {
@@ -45,11 +45,10 @@ public class AuthorizeAspect {
                 .orElseThrow(() -> new IllegalArgumentException(AUTHENTICATION_FAILURE_MESSAGE))
                 .getRoleCode();
 
-        List<RolePermission> rolePermissions =
-                permissionService.getRolePermissions(PermissionsSearch.ofEnabledRoleCode(roleCode));
+        List<RoleAction> roleActions = actionService.getRoleActions(ActionsSearch.ofEnabledRoleCode(roleCode));
 
-        boolean isNotAuthorized = rolePermissions.stream()
-                .noneMatch(rolePermission -> rolePermission.isGranted(authorize.menuId(), authorize.permissionCode()));
+        boolean isNotAuthorized = roleActions.stream()
+                .noneMatch(roleAction -> roleAction.isGranted(authorize.menuId(), authorize.actionCode()));
         if (isNotAuthorized) {
             throw new AccessDeniedException(AUTHORIZATION_FAILURE_MESSAGE);
         }

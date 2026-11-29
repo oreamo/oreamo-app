@@ -6,14 +6,14 @@ export interface Role extends DataRecord {
   sortOrder: number;
 }
 
-export interface RolePermission {
+export interface RoleAction {
   menuId: string;
-  permissionCode: string;
+  actionCode: string;
 }
 
 export interface RoleSearch {
   roleName?: string;
-  permissionCodes?: string[];
+  actionCodes?: string[];
   dataStatus?: string;
 }
 
@@ -46,42 +46,42 @@ export interface RoleOperate {
   roleDeletes?: RoleDelete[];
 }
 
-export interface Permission extends DataRecord {
-  permissionCode: string;
-  permissionName: string;
+export interface Action extends DataRecord {
+  actionCode: string;
+  actionName: string;
   sortOrder: number;
 }
 
-export interface PermissionInfo {
-  permissionCode: string;
-  permissionName: string;
+export interface ActionInfo {
+  actionCode: string;
+  actionName: string;
 }
 
-export interface PermissionSearch {
+export interface ActionSearch {
   roleCode?: string;
   dataStatus?: string;
 }
 
-export interface PermissionSave {
-  permissionCode: string;
-  permissionName: string;
+export interface ActionSave {
+  actionCode: string;
+  actionName: string;
   sortOrder: number;
   dataStatus: string;
 }
 
-export interface PermissionUpdate {
-  permissionCode: string;
-  permissionName: string;
+export interface ActionUpdate {
+  actionCode: string;
+  actionName: string;
   sortOrder: number;
   dataStatus: string;
 }
 
-export interface PermissionDelete {
-  permissionCode: string;
+export interface ActionDelete {
+  actionCode: string;
 }
 
-export interface PermissionOperate {
-  permissionSaves?: PermissionSave[];
-  permissionUpdates?: PermissionUpdate[];
-  permissionDeletes?: PermissionDelete[];
+export interface ActionOperate {
+  actionSaves?: ActionSave[];
+  actionUpdates?: ActionUpdate[];
+  actionDeletes?: ActionDelete[];
 }

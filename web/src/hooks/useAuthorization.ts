@@ -20,12 +20,11 @@ export function useAuthorization() {
     return menus.some((menu) => menu.menuId === menuId);
   };
 
-  const hasPermission = (menuId: string, permissionCode: string) => {
+  const hasAction = (menuId: string, actionCode: string) => {
     return (
-      userInfo?.rolePermissions.some(
-        (rolePermission) =>
-          rolePermission.menuId === menuId &&
-          rolePermission.permissionCode === permissionCode,
+      userInfo?.roleActions.some(
+        (roleAction) =>
+          roleAction.menuId === menuId && roleAction.actionCode === actionCode,
       ) ?? false
     );
   };
@@ -37,6 +36,6 @@ export function useAuthorization() {
     isAuthorizedMenu,
     isReadyToAuthorize: !isMenuTreePending && !isUserInfoPending,
     validateAuthorization,
-    hasPermission,
+    hasAction,
   };
 }

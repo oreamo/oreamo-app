@@ -9,9 +9,9 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import com.github.pagehelper.Page;
-import com.oreamo.authority.PermissionService;
-import com.oreamo.authority.model.PermissionsSearch;
-import com.oreamo.authority.model.RolePermission;
+import com.oreamo.authority.ActionService;
+import com.oreamo.authority.model.ActionsSearch;
+import com.oreamo.authority.model.RoleAction;
 import com.oreamo.common.constant.TranslationKey;
 import com.oreamo.common.exception.RestException;
 import com.oreamo.menu.model.*;
@@ -28,7 +28,7 @@ public class MenuService {
 
     private final MenuRepository menuRepository;
 
-    private final PermissionService permissionService;
+    private final ActionService actionService;
 
     @Transactional(readOnly = true)
     public Page<Menu> getMenus(MenusSearch menusSearch) {
@@ -46,11 +46,10 @@ public class MenuService {
 
     @Transactional(readOnly = true)
     public List<MenuTreeNode> getMenuTree(String roleCode) {
-        List<String> readableMenuIds =
-                permissionService.getRolePermissions(PermissionsSearch.ofEnabledRoleCode(roleCode)).stream()
-                        .filter(RolePermission::isReadable)
-                        .map(RolePermission::getMenuId)
-                        .toList();
+        List<String> readableMenuIds = actionService.getRoleActions(ActionsSearch.ofEnabledRoleCode(roleCode)).stream()
+                .filter(RoleAction::isReadable)
+                .map(RoleAction::getMenuId)
+                .toList();
         if (CollectionUtils.isEmpty(readableMenuIds)) {
             return List.of();
         }
