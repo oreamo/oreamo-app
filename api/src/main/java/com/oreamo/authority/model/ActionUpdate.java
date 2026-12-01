@@ -18,7 +18,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class ActionUpdate extends OperationAuthor {
 
-    @Schema(description = "Action Code", example = "ROLE_READ")
+    @Schema(description = "Action Code", example = "ACT_ROLE_READ")
     @NotBlank(message = TranslationKey.Authority.Label.ACTION_CODE)
     private String actionCode;
 

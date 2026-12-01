@@ -39,7 +39,7 @@ export function ActionGrid({
   const { translate } = useTranslate();
 
   const { hasAction } = useAuthorization();
-  const doesNotHaveWriteAction = !hasAction(ACTION.ACTION_WRITE);
+  const doesNotHaveWriteAction = !hasAction(ACTION.ACT_ACTION_WRITE);
 
   const { mutate: operateActions } = useActionOperation();
 

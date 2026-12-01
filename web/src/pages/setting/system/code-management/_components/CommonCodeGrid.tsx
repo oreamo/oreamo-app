@@ -41,7 +41,7 @@ export function CommonCodeGrid({
   const { translate } = useTranslate();
 
   const { hasAction } = useAuthorization();
-  const doesNotHaveWriteAction = !hasAction(ACTION.COMMON_CODE_WRITE);
+  const doesNotHaveWriteAction = !hasAction(ACTION.ACT_COMMON_CODE_WRITE);
 
   const { mutate: operateCommonCodes } = useCommonCodeOperation();
 

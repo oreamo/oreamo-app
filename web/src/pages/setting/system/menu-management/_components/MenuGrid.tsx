@@ -43,7 +43,7 @@ export function MenuGrid({
   const { data: actionInfos = [] } = useActionInfos();
 
   const { hasAction } = useAuthorization();
-  const doesNotHaveWriteAction = !hasAction(ACTION.MENU_WRITE);
+  const doesNotHaveWriteAction = !hasAction(ACTION.ACT_MENU_WRITE);
 
   const { mutate: operateMenus } = useMenuOperation();
 

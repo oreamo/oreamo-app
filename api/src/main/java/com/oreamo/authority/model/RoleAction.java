@@ -11,7 +11,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class RoleAction {
 
-    @Schema(description = "Action Code", example = "ROLE_READ")
+    @Schema(description = "Action Code", example = "ACT_ROLE_READ")
     private String actionCode;
 
     public boolean isGranted(ActionCode actionCode) {

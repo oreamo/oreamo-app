@@ -45,7 +45,7 @@ export function TranslationGrid({
   const { translate } = useTranslate();
 
   const { hasAction } = useAuthorization();
-  const doesNotHaveWriteAction = !hasAction(ACTION.TRANSLATION_WRITE);
+  const doesNotHaveWriteAction = !hasAction(ACTION.ACT_TRANSLATION_WRITE);
 
   const { mutate: operateTranslations } = useTranslationOperation();
 

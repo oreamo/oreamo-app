@@ -45,7 +45,7 @@ export function UserGrid({
   const { translate } = useTranslate();
 
   const { hasAction } = useAuthorization();
-  const doesNotHaveWriteAction = !hasAction(ACTION.USER_WRITE);
+  const doesNotHaveWriteAction = !hasAction(ACTION.ACT_USER_WRITE);
 
   const { data: roleInfos = [] } = useRoleInfos();
 

@@ -42,7 +42,7 @@ export function RoleGrid({
   const { translate } = useTranslate();
 
   const { hasAction } = useAuthorization();
-  const doesNotHaveWriteAction = !hasAction(ACTION.ROLE_WRITE);
+  const doesNotHaveWriteAction = !hasAction(ACTION.ACT_ROLE_WRITE);
 
   const { mutate: operateRoles } = useRoleOperation();
 

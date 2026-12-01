@@ -33,7 +33,7 @@ public class UserController {
 
     @Operation(summary = "Get Users")
     @GetMapping
-    @Authorize(action = ActionCode.USER_READ)
+    @Authorize(action = ActionCode.ACT_USER_READ)
     public RestResponse<PageResponse<User>> getUsers(@Valid @ModelAttribute UsersSearch usersSearch) {
         Page<User> users = userService.getUsers(usersSearch);
         return RestResponse.ofSuccess(PageResponse.ofPage(users));
@@ -41,7 +41,7 @@ public class UserController {
 
     @Operation(summary = "Get User")
     @GetMapping("/{username}")
-    @Authorize(action = ActionCode.USER_READ)
+    @Authorize(action = ActionCode.ACT_USER_READ)
     public RestResponse<User> getUser(@ModelAttribute UserSearch userSearch) {
         User foundUser = userService.getUser(userSearch);
         return RestResponse.ofSuccess(foundUser);
@@ -49,7 +49,7 @@ public class UserController {
 
     @Operation(summary = "Post User")
     @PostMapping
-    @Authorize(action = ActionCode.USER_WRITE)
+    @Authorize(action = ActionCode.ACT_USER_WRITE)
     public RestResponse<User> postUser(@Valid @RequestBody UserSave userSave) {
         User createdUser = userService.saveUser(userSave);
         return RestResponse.ofSuccess(createdUser);
@@ -57,7 +57,7 @@ public class UserController {
 
     @Operation(summary = "Reset User Password")
     @PostMapping("/password/reset")
-    @Authorize(action = ActionCode.USER_WRITE)
+    @Authorize(action = ActionCode.ACT_USER_WRITE)
     public RestResponse<Boolean> resetUserPassword(@Valid @RequestBody UserPasswordReset userPasswordReset) {
         userService.resetUserPassword(userPasswordReset);
         return RestResponse.ofSuccess(true);
@@ -65,7 +65,7 @@ public class UserController {
 
     @Operation(summary = "Put User")
     @PutMapping("/{username}")
-    @Authorize(action = ActionCode.USER_WRITE)
+    @Authorize(action = ActionCode.ACT_USER_WRITE)
     public RestResponse<Void> putUser(@Valid @RequestBody UserUpdate userUpdate) {
         userService.updateUser(userUpdate);
         return RestResponse.ofSuccess(null);
@@ -73,7 +73,7 @@ public class UserController {
 
     @Operation(summary = "Delete User")
     @DeleteMapping("/{username}")
-    @Authorize(action = ActionCode.USER_WRITE)
+    @Authorize(action = ActionCode.ACT_USER_WRITE)
     public RestResponse<Boolean> deleteUser(@Valid @RequestBody UserDelete userDelete) {
         userService.deleteUser(userDelete);
         return RestResponse.ofSuccess(true);
@@ -81,7 +81,7 @@ public class UserController {
 
     @Operation(summary = "Operate Users")
     @PostMapping("/operation")
-    @Authorize(action = ActionCode.USER_WRITE)
+    @Authorize(action = ActionCode.ACT_USER_WRITE)
     public RestResponse<Boolean> operationUsers(@Valid @RequestBody UserOperation userOperation) {
         userService.operateUsers(userOperation);
         return RestResponse.ofSuccess(true);

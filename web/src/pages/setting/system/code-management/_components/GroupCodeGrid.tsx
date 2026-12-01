@@ -42,7 +42,7 @@ export function GroupCodeGrid({
   const { translate } = useTranslate();
 
   const { hasAction } = useAuthorization();
-  const doesNotHaveWriteAction = !hasAction(ACTION.GROUP_CODE_WRITE);
+  const doesNotHaveWriteAction = !hasAction(ACTION.ACT_GROUP_CODE_WRITE);
 
   const { mutate: operateGroupCodes } = useGroupCodeOperation();
 
