@@ -26,6 +26,9 @@ public class ActionUpdate extends OperationAuthor {
     @NotBlank(message = TranslationKey.Authority.Label.ACTION_NAME)
     private String actionName;
 
+    @Schema(description = "Action Description")
+    private String actionDescription;
+
     @Schema(description = "Data Status", example = "ENABLED")
     @NotBlank(message = TranslationKey.Common.Label.DATA_STATUS)
     private String dataStatus;

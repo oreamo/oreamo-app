@@ -56,12 +56,14 @@ export function ActionGrid({
         actionSaves: newRows.map((row) => ({
           actionCode: row.actionCode,
           actionName: row.actionName,
+          actionDescription: row.actionDescription,
           sortOrder: row.sortOrder,
           dataStatus: row.dataStatus,
         })),
         actionUpdates: editedRows.map((row) => ({
           actionCode: row.actionCode,
           actionName: row.actionName,
+          actionDescription: row.actionDescription,
           sortOrder: row.sortOrder,
           dataStatus: row.dataStatus,
         })),
@@ -115,6 +117,13 @@ export function ActionGrid({
             context: {
               required: true,
             },
+          },
+          {
+            field: "actionDescription",
+            headerName: translate(TRANSLATION_KEY.common.label.DESCRIPTION),
+            flex: 1,
+            minWidth: GRID_WIDTH.xl,
+            editable: true,
           },
           {
             field: "sortOrder",

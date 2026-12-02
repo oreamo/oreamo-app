@@ -19,6 +19,9 @@ public class Action extends DataRecord {
     @Schema(description = "Action Name")
     private String actionName;
 
+    @Schema(description = "Action Description")
+    private String actionDescription;
+
     @Schema(description = "Sort Order")
     private Integer sortOrder;
 

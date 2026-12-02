@@ -48,6 +48,7 @@ export interface RoleOperate {
 export interface Action extends DataRecord {
   actionCode: string;
   actionName: string;
+  actionDescription?: string;
   sortOrder: number;
 }
 
@@ -64,6 +65,7 @@ export interface ActionSearch {
 export interface ActionSave {
   actionCode: string;
   actionName: string;
+  actionDescription?: string;
   sortOrder: number;
   dataStatus: string;
 }
@@ -71,6 +73,7 @@ export interface ActionSave {
 export interface ActionUpdate {
   actionCode: string;
   actionName: string;
+  actionDescription?: string;
   sortOrder: number;
   dataStatus: string;
 }
