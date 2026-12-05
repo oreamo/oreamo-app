@@ -36,6 +36,9 @@ public class Menu extends DataRecord {
     @Schema(description = "Icon Name")
     private String iconName;
 
+    @Schema(description = "Action Code")
+    private String actionCode;
+
     public boolean hasParentMenu() {
         return StringUtils.hasText(parentMenuId);
     }

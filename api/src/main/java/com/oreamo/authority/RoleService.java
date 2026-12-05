@@ -83,7 +83,7 @@ public class RoleService {
             throw new RestException(TranslationKey.Authority.Message.ROLE_DELETE_FAILURE_BY_USER);
         }
 
-        roleRepository.deleteRolePermissionsByRoleDelete(roleDelete);
+        roleRepository.deleteRoleActionsByRoleDelete(roleDelete);
 
         int deletedCount = roleRepository.deleteRole(roleDelete);
         if (deletedCount == 0) {

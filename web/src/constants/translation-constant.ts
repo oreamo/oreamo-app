@@ -99,9 +99,9 @@ export const TRANSLATION_KEY = {
       ROLE: "authority.label.ROLE",
       ROLE_CODE: "authority.label.ROLE_CODE",
       ROLE_NAME: "authority.label.ROLE_NAME",
-      PERMISSION: "authority.label.PERMISSION",
-      PERMISSION_CODE: "authority.label.PERMISSION_CODE",
-      PERMISSION_NAME: "authority.label.PERMISSION_NAME",
+      ACTION: "authority.label.ACTION",
+      ACTION_CODE: "authority.label.ACTION_CODE",
+      ACTION_NAME: "authority.label.ACTION_NAME",
     },
   },
   user: {

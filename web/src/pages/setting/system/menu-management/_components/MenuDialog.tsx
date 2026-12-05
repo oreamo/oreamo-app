@@ -10,6 +10,7 @@ import { useTranslate } from "@/hooks/useTranslate";
 import { Menu } from "@/models/menu-model";
 import { DetailFormModal } from "@/pages/setting/system/_components/DetailFormModal";
 import { MenuIconGuideButton } from "@/pages/setting/system/menu-management/_components/MenuIconGuideButton";
+import { useActionInfos } from "@/resources/authority/useActionInfos";
 import { useMenu } from "@/resources/menu/useMenu";
 import { useMenuDelete } from "@/resources/menu/useMenuDelete";
 import { useMenuSave } from "@/resources/menu/useMenuSave";
@@ -35,6 +36,8 @@ export function MenuDialog({
   const { translate } = useTranslate();
   const { isIconName } = useIcon();
 
+  const { data: actionInfos = [] } = useActionInfos();
+
   const { data: menu, isEnabled: isEditMode } = useMenu({
     menuId: menuValue,
   });
@@ -54,6 +57,7 @@ export function MenuDialog({
           menuId: data.menuId,
           menuName: data.menuName,
           iconName: data.iconName,
+          actionCode: data.actionCode,
           dataStatus: data.dataStatus,
         },
         options,
@@ -171,6 +175,19 @@ export function MenuDialog({
           </Flex>
           <MenuIconGuideButton />
         </Flex>
+      </DetailForm.Item>
+      <DetailForm.Item
+        title={translate(TRANSLATION_KEY.authority.label.ACTION_CODE)}
+      >
+        <SelectInputField<Menu, "actionCode">
+          name="actionCode"
+          label={translate(TRANSLATION_KEY.authority.label.ACTION_CODE)}
+          readonly={readonly}
+          options={actionInfos.map((actionInfo) => ({
+            value: actionInfo.actionCode,
+            label: actionInfo.actionCode,
+          }))}
+        />
       </DetailForm.Item>
       <DetailForm.Item
         title={translate(TRANSLATION_KEY.common.label.DATA_STATUS)}

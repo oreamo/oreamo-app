@@ -14,9 +14,9 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class PermissionDelete extends OperationAuthor {
+public class ActionDelete extends OperationAuthor {
 
-    @Schema(description = "Permission Code")
-    @NotBlank(message = TranslationKey.Authority.Label.PERMISSION_CODE)
-    private String permissionCode;
+    @Schema(description = "Action Code")
+    @NotBlank(message = TranslationKey.Authority.Label.ACTION_CODE)
+    private String actionCode;
 }

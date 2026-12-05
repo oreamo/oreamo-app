@@ -15,6 +15,7 @@ interface PageLayoutProps {
 }
 
 interface PageLayoutRowProps {
+  grow?: boolean;
   children: ReactNode;
 }
 
@@ -32,7 +33,7 @@ export function PageLayout({ className, title, children }: PageLayoutProps) {
   );
 
   return (
-    <Flex direction="column" gap={2} className={`page ${className}`}>
+    <Flex direction="column" gap={2} grow className={`page ${className}`}>
       {pageTitle ? (
         <StyledTitleContainer gap={2} align="center" justify="between">
           <Text size="xl" weight="semibold" color="primary">
@@ -46,8 +47,12 @@ export function PageLayout({ className, title, children }: PageLayoutProps) {
   );
 }
 
-function PageLayoutRow({ children }: PageLayoutRowProps) {
-  return <Flex gap={2}>{children}</Flex>;
+function PageLayoutRow({ grow = false, children }: PageLayoutRowProps) {
+  return (
+    <Flex gap={2} grow={grow}>
+      {children}
+    </Flex>
+  );
 }
 
 function PageLayoutColumn({ children }: PageLayoutColumnProps) {

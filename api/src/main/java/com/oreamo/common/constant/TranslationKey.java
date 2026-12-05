@@ -77,9 +77,9 @@ public class TranslationKey {
             public static final String ROLE = "authority.label.ROLE";
             public static final String ROLE_CODE = "authority.label.ROLE_CODE";
             public static final String ROLE_NAME = "authority.label.ROLE_NAME";
-            public static final String PERMISSION = "authority.label.PERMISSION";
-            public static final String PERMISSION_CODE = "authority.label.PERMISSION_CODE";
-            public static final String PERMISSION_NAME = "authority.label.PERMISSION_NAME";
+            public static final String ACTION = "authority.label.ACTION";
+            public static final String ACTION_CODE = "authority.label.ACTION_CODE";
+            public static final String ACTION_NAME = "authority.label.ACTION_NAME";
         }
 
         public static class Message {

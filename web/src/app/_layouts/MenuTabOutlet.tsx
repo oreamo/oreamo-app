@@ -29,6 +29,7 @@ export function MenuTabOutlet() {
       <StyledMenuTabOutletContainer
         key={`${url}:${refreshKeys[url] ?? 0}`}
         direction="column"
+        grow
         visible={url === pathname}
       >
         {element}

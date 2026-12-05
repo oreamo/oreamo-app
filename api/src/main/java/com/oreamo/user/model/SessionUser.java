@@ -3,7 +3,7 @@ package com.oreamo.user.model;
 import java.util.Collection;
 import java.util.List;
 
-import com.oreamo.authority.model.RolePermission;
+import com.oreamo.authority.model.RoleAction;
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -55,14 +55,13 @@ public class SessionUser implements UserDetails {
         return enabled;
     }
 
-    public SessionUserInfo toPublicInfo(
-            User user, List<RolePermission> rolePermissions, UserProfileImage userProfileImage) {
+    public SessionUserInfo toPublicInfo(User user, List<RoleAction> roleActions, UserProfileImage userProfileImage) {
         return SessionUserInfo.builder()
                 .username(username)
                 .name(user.getName())
                 .email(user.getEmail())
                 .roleCode(roleCode)
-                .rolePermissions(rolePermissions)
+                .roleActions(roleActions)
                 .profileImageFileGroupId(userProfileImage.getFileGroupId())
                 .profileImageFileId(userProfileImage.getFileId())
                 .build();

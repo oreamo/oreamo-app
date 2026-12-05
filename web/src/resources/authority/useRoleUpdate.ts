@@ -9,6 +9,6 @@ export function useRoleUpdate({ roleCode }: UseRoleUpdateOptions) {
   return useAction<RoleUpdate, void>({
     url: `/roles/${roleCode}`,
     method: "put",
-    invalidateUrls: ["/roles", "/permissions"],
+    invalidateUrls: ["/roles", "/actions"],
   });
 }

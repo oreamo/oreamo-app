@@ -21,7 +21,7 @@ public interface MenuRepository {
 
     Optional<Menu> selectMenu(MenuSearch menuSearch);
 
-    List<MenuTreeNode> selectMenuTreeNodes(List<String> menuIds);
+    List<MenuTreeNode> selectMenuTreeNodes(List<String> actionCodes);
 
     int insertMenu(MenuSave menuSave);
 

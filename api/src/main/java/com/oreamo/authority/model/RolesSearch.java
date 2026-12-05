@@ -21,8 +21,8 @@ public class RolesSearch extends Pagination {
     @Schema(description = "Role Name")
     private String roleName;
 
-    @Schema(description = "Permission Codes")
-    private List<String> permissionCodes;
+    @Schema(description = "Action Codes")
+    private List<String> actionCodes;
 
     @Schema(description = "Data Status", example = "ENABLED")
     private String dataStatus;

@@ -15,27 +15,27 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class PermissionOperation extends OperationAuthor {
+public class ActionOperation extends OperationAuthor {
 
     @Valid
-    private List<PermissionSave> permissionSaves;
+    private List<ActionSave> actionSaves;
 
     @Valid
-    private List<PermissionUpdate> permissionUpdates;
+    private List<ActionUpdate> actionUpdates;
 
     @Valid
-    private List<PermissionDelete> permissionDeletes;
+    private List<ActionDelete> actionDeletes;
 
     public boolean hasSaveTargets() {
-        return !CollectionUtils.isEmpty(permissionSaves);
+        return !CollectionUtils.isEmpty(actionSaves);
     }
 
     public boolean hasUpdateTargets() {
-        return !CollectionUtils.isEmpty(permissionUpdates);
+        return !CollectionUtils.isEmpty(actionUpdates);
     }
 
     public boolean hasDeleteTargets() {
-        return !CollectionUtils.isEmpty(permissionDeletes);
+        return !CollectionUtils.isEmpty(actionDeletes);
     }
 
     @Override
@@ -43,15 +43,15 @@ public class PermissionOperation extends OperationAuthor {
         super.setAuthor(author);
 
         if (hasSaveTargets()) {
-            permissionSaves.forEach(permissionSave -> permissionSave.setAuthor(author));
+            actionSaves.forEach(actionSave -> actionSave.setAuthor(author));
         }
 
         if (hasUpdateTargets()) {
-            permissionUpdates.forEach(permissionUpdate -> permissionUpdate.setAuthor(author));
+            actionUpdates.forEach(actionUpdate -> actionUpdate.setAuthor(author));
         }
 
         if (hasDeleteTargets()) {
-            permissionDeletes.forEach(permissionDelete -> permissionDelete.setAuthor(author));
+            actionDeletes.forEach(actionDelete -> actionDelete.setAuthor(author));
         }
     }
 }

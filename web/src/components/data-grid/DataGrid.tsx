@@ -44,6 +44,7 @@ export interface DataGridProps<R extends object> extends AgGridReactProps<R> {
   title?: string;
   pageInfo?: PageInfo<R>;
   visibleRowCount?: 5 | 10 | 20;
+  grow?: boolean;
   readonly?: boolean;
   selectionMode?: "single" | "multi";
   enableSelectByClick?: boolean;
@@ -67,6 +68,7 @@ export function DataGrid<R extends object>({
   pageInfo,
   columnDefs,
   visibleRowCount = 10,
+  grow = false,
   readonly = false,
   selectionMode,
   enableSelectByClick = false,
@@ -193,7 +195,7 @@ export function DataGrid<R extends object>({
   };
 
   return (
-    <Flex direction="column">
+    <Flex direction="column" grow={grow}>
       <DataGridToolbar<R>
         title={title}
         mode={gridMode}
@@ -211,8 +213,12 @@ export function DataGrid<R extends object>({
         onModeChange={setGridMode}
         onSave={onSave}
       />
-      <StyledDataGridWrapper direction="column">
-        <StyledDataGridGroup direction="column" height={gridHeight}>
+      <StyledDataGridWrapper direction="column" grow={grow}>
+        <StyledDataGridGroup
+          direction="column"
+          height={grow ? undefined : gridHeight}
+          grow={grow}
+        >
           <AgGridReact<R>
             ref={(instance) => {
               gridRef.current = instance;
@@ -280,7 +286,7 @@ const StyledDataGridWrapper = styled(Flex)(({ theme }) => ({
 
 const StyledDataGridGroup = styled(Flex, {
   shouldForwardProp: (prop) => prop !== "height",
-})<{ height: number }>(({ theme, height }) => ({
+})<{ height?: number }>(({ theme, height }) => ({
   height,
 
   "& .ag-root-wrapper": {

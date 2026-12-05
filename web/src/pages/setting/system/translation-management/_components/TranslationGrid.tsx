@@ -8,10 +8,9 @@ import {
   DataGridSaveCallbacks,
   DataGridSavePayload,
 } from "@/components/data-grid/DataGrid";
+import { ACTION } from "@/constants/action-constant";
 import { DATE_TIME_FORMAT } from "@/constants/date-time-constant";
 import { GRID_WIDTH } from "@/constants/foundation-constant";
-import { PERMISSION } from "@/constants/permission-constant";
-import { ROUTE } from "@/constants/route-constant";
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useAuthorization } from "@/hooks/useAuthorization";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
@@ -45,11 +44,8 @@ export function TranslationGrid({
     ]);
   const { translate } = useTranslate();
 
-  const { hasPermission } = useAuthorization();
-  const doesNotHaveWritePermission = !hasPermission(
-    ROUTE.SETTING.SYSTEM_SETTING.TRANSLATION_MANAGEMENT.ID,
-    PERMISSION.WRITE,
-  );
+  const { hasAction } = useAuthorization();
+  const doesNotHaveWriteAction = !hasAction(ACTION.ACT_TRANSLATION_WRITE);
 
   const { mutate: operateTranslations } = useTranslationOperation();
 
@@ -104,7 +100,7 @@ export function TranslationGrid({
     <Card>
       <DataGrid<Translation>
         title={translate(TRANSLATION_KEY.translation.label.TRANSLATION)}
-        readonly={doesNotHaveWritePermission}
+        readonly={doesNotHaveWriteAction}
         rowData={rowData}
         columnDefs={[
           {
@@ -250,7 +246,7 @@ export function TranslationGrid({
           translationType={editTranslationTarget?.translationType}
           translationCode={editTranslationTarget?.translationCode}
           translationLocale={editTranslationTarget?.translationLocale}
-          readonly={doesNotHaveWritePermission}
+          readonly={doesNotHaveWriteAction}
           onClose={handleCloseTranslationDialog}
         />
       )}

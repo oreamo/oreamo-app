@@ -14,7 +14,7 @@ import lombok.experimental.SuperBuilder;
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-public class PermissionsSearch extends Pagination {
+public class ActionsSearch extends Pagination {
 
     @Schema(description = "Role Code", example = "ROLE_ADMIN")
     private String roleCode;
@@ -22,14 +22,12 @@ public class PermissionsSearch extends Pagination {
     @Schema(description = "Data Status", example = "ENABLED")
     private String dataStatus;
 
-    public static PermissionsSearch ofEnabled() {
-        return PermissionsSearch.builder()
-                .dataStatus(DataStatus.ENABLED.getValue())
-                .build();
+    public static ActionsSearch ofEnabled() {
+        return ActionsSearch.builder().dataStatus(DataStatus.ENABLED.getValue()).build();
     }
 
-    public static PermissionsSearch ofEnabledRoleCode(String roleCode) {
-        return PermissionsSearch.builder()
+    public static ActionsSearch ofEnabledRoleCode(String roleCode) {
+        return ActionsSearch.builder()
                 .roleCode(roleCode)
                 .dataStatus(DataStatus.ENABLED.getValue())
                 .build();
