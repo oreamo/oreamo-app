@@ -9,10 +9,9 @@ import {
   DataGridSaveCallbacks,
   DataGridSavePayload,
 } from "@/components/data-grid/DataGrid";
+import { ACTION } from "@/constants/action-constant";
 import { DATE_TIME_FORMAT } from "@/constants/date-time-constant";
 import { GRID_WIDTH } from "@/constants/foundation-constant";
-import { PERMISSION } from "@/constants/permission-constant";
-import { ROUTE } from "@/constants/route-constant";
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useAuthorization } from "@/hooks/useAuthorization";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
@@ -42,11 +41,8 @@ export function GroupCodeGrid({
     useCodeOptions(["DATA_STATUS"]);
   const { translate } = useTranslate();
 
-  const { hasPermission } = useAuthorization();
-  const doesNotHaveWritePermission = !hasPermission(
-    ROUTE.SETTING.SYSTEM_SETTING.CODE_MANAGEMENT.ID,
-    PERMISSION.WRITE,
-  );
+  const { hasAction } = useAuthorization();
+  const doesNotHaveWriteAction = !hasAction(ACTION.ACT_GROUP_CODE_WRITE);
 
   const { mutate: operateGroupCodes } = useGroupCodeOperation();
 
@@ -104,7 +100,7 @@ export function GroupCodeGrid({
         childGridIds={["common-code-grid"]}
         title={translate(TRANSLATION_KEY.code.label.GROUP_CODE)}
         visibleRowCount={5}
-        readonly={doesNotHaveWritePermission}
+        readonly={doesNotHaveWriteAction}
         rowData={rowData}
         pageInfo={pageInfo}
         onPaginationChange={onPaginationChange}
@@ -213,7 +209,7 @@ export function GroupCodeGrid({
         <GroupCodeDialog
           open={openGroupCodeDialog}
           groupCodeValue={editGroupCodeTarget}
-          readonly={doesNotHaveWritePermission}
+          readonly={doesNotHaveWriteAction}
           onClose={handleCloseGroupCodeDialog}
         />
       )}

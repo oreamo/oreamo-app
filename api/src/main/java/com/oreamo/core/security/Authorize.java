@@ -5,14 +5,11 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-import com.oreamo.authority.model.PermissionCode;
-import com.oreamo.menu.model.MenuId;
+import com.oreamo.authority.model.ActionCode;
 
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface Authorize {
 
-    MenuId menuId();
-
-    PermissionCode permissionCode();
+    ActionCode action();
 }

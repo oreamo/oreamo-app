@@ -25,5 +25,5 @@ public interface RoleRepository {
 
     int deleteRole(RoleDelete roleDelete);
 
-    int deleteRolePermissionsByRoleDelete(RoleDelete roleDelete);
+    int deleteRoleActionsByRoleDelete(RoleDelete roleDelete);
 }

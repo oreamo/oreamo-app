@@ -8,10 +8,9 @@ import {
   DataGridSaveCallbacks,
   DataGridSavePayload,
 } from "@/components/data-grid/DataGrid";
+import { ACTION } from "@/constants/action-constant";
 import { DATE_TIME_FORMAT } from "@/constants/date-time-constant";
 import { GRID_WIDTH } from "@/constants/foundation-constant";
-import { PERMISSION } from "@/constants/permission-constant";
-import { ROUTE } from "@/constants/route-constant";
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useAuthorization } from "@/hooks/useAuthorization";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
@@ -20,6 +19,7 @@ import { PageInfo } from "@/models/common-model";
 import { Menu } from "@/models/menu-model";
 import { MenuDialog } from "@/pages/setting/system/menu-management/_components/MenuDialog";
 import { MenuIconNameHeader } from "@/pages/setting/system/menu-management/_components/MenuIconNameHeader";
+import { useActionInfos } from "@/resources/authority/useActionInfos";
 import { useMenuOperation } from "@/resources/menu/useMenuOperation";
 
 interface MenuGridProps {
@@ -40,11 +40,10 @@ export function MenuGrid({
     useCodeOptions(["DATA_STATUS", "MENU_TYPE"]);
   const { translate } = useTranslate();
 
-  const { hasPermission } = useAuthorization();
-  const doesNotHaveWritePermission = !hasPermission(
-    ROUTE.SETTING.SYSTEM_SETTING.MENU_MANAGEMENT.ID,
-    PERMISSION.WRITE,
-  );
+  const { data: actionInfos = [] } = useActionInfos();
+
+  const { hasAction } = useAuthorization();
+  const doesNotHaveWriteAction = !hasAction(ACTION.ACT_MENU_WRITE);
 
   const { mutate: operateMenus } = useMenuOperation();
 
@@ -66,12 +65,14 @@ export function MenuGrid({
           parentMenuId: row.parentMenuId,
           sortOrder: row.sortOrder,
           iconName: row.iconName,
+          actionCode: row.actionCode,
           dataStatus: row.dataStatus,
         })),
         menuUpdates: editedRows.map((row) => ({
           menuId: row.menuId,
           menuName: row.menuName,
           iconName: row.iconName,
+          actionCode: row.actionCode,
           dataStatus: row.dataStatus,
         })),
         menuDeletes: deletedRows.map((row) => ({
@@ -97,7 +98,7 @@ export function MenuGrid({
       <DataGrid<Menu>
         title={translate(TRANSLATION_KEY.menu.label.MENU)}
         visibleRowCount={10}
-        readonly={doesNotHaveWritePermission}
+        readonly={doesNotHaveWriteAction}
         rowData={rowData}
         columnDefs={[
           {
@@ -185,6 +186,21 @@ export function MenuGrid({
             editable: true,
           },
           {
+            field: "actionCode",
+            headerName: translate(TRANSLATION_KEY.authority.label.ACTION_CODE),
+            minWidth: GRID_WIDTH.lg,
+            editable: true,
+            context: {
+              cell: {
+                type: "select",
+                options: actionInfos.map((actionInfo) => ({
+                  value: actionInfo.actionCode,
+                  label: actionInfo.actionCode,
+                })),
+              },
+            },
+          },
+          {
             field: "dataStatus",
             headerName: translate(TRANSLATION_KEY.common.label.DATA_STATUS),
             width: GRID_WIDTH.md,
@@ -246,7 +262,7 @@ export function MenuGrid({
         <MenuDialog
           open={openMenuDialog}
           menuValue={editMenuTarget}
-          readonly={doesNotHaveWritePermission}
+          readonly={doesNotHaveWriteAction}
           onClose={handleCloseMenuDialog}
         />
       )}

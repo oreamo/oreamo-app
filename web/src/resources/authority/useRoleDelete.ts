@@ -9,6 +9,6 @@ export function useRoleDelete({ roleCode }: UseRoleDeleteOptions) {
   return useAction<RoleDelete, boolean>({
     url: `/roles/${roleCode}`,
     method: "delete",
-    invalidateUrls: ["/roles", "/permissions"],
+    invalidateUrls: ["/roles", "/actions"],
   });
 }

@@ -4,6 +4,6 @@ import { useAction } from "@/resources/_hooks/useAction";
 export function useRoleOperation() {
   return useAction<RoleOperate, boolean>({
     url: "/roles/operation",
-    invalidateUrls: ["/roles", "/permissions"],
+    invalidateUrls: ["/roles", "/actions"],
   });
 }
