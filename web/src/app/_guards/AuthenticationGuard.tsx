@@ -8,7 +8,7 @@ import { useSessionUserInfo } from "@/resources/user/useSessionUserInfo";
 export function AuthenticationGuard() {
   const { pathname } = useLocation();
 
-  const { data: userInfo, isPending, isError } = useSessionUserInfo();
+  const { data: userInfo, isPending } = useSessionUserInfo();
   const { isLocalMode } = useEnvironment();
 
   const isDevPage = pathname.includes(ROUTE.DEV.PATH);
@@ -18,7 +18,7 @@ export function AuthenticationGuard() {
 
   if (isPending) return null;
 
-  if (!isError && userInfo) {
+  if (userInfo) {
     return <Outlet />;
   }
 
