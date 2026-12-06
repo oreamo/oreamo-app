@@ -75,6 +75,10 @@ declare module "@mui/material/styles" {
   interface ShapeOptions {
     borderRadiusScale?: typeof BORDER_RADIUS;
   }
+
+  interface ZIndex {
+    loadingBar: number;
+  }
 }
 
 declare module "@mui/material/Dialog" {

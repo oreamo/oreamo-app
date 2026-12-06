@@ -164,3 +164,10 @@ export const GRID_WIDTH = {
   lg: 150,
   xl: 200,
 } as const;
+
+export const Z_INDEX = {
+  modal: 1300,
+  loadingBar: 1350,
+  snackbar: 1400,
+  tooltip: 1500,
+} as const;
