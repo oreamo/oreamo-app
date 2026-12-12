@@ -15,7 +15,7 @@ export const httpInstance = axios.create({
   withCredentials: true,
 });
 
-let refreshPromise: Promise<void> | null = null;
+let refreshPromise: Promise<unknown> | null = null;
 
 httpInstance.interceptors.response.use(
   (response) => response,
@@ -33,23 +33,24 @@ httpInstance.interceptors.response.use(
     }
 
     if (error.config?.url === "/session/refresh") {
-      refreshPromise = null;
       throw new AuthenticationError();
     }
 
-    refreshPromise ??= httpInstance.put("/session/refresh").then(() => {
+    refreshPromise ??= httpInstance.put("/session/refresh").finally(() => {
       refreshPromise = null;
     });
 
     try {
       await refreshPromise;
       return httpInstance(error.config);
-    } catch {
-      queryClient.removeQueries({
-        queryKey: [SESSION_QUERY_KEY],
-        predicate: (query) => query.state.fetchStatus !== "fetching",
-      });
-      throw new AuthenticationError();
+    } catch (refreshError) {
+      if (refreshError instanceof AuthenticationError) {
+        queryClient.removeQueries({
+          queryKey: [SESSION_QUERY_KEY],
+          predicate: (query) => query.state.fetchStatus !== "fetching",
+        });
+      }
+      throw refreshError;
     }
   },
 );

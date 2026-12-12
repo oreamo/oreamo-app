@@ -21,6 +21,7 @@ import { tableTheme } from "@/themes/table-theme";
 import { toggleTheme } from "@/themes/toggle-theme";
 import { tooltipTheme } from "@/themes/tooltip-theme";
 import { typographyTheme } from "@/themes/typography-theme";
+import { zIndexTheme } from "@/themes/z-index-theme";
 
 export const theme = createTheme(
   {
@@ -29,6 +30,7 @@ export const theme = createTheme(
     ...spacingTheme,
     ...borderRadiusTheme,
     ...breakpointTheme,
+    ...zIndexTheme,
   },
   alertTheme,
   buttonTheme,

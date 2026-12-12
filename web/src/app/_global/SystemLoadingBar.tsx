@@ -18,11 +18,12 @@ export function SystemLoadingBar() {
   );
 }
 
-const StyledSystemLoadingBarContainer = styled(Flex)({
+const StyledSystemLoadingBarContainer = styled(Flex)(({ theme }) => ({
   width: "100vw",
   height: "100vh",
 
   position: "fixed",
   top: 0,
   left: 0,
-});
+  zIndex: theme.zIndex.loadingBar,
+}));
