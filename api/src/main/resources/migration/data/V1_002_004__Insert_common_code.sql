@@ -5,6 +5,8 @@ VALUES ('DATA_STATUS', 'ENABLED', 'Enabled', 'Data status Enabled', 'ENABLED', 1
      , ('MENU_TYPE', 'NAV', 'Navigation', 'Navigation', 'ENABLED', 2)
      , ('MENU_TYPE', 'PAGE', 'Page', 'Page', 'ENABLED', 3)
      , ('MENU_TYPE', 'TAB', 'Tab', 'Tab', 'ENABLED', 4)
+     , ('ACTION_TYPE', 'ACCESS', 'Access', 'Access Action Type', 'ENABLED', 1)
+     , ('ACTION_TYPE', 'FUNCTION', 'Function', 'Function Action Type', 'ENABLED', 2)
      , ('TRANSLATION_GROUP', 'COMMON', 'Common', 'Common Translation', 'ENABLED', 1)
      , ('TRANSLATION_GROUP', 'USER', 'User', 'User Translation', 'ENABLED', 2)
      , ('TRANSLATION_GROUP', 'CODE', 'Code', 'Code Translation', 'ENABLED', 3)

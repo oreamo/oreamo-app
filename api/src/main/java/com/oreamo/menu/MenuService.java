@@ -10,6 +10,8 @@ import java.util.stream.Collectors;
 
 import com.github.pagehelper.Page;
 import com.oreamo.authority.ActionService;
+import com.oreamo.authority.model.Action;
+import com.oreamo.authority.model.ActionSearch;
 import com.oreamo.authority.model.ActionsSearch;
 import com.oreamo.authority.model.RoleAction;
 import com.oreamo.common.constant.TranslationKey;
@@ -19,6 +21,7 @@ import com.oreamo.menu.model.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
+import org.springframework.util.StringUtils;
 
 import lombok.RequiredArgsConstructor;
 
@@ -91,6 +94,8 @@ public class MenuService {
             validateParentMenuEnabled(menuSave.getParentMenuId());
         }
 
+        validateAccessAction(menuSave.getActionCode());
+
         int createdCount = menuRepository.insertMenu(menuSave);
         if (createdCount == 0) {
             throw new RestException(TranslationKey.Common.Message.CREATE_FAILURE);
@@ -110,6 +115,8 @@ public class MenuService {
         if (menuUpdate.isEnabled() && menu.hasParentMenu()) {
             validateParentMenuEnabled(menu.getParentMenuId());
         }
+
+        validateAccessAction(menuUpdate.getActionCode());
 
         int updatedMenuCount = menuRepository.updateMenu(menuUpdate);
         if (updatedMenuCount == 0) {
@@ -174,6 +181,18 @@ public class MenuService {
                         HashMap::new,
                         (map, menu) -> map.put(menu.getMenuId(), menu.getParentMenuId()),
                         HashMap::putAll);
+    }
+
+    private void validateAccessAction(String actionCode) {
+        if (!StringUtils.hasText(actionCode)) {
+            return;
+        }
+
+        Action action = actionService.getAction(ActionSearch.ofActionCode(actionCode));
+
+        if (!action.isAccess()) {
+            throw new RestException(TranslationKey.Menu.Message.MENU_ACTION_FAILURE_BY_NON_ACCESS_ACTION);
+        }
     }
 
     private void validateParentMenuEnabled(String parentMenuId) {

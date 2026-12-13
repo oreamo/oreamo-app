@@ -102,6 +102,7 @@ export const TRANSLATION_KEY = {
       ACTION: "authority.label.ACTION",
       ACTION_CODE: "authority.label.ACTION_CODE",
       ACTION_NAME: "authority.label.ACTION_NAME",
+      ACTION_TYPE: "authority.label.ACTION_TYPE",
     },
   },
   user: {

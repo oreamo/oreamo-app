@@ -11,7 +11,7 @@ export function AuthorizationGuard() {
   const { isAuthorizedMenu, isReadyToAuthorize } = useAuthorization();
   const { isLocalMode } = useEnvironment();
 
-  const isDevPage = pathname.includes(ROUTE.DEV.PATH);
+  const isDevPage = pathname.startsWith(`${ROUTE.DEV.URL}/`);
   if (isLocalMode && isDevPage) {
     return <Outlet />;
   }

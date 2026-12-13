@@ -20,7 +20,7 @@ export function DetailForm<TFieldValues extends FieldValues>({
 }: DetailFormProps<TFieldValues>) {
   return (
     <DataForm form={form} onEnter={onEnter}>
-      <StyledDetailFormContainer template="240px minmax(0, 1fr)">
+      <StyledDetailFormContainer template="minmax(160px, max-content) minmax(0, 1fr)">
         {children}
       </StyledDetailFormContainer>
     </DataForm>

@@ -26,7 +26,10 @@ export function ActionDialog({
   readonly = false,
   onClose,
 }: ActionDialogProps) {
-  const { getCodeOptions: getOptions } = useCodeOptions(["DATA_STATUS"]);
+  const { getCodeOptions: getOptions } = useCodeOptions([
+    "DATA_STATUS",
+    "ACTION_TYPE",
+  ]);
   const { translate } = useTranslate();
 
   const { data: action, isEnabled: isEditMode } = useAction({
@@ -60,6 +63,7 @@ export function ActionDialog({
       {
         actionCode: data.actionCode,
         actionName: data.actionName,
+        actionType: data.actionType,
         actionDescription: data.actionDescription,
         sortOrder: data.sortOrder,
         dataStatus: data.dataStatus,
@@ -107,6 +111,18 @@ export function ActionDialog({
           required
           readonly={readonly}
           maxLength={100}
+        />
+      </DetailForm.Item>
+      <DetailForm.Item
+        title={translate(TRANSLATION_KEY.authority.label.ACTION_TYPE)}
+        required
+      >
+        <SelectInputField<Action, "actionType">
+          name="actionType"
+          label={translate(TRANSLATION_KEY.authority.label.ACTION_TYPE)}
+          required
+          readonly={isEditMode || readonly}
+          options={getOptions("ACTION_TYPE")}
         />
       </DetailForm.Item>
       <DetailForm.Item
