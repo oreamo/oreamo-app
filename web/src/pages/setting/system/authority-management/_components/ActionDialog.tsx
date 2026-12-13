@@ -50,7 +50,6 @@ export function ActionDialog({
         {
           actionCode: data.actionCode,
           actionName: data.actionName,
-          actionType: data.actionType,
           actionDescription: data.actionDescription,
           sortOrder: data.sortOrder,
           dataStatus: data.dataStatus,
@@ -122,7 +121,7 @@ export function ActionDialog({
           name="actionType"
           label={translate(TRANSLATION_KEY.authority.label.ACTION_TYPE)}
           required
-          readonly={readonly}
+          readonly={isEditMode || readonly}
           options={getOptions("ACTION_TYPE")}
         />
       </DetailForm.Item>

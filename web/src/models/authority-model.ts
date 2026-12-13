@@ -76,7 +76,6 @@ export interface ActionSave {
 export interface ActionUpdate {
   actionCode: string;
   actionName: string;
-  actionType: string;
   actionDescription?: string;
   sortOrder: number;
   dataStatus: string;

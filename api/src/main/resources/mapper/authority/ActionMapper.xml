@@ -94,7 +94,6 @@
             parameterType="com.oreamo.authority.model.ActionUpdate">
         UPDATE TB_ACTION
            SET ACTION_NAME = #{actionName}
-             , ACTION_TYPE = #{actionType}
              , ACTION_DESC = #{actionDescription}
              , DATA_STATUS = #{dataStatus}
              , SORT_ORDER  = #{sortOrder}

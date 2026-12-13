@@ -64,7 +64,6 @@ export function ActionGrid({
         actionUpdates: editedRows.map((row) => ({
           actionCode: row.actionCode,
           actionName: row.actionName,
-          actionType: row.actionType,
           actionDescription: row.actionDescription,
           sortOrder: row.sortOrder,
           dataStatus: row.dataStatus,
@@ -131,6 +130,7 @@ export function ActionGrid({
               cell: {
                 type: "select",
                 options: getOptions("ACTION_TYPE"),
+                addable: true,
               },
             },
             valueFormatter: (params) => {
