@@ -9,19 +9,39 @@ spring:
     always-use-message-format: true
     use-code-as-default-message: false
 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/oreamo
+    username: oreamo
+    password: 1q2w3e4r!
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+
+  flyway:
+    enabled: true
+    locations: classpath:migration
+    baseline-on-migrate: true
+    clean-disabled: false
+    clean-on-error: ${FLYWAY_CLEAN_ON_ERROR:false}
+
   servlet:
     multipart:
       max-file-size: 30MB
       max-request-size: 30MB
 
   security:
+    secret:
+      token: ${SPRING_SECURITY_JWT_SECRET_VALUE:SPRING_SECURITY_JWT_SECRET_VALUE}
     expiration:
       access-token: 300000 # 300000 # 5분
       refresh-token: 3600000 # 1시간
     cookie:
       access-token: ACCESS_TOKEN
       refresh-token: REFRESH_TOKEN
-      secure: true
+      secure: false
     password:
       initial: "1q2w3e4r!"
     url:
@@ -42,3 +62,18 @@ mybatis:
 pagehelper:
   helper-dialect: postgresql
   params: count=countSql
+
+app:
+  client:
+    base-url: http://localhost:3000
+  agent:
+    base-url: http://localhost:8000
+    server-key: ${OREAMO_SERVER_KEY:OREAMO_SERVER_KEY}
+
+aws:
+  region: ap-northeast-2
+  s3:
+    endpoint: http://localhost:4566
+    bucket: oreamo
+    access-key: test
+    secret-key: test

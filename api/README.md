@@ -47,16 +47,13 @@ The server runs on `http://localhost:8080`.
 
 ## Environment
 
-| Profile       | Config File                   | Description                            |
-| ------------- | ----------------------------- | -------------------------------------- |
-| `local`       | `application-local.yml`       | Local development with Docker services |
-| `development` | `application-development.yml` | Development server                     |
-| `production`  | `application-production.yml`  | Production server                      |
+`application.yml` is for local development with Docker services.
 
-| Variable                           | Description                               |
-| ---------------------------------- | ----------------------------------------- |
-| `SPRING_SECURITY_JWT_SECRET_VALUE` | Secret key for JWT signing                |
-| `FLYWAY_CLEAN_ON_ERROR`            | Clean database on migration error (local) |
+On a server, set the values with environment variables.
+
+| Variable                | Description                                            |
+| ----------------------- | ------------------------------------------------------ |
+| `FLYWAY_CLEAN_ON_ERROR` | Clean database on migration error (`true` with `make`) |
 
 ## Scripts
 
