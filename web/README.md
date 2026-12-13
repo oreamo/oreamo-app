@@ -43,28 +43,23 @@ The dev server runs on `http://localhost:3000`.
 
 ## Environment
 
-| Mode          | Env File           | Description                     |
-| ------------- | ------------------ | ------------------------------- |
-| `local-mode`  | `.env.local-mode`  | Local development               |
-| `development` | `.env.development` | Development server              |
-| `production`  | `.env.production`  | Production (storage encryption) |
+`.env` is for local development.
 
-| Variable                  | Description                                        |
-| ------------------------- | -------------------------------------------------- |
-| `VITE_API_URL`            | API server base URL                                |
-| `VITE_ENCRYPT_SECRET_KEY` | Secret key for local storage encryption (prd only) |
+| Variable                  | Description                             |
+| ------------------------- | --------------------------------------- |
+| `VITE_API_URL`            | API server base URL                     |
+| `VITE_ENCRYPT_SECRET_KEY` | Secret key for local storage encryption |
+
+On a server, set `API_URL` of the container. It replaces `VITE_API_URL` when the container starts.
 
 ## Scripts
 
-| Script              | Description                          |
-| ------------------- | ------------------------------------ |
-| `pnpm dev`          | Run dev server in `local-mode`       |
-| `pnpm dev:dev`      | Run dev server in `development` mode |
-| `pnpm dev:prd`      | Run dev server in `production` mode  |
-| `pnpm build`        | Type check and build for production  |
-| `pnpm build:dev`    | Type check and build for development |
-| `pnpm lint`         | Run ESLint                           |
-| `pnpm lint:fix`     | Run ESLint with auto fix             |
-| `pnpm format`       | Format with Prettier                 |
-| `pnpm format:check` | Check formatting with Prettier       |
-| `pnpm preview`      | Preview the build output             |
+| Script              | Description                         |
+| ------------------- | ----------------------------------- |
+| `pnpm dev`          | Run dev server in `local-mode`      |
+| `pnpm build`        | Type check and build for production |
+| `pnpm lint`         | Run ESLint                          |
+| `pnpm lint:fix`     | Run ESLint with auto fix            |
+| `pnpm format`       | Format with Prettier                |
+| `pnpm format:check` | Check formatting with Prettier      |
+| `pnpm preview`      | Preview the build output            |
