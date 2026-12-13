@@ -31,6 +31,11 @@ export const ROUTE = {
       ID: "PROJECT_SETTING",
       PATH: "project",
       URL: "/setting/project",
+      GENERAL: {
+        ID: "GENERAL",
+        PATH: "general",
+        URL: "/setting/project/general",
+      },
     },
     SERVICE_SETTING: {
       ID: "SERVICE_SETTING",
