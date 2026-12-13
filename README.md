@@ -47,6 +47,7 @@ Run `make {command} {targets}` at the repository root. Without a target, it runs
 | `make lint-fix`   | `web`, `agent`                                                               | Fix lint                                    |
 | `make format`     | `web`, `api`, `agent`                                                        | Check format                                |
 | `make format-fix` | `web`, `api`, `agent`                                                        | Fix format                                  |
+| `make server`     | `open` or `close`                                                            | Make the server install bundle              |
 | `make help`       | -                                                                            | Show the commands and their targets         |
 
 `service` is `web`, `api` and `agent`, and `infra` is `postgres`, `redis` and `localstack`.
@@ -78,3 +79,26 @@ make format-fix web agent
 | `web`   | http://localhost:3000 |
 | `api`   | http://localhost:8080 |
 | `agent` | http://localhost:8000 |
+
+## Server Installation
+
+`make server {open|close}` writes `bundle/oreamo-server-{mode}-{tag}.tar` and its `.sha256` file. The tag is `latest`, or the value of `TAG`.
+
+| Mode    | Server network | Bundle                        | File storage |
+| ------- | -------------- | ----------------------------- | ------------ |
+| `open`  | Internet       | Compose file and `init.sh`    | AWS S3       |
+| `close` | Closed network | The above and all the images  | `localstack` |
+
+`localstack` does not keep the files when its container restarts.
+
+The service images are pulled from GHCR, so they must be published first. If they are private, run `docker login ghcr.io` on the machine which makes a `close` bundle, or on the server of an `open` bundle.
+
+On the server, run:
+
+```bash
+sha256sum -c oreamo-server-close-latest.tar.sha256
+tar -xf oreamo-server-close-latest.tar
+cd oreamo
+./init.sh
+docker compose up -d
+```

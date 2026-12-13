@@ -1,7 +1,7 @@
 INFRA := postgres redis localstack
 SERVICE := web api agent
 
-.PHONY: init up down lint lint-fix format format-fix build run stop logs status help infra service $(INFRA) $(SERVICE)
+.PHONY: init up down lint lint-fix format format-fix build run stop logs status server help infra service open close $(INFRA) $(SERVICE)
 
 TARGET_up := service infra
 TARGET_down := $(TARGET_up)
@@ -14,6 +14,7 @@ TARGET_run := web api agent
 TARGET_stop := web api agent
 TARGET_logs := web api agent
 TARGET_status := infra service $(INFRA) $(SERVICE)
+TARGET_server := open close
 
 DEFAULT_status := service infra
 
@@ -39,6 +40,9 @@ logs:
 status:
 	@bash scripts/status.sh $(SERVICES)
 
+server:
+	@bash scripts/bundle.sh $(ARGS)
+
 help:
 	@echo "Usage: make {command} {targets}"
 	@echo
@@ -55,9 +59,10 @@ help:
 	@echo "  lint-fix     Fix lint                                     (web, agent)"
 	@echo "  format       Check format                                 (web, api, agent)"
 	@echo "  format-fix   Fix format                                   (web, api, agent)"
+	@echo "  server       Make the server install bundle               (open, close)"
 	@echo "  help         Show this help"
 	@echo
 	@echo "Without targets, it runs all targets of the command."
 
-infra service $(INFRA) $(SERVICE):
+infra service open close $(INFRA) $(SERVICE):
 	@:
