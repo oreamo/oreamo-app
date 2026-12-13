@@ -7,7 +7,7 @@ import {
   UnexpectedError,
 } from "@/models/error-model";
 
-export const API_URL = import.meta.env.VITE_API_URL;
+export const API_URL = window.API_URL || import.meta.env.VITE_API_URL;
 const SESSION_QUERY_KEY = "session";
 
 export const httpInstance = axios.create({
