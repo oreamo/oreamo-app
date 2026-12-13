@@ -49,14 +49,14 @@ The server runs on `http://localhost:8080`.
 
 | Profile       | Config File                   | Description                            |
 | ------------- | ----------------------------- | -------------------------------------- |
-| `local`       | `application-local.yml`       | Local development with Docker services |
-| `development` | `application-development.yml` | Development server                     |
-| `production`  | `application-production.yml`  | Production server                      |
+| `development` | `application-development.yml` | Local development with Docker services |
+| `production`  | `application-production.yml`  | Docker image                           |
 
-| Variable                           | Description                               |
-| ---------------------------------- | ----------------------------------------- |
-| `SPRING_SECURITY_JWT_SECRET_VALUE` | Secret key for JWT signing                |
-| `FLYWAY_CLEAN_ON_ERROR`            | Clean database on migration error (local) |
+`application.yml` has the common settings. `development` is used without a setting, and on a server, set the values of `production` with environment variables.
+
+| Variable                | Description                                            |
+| ----------------------- | ------------------------------------------------------ |
+| `FLYWAY_CLEAN_ON_ERROR` | Clean database on migration error (`true` with `make`) |
 
 ## Scripts
 

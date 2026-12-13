@@ -13,5 +13,3 @@
 - {List changes of the change}
 
 ##### {Changes can be multiple}
-
-{Write `Closes #{number}` for each issue, one per line. Remove this line if there is no issue}

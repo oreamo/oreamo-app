@@ -47,6 +47,7 @@ Run `make {command} {targets}` at the repository root. Without a target, it runs
 | `make lint-fix`   | `web`, `agent`                                                               | Fix lint                                    |
 | `make format`     | `web`, `api`, `agent`                                                        | Check format                                |
 | `make format-fix` | `web`, `api`, `agent`                                                        | Fix format                                  |
+| `make server`     | `open` or `close`                                                            | Make the server install bundle              |
 | `make help`       | -                                                                            | Show the commands and their targets         |
 
 `service` is `web`, `api` and `agent`, and `infra` is `postgres`, `redis` and `localstack`.
@@ -78,3 +79,21 @@ make format-fix web agent
 | `web`   | http://localhost:3000 |
 | `api`   | http://localhost:8080 |
 | `agent` | http://localhost:8000 |
+
+## Server Installation
+
+Make the bundle, which is written to `bundle/` with its `.sha256` file. The service images must be published to GHCR first.
+
+| Command             | Server network | Bundle                       | File storage |
+| ------------------- | -------------- | ---------------------------- | ------------ |
+| `make server open`  | Internet       | Compose file and `init.sh`   | AWS S3       |
+| `make server close` | Closed network | The above and all the images | `localstack` |
+
+Copy the bundle to the server and run it. `init.sh` asks for the settings and writes `.env`.
+
+```bash
+tar -xf oreamo-server-{mode}-latest.tar
+cd oreamo
+./init.sh
+docker compose up -d
+```

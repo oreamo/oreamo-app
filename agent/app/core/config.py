@@ -1,5 +1,3 @@
-import os
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -20,7 +18,7 @@ class Settings(BaseSettings):
 
     debug: bool = False
 
-    model_config = SettingsConfigDict(env_file=f".env.{os.getenv('APP_ENV', 'local')}")
+    model_config = SettingsConfigDict(env_file=(".env", ".env.local"))
 
     @property
     def database_url(self) -> URL:

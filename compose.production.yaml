@@ -1,0 +1,81 @@
+name: oreamo
+
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: oreamo
+      POSTGRES_USER: oreamo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oreamo -d oreamo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  redis:
+    image: redis:8
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+  localstack:
+    image: localstack/localstack:4.14.0
+    profiles: [close]
+    restart: unless-stopped
+    environment:
+      SERVICES: s3
+      AWS_DEFAULT_REGION: ${AWS_REGION}
+    volumes:
+      - ./localstack/init:/etc/localstack/init/ready.d
+  web:
+    image: ghcr.io/oreamo/oreamo-app-web:${OREAMO_VERSION}
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT}:3000"
+    environment:
+      API_URL: ${API_URL}
+  api:
+    image: ghcr.io/oreamo/oreamo-app-api:${OREAMO_VERSION}
+    restart: unless-stopped
+    ports:
+      - "${API_PORT}:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/oreamo
+      SPRING_DATASOURCE_USERNAME: oreamo
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?}
+      SPRING_DATA_REDIS_HOST: redis
+      FLYWAY_CLEAN_ON_ERROR: "false"
+      APP_AGENT_BASEURL: http://agent:8000
+      APP_AGENT_SERVERKEY: ${SERVER_KEY:?}
+      APP_CLIENT_BASEURL: ${WEB_URL}
+      SPRING_SECURITY_SECRET_TOKEN: ${JWT_SECRET:?}
+      SPRING_SECURITY_COOKIE_SECURE: ${COOKIE_SECURE}
+      SPRING_SECURITY_PASSWORD_INITIAL: ${INITIAL_PASSWORD:?}
+      AWS_REGION: ${AWS_REGION}
+      AWS_S3_ENDPOINT: ${S3_ENDPOINT}
+      AWS_S3_BUCKET: ${S3_BUCKET}
+      AWS_S3_ACCESSKEY: ${S3_ACCESS_KEY:?}
+      AWS_S3_SECRETKEY: ${S3_SECRET_KEY:?}
+    depends_on:
+      postgres:
+        condition: service_healthy
+  agent:
+    image: ghcr.io/oreamo/oreamo-app-agent:${OREAMO_VERSION}
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_NAME: oreamo
+      DB_USERNAME: oreamo
+      DB_PASSWORD: ${DB_PASSWORD:?}
+      REDIS_HOST: redis
+      OREAMO_SERVER_KEY: ${SERVER_KEY:?}
+      DEBUG: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  redis-data:

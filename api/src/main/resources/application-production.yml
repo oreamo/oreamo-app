@@ -1,8 +1,32 @@
 spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST}
+
   security:
     secret:
-      token: ${SPRING_SECURITY_JWT_SECRET_VALUE}
+      token: ${SPRING_SECURITY_SECRET_TOKEN}
+    cookie:
+      secure: true
+    password:
+      initial: ${SPRING_SECURITY_PASSWORD_INITIAL}
 
 app:
+  client:
+    base-url: ${APP_CLIENT_BASEURL}
   agent:
-    server-key: ${OREAMO_SERVER_KEY}
+    base-url: ${APP_AGENT_BASEURL}
+    server-key: ${APP_AGENT_SERVERKEY}
+
+aws:
+  region: ${AWS_REGION}
+  s3:
+    endpoint: ${AWS_S3_ENDPOINT}
+    bucket: ${AWS_S3_BUCKET}
+    access-key: ${AWS_S3_ACCESSKEY}
+    secret-key: ${AWS_S3_SECRETKEY}

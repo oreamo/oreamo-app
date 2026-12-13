@@ -4,5 +4,11 @@
 .vscode/
 *.swp
 
+# Secrets of the local development
+.env.local
+
 # Node
 node_modules/
+
+# Bundle
+bundle/

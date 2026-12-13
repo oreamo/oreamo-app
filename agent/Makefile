@@ -1,13 +1,10 @@
-.PHONY: sync run run-dev lint lint-fix format typecheck check migrate migrate-dev
+.PHONY: sync run lint lint-fix format typecheck check migrate
 
 sync:
 	uv sync
 
 run:
 	uv run uvicorn app.main:app --reload --port 8000
-
-run-dev:
-	APP_ENV=dev uv run uvicorn app.main:app --port 8000
 
 lint:
 	uv run ruff check .
@@ -28,6 +25,3 @@ check:
 
 migrate:
 	uv run alembic upgrade head
-
-migrate-dev:
-	APP_ENV=dev uv run alembic upgrade head

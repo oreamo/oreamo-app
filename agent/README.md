@@ -45,17 +45,13 @@ The server runs on `http://localhost:8000`.
 
 ## Environment
 
-| `APP_ENV` | Config File  | Description                            |
-| --------- | ------------ | -------------------------------------- |
-| `local`   | `.env.local` | Local development with Docker services |
-| `dev`     | `.env.dev`   | Development server                     |
-| `prd`     | `.env.prd`   | Production server                      |
+`.env` is for local development with Docker services. Write the secrets in `.env.local`, which is not committed and overrides `.env`.
 
 | Variable            | Description                               |
 | ------------------- | ----------------------------------------- |
 | `DB_CLEAN_ON_ERROR` | Clean database on migration error (local) |
 
-See `.env.example` for all variables.
+On a server, set the values with environment variables.
 
 ## Scripts
 

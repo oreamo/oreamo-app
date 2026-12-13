@@ -14,11 +14,8 @@
     }
   },
   "scripts": {
-    "dev": "vite --mode local-mode",
-    "dev:dev": "vite --mode development",
-    "dev:prd": "vite --mode production",
+    "dev": "vite",
     "build": "tsc -b && vite build --mode production",
-    "build:dev": "tsc -b && vite build --mode development",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",

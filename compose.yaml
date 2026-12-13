@@ -36,6 +36,8 @@ services:
     build: ./web
     ports:
       - "3000:3000"
+    environment:
+      API_URL: http://localhost:8080
   api:
     container_name: oreamo-api
     image: oreamo-app-api:1.0.0
@@ -43,11 +45,22 @@ services:
     ports:
       - "8080:8080"
     environment:
-      SPRING_PROFILES_ACTIVE: local
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/oreamo
+      SPRING_DATASOURCE_USERNAME: oreamo
+      SPRING_DATASOURCE_PASSWORD: "1q2w3e4r!"
       SPRING_DATA_REDIS_HOST: redis
+      FLYWAY_CLEAN_ON_ERROR: "true"
       AWS_S3_ENDPOINT: http://localstack:4566
       APP_AGENT_BASEURL: http://agent:8000
+      APP_AGENT_SERVERKEY: "OREAMO_SERVER_KEY"
+      APP_CLIENT_BASEURL: http://localhost:3000
+      SPRING_SECURITY_SECRET_TOKEN: "SPRING_SECURITY_JWT_SECRET_VALUE"
+      SPRING_SECURITY_COOKIE_SECURE: "false"
+      SPRING_SECURITY_PASSWORD_INITIAL: "1q2w3e4r!"
+      AWS_REGION: ap-northeast-2
+      AWS_S3_BUCKET: oreamo
+      AWS_S3_ACCESSKEY: "test"
+      AWS_S3_SECRETKEY: "test"
     depends_on:
       postgres:
         condition: service_healthy
@@ -57,10 +70,13 @@ services:
     build: ./agent
     ports:
       - "8000:8000"
-    env_file:
-      - ./agent/.env.local
     environment:
       DB_HOST: postgres
+      DB_NAME: oreamo
+      DB_USERNAME: oreamo
+      DB_PASSWORD: "1q2w3e4r!"
+      OREAMO_SERVER_KEY: "OREAMO_SERVER_KEY"
+      DEBUG: "true"
       REDIS_HOST: redis
       AWS_S3_ENDPOINT: http://localstack:4566
 
