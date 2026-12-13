@@ -26,4 +26,8 @@ VALUES ('ACT_MAIN_PAGE_ACCESS', 'Main Page Access', 'ACCESS', 'Allows access to 
      , ('ACT_DEV_DISPLAY_PAGE_ACCESS', 'Dev Display Page Access', 'ACCESS', 'Allows access to the display page of the design system in the development menu.', 25)
      , ('ACT_DEV_LAYOUT_PAGE_ACCESS', 'Dev Layout Page Access', 'ACCESS', 'Allows access to the layout page of the design system in the development menu.', 26)
      , ('ACT_DEV_OVERLAY_PAGE_ACCESS', 'Dev Overlay Page Access', 'ACCESS', 'Allows access to the overlay page of the design system in the development menu.', 27)
-     , ('ACT_DEV_EDITOR_PAGE_ACCESS', 'Dev Editor Page Access', 'ACCESS', 'Allows access to the editor page of the solutions in the development menu.', 28);
+     , ('ACT_DEV_EDITOR_PAGE_ACCESS', 'Dev Editor Page Access', 'ACCESS', 'Allows access to the editor page of the solutions in the development menu.', 28)
+     , ('ACT_PROJECT_PAGE_ACCESS', 'Project Page Access', 'ACCESS', 'Allows access to the project setting page, and shows its menu.', 29)
+     , ('ACT_PROJECT_WRITE', 'Project Write', 'FUNCTION', 'Allows creating, updating and deleting the project settings.', 30)
+     , ('ACT_LLM_PAGE_ACCESS', 'LLM Page Access', 'ACCESS', 'Allows access to the LLM setting page of the service, and shows its menu.', 31)
+     , ('ACT_LLM_WRITE', 'LLM Write', 'FUNCTION', 'Allows creating, updating and deleting the LLM settings.', 32);

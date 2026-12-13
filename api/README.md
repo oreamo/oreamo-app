@@ -43,7 +43,7 @@ The server runs on `http://localhost:8080`.
 
 - Swagger UI: `http://localhost:8080/swagger-ui/index.html`
 - Flyway creates tables and inserts mock data on startup.
-- Default accounts: `oreamo-system`, `oreamo-admin`, `oreamo-user`
+- Default accounts: `oreamo-system`, `oreamo-admin`, `oreamo-manager`, `oreamo-user`
 
 ## Environment
 

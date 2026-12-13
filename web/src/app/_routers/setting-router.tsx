@@ -1,6 +1,8 @@
 import { RouteObject } from "react-router";
 
 import { ROUTE } from "@/constants/route-constant";
+import { ProjectPage } from "@/pages/setting/project/ProjectPage";
+import { LlmPage } from "@/pages/setting/service/llm/LlmPage";
 import { AuthorityManagementPage } from "@/pages/setting/system/authority-management/AuthorityManagementPage";
 import { CodeManagementPage } from "@/pages/setting/system/code-management/CodeManagementPage";
 import { MenuManagementPage } from "@/pages/setting/system/menu-management/MenuManagementPage";
@@ -21,6 +23,22 @@ export const SettingRouter: RouteObject[] = [
             id: ROUTE.SETTING.USER_SETTING.PROFILE.ID,
             path: ROUTE.SETTING.USER_SETTING.PROFILE.PATH,
             element: <ProfilePage />,
+          },
+        ],
+      },
+      {
+        id: ROUTE.SETTING.PROJECT_SETTING.ID,
+        path: ROUTE.SETTING.PROJECT_SETTING.PATH,
+        element: <ProjectPage />,
+      },
+      {
+        id: ROUTE.SETTING.SERVICE_SETTING.ID,
+        path: ROUTE.SETTING.SERVICE_SETTING.PATH,
+        children: [
+          {
+            id: ROUTE.SETTING.SERVICE_SETTING.LLM.ID,
+            path: ROUTE.SETTING.SERVICE_SETTING.LLM.PATH,
+            element: <LlmPage />,
           },
         ],
       },

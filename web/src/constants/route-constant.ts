@@ -27,6 +27,21 @@ export const ROUTE = {
         URL: "/setting/user/profile",
       },
     },
+    PROJECT_SETTING: {
+      ID: "PROJECT_SETTING",
+      PATH: "project",
+      URL: "/setting/project",
+    },
+    SERVICE_SETTING: {
+      ID: "SERVICE_SETTING",
+      PATH: "service",
+      URL: "/setting/service",
+      LLM: {
+        ID: "LLM",
+        PATH: "llm",
+        URL: "/setting/service/llm",
+      },
+    },
     SYSTEM_SETTING: {
       ID: "SYSTEM_SETTING",
       PATH: "system",
