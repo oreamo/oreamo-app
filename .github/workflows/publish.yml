@@ -3,6 +3,7 @@ name: Publish
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   workflow_dispatch:
 
 jobs:
@@ -30,9 +31,11 @@ jobs:
         id: meta
         with:
           images: ghcr.io/${{ github.repository }}-${{ matrix.service }}
+          # latest is added by the latest job only.
+          flavor: latest=false
           tags: |
             type=sha
-            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+            type=semver,pattern={{version}}
 
       - uses: docker/build-push-action@v7
         with:
@@ -42,3 +45,25 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=${{ matrix.service }}
           cache-to: type=gha,scope=${{ matrix.service }},mode=max
+
+  # Move latest only after every image is published, so that the services stay on one commit.
+  latest:
+    needs: image
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    steps:
+      - uses: docker/setup-buildx-action@v4
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - run: |
+          for service in web api agent; do
+            image="ghcr.io/${{ github.repository }}-$service"
+            docker buildx imagetools create --tag "$image:latest" "$image:sha-${GITHUB_SHA::7}"
+          done
