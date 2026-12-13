@@ -45,7 +45,7 @@ The server runs on `http://localhost:8000`.
 
 ## Environment
 
-`.env` is for local development with Docker services.
+`.env` is for local development with Docker services. Write the secrets in `.env.local`, which is not committed and overrides `.env`.
 
 | Variable            | Description                               |
 | ------------------- | ----------------------------------------- |

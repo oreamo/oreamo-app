@@ -18,7 +18,7 @@ class Settings(BaseSettings):
 
     debug: bool = False
 
-    model_config = SettingsConfigDict(env_file=".env")
+    model_config = SettingsConfigDict(env_file=(".env", ".env.local"))
 
     @property
     def database_url(self) -> URL:
