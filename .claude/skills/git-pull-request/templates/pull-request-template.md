@@ -14,4 +14,4 @@
 
 ##### {Changes can be multiple}
 
-{Write `Closes #{number}` for each issue, one per line. Remove this line if there is no issue}
+{Write `Closes #{number}` or `Refs #{number}` for each issue, one per line. Remove this line if there is no issue}

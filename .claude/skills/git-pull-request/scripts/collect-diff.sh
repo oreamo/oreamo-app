@@ -45,6 +45,12 @@ echo "### Labels"
 gh label list --limit 100 --json name,description --jq '.[] | "- \(.name): \(.description)"'
 echo
 
+echo "### Open Issues"
+gh issue list --state open --limit 100 \
+  --json number,title,body \
+  --jq 'if length == 0 then "None" else .[] | "#### #\(.number): \(.title)\n\(.body)\n" end'
+echo
+
 echo "### Changed Files"
 git diff --name-status "origin/$base...HEAD"
 echo
