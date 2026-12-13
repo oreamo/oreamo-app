@@ -9,10 +9,10 @@ export function AuthenticationGuard() {
   const { pathname } = useLocation();
 
   const { data: userInfo, isPending } = useSessionUserInfo();
-  const { isLocalMode } = useEnvironment();
+  const { isDevelopment } = useEnvironment();
 
   const isDevPage = pathname.includes(ROUTE.DEV.PATH);
-  if (isLocalMode && isDevPage) {
+  if (isDevelopment && isDevPage) {
     return <Outlet />;
   }
 

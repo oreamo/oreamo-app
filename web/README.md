@@ -43,7 +43,10 @@ The dev server runs on `http://localhost:3000`.
 
 ## Environment
 
-`.env` is for local development.
+| Mode          | Env File           | Description       |
+| ------------- | ------------------ | ----------------- |
+| `development` | `.env.development` | Local development |
+| `production`  | `.env.production`  | Build             |
 
 | Variable                  | Description                             |
 | ------------------------- | --------------------------------------- |
@@ -56,7 +59,7 @@ On a server, set `API_URL` of the container. It replaces `VITE_API_URL` when the
 
 | Script              | Description                         |
 | ------------------- | ----------------------------------- |
-| `pnpm dev`          | Run dev server in `local-mode`      |
+| `pnpm dev`          | Run dev server in `development`     |
 | `pnpm build`        | Type check and build for production |
 | `pnpm lint`         | Run ESLint                          |
 | `pnpm lint:fix`     | Run ESLint with auto fix            |

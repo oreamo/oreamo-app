@@ -9,10 +9,10 @@ export function AuthorizationGuard() {
   const { pathname } = useLocation();
 
   const { isAuthorizedMenu, isReadyToAuthorize } = useAuthorization();
-  const { isLocalMode } = useEnvironment();
+  const { isDevelopment } = useEnvironment();
 
   const isDevPage = pathname.startsWith(`${ROUTE.DEV.URL}/`);
-  if (isLocalMode && isDevPage) {
+  if (isDevelopment && isDevPage) {
     return <Outlet />;
   }
 
