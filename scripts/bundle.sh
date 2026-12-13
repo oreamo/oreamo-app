@@ -17,7 +17,7 @@ staging="$(mktemp -d)"
 trap 'rm -rf "$staging"' EXIT
 
 mkdir -p "$staging/oreamo" "$root/bundle"
-cp "$root/docker-compose.prod.yml" "$staging/oreamo/docker-compose.yml"
+cp "$root/compose.production.yaml" "$staging/oreamo/compose.yaml"
 cp "$root/scripts/server-init.sh" "$staging/oreamo/init.sh"
 chmod +x "$staging/oreamo/init.sh"
 printf "OREAMO_VERSION='%s'\nBUNDLE_MODE='%s'\n" "$tag" "$mode" > "$staging/oreamo/release.env"
@@ -30,7 +30,7 @@ if [ "$mode" = "close" ]; then
   images=()
   while IFS= read -r image; do
     images+=("$image")
-  done < <(sed -n 's/^ *image: *//p' "$root/docker-compose.prod.yml" | sed "s/\${OREAMO_VERSION}/$tag/")
+  done < <(sed -n 's/^ *image: *//p' "$root/compose.production.yaml" | sed "s/\${OREAMO_VERSION}/$tag/")
 
   for image in "${images[@]}"; do
     docker pull --platform "$platform" "$image"
