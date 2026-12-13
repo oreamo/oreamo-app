@@ -47,9 +47,12 @@ The server runs on `http://localhost:8080`.
 
 ## Environment
 
-`application.yml` is for local development with Docker services.
+| Profile       | Config File                   | Description                            |
+| ------------- | ----------------------------- | -------------------------------------- |
+| `development` | `application-development.yml` | Local development with Docker services |
+| `production`  | `application-production.yml`  | Docker image                           |
 
-On a server, set the values with environment variables.
+`application.yml` has the common settings. `development` is used without a setting, and on a server, set the values of `production` with environment variables.
 
 | Variable                | Description                                            |
 | ----------------------- | ------------------------------------------------------ |
