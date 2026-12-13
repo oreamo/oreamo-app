@@ -4,6 +4,7 @@ import { DetailForm } from "@/components/data-form/components/DetailForm";
 import { NumberInputField } from "@/components/data-form/components/NumberInputField";
 import { SelectInputField } from "@/components/data-form/components/SelectInputField";
 import { TextInputField } from "@/components/data-form/components/TextInputField";
+import { ACTION_TYPE } from "@/constants/code-constant";
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
 import { useTranslate } from "@/hooks/useTranslate";
@@ -38,7 +39,7 @@ export function MenuDialog({
 
   const { data: actionInfos = [] } = useActionInfos();
   const accessActionInfos = actionInfos.filter(
-    (actionInfo) => actionInfo.actionType === "ACCESS",
+    (actionInfo) => actionInfo.actionType === ACTION_TYPE.ACCESS,
   );
 
   const { data: menu, isEnabled: isEditMode } = useMenu({

@@ -9,6 +9,7 @@ import {
   DataGridSavePayload,
 } from "@/components/data-grid/DataGrid";
 import { ACTION } from "@/constants/action-constant";
+import { ACTION_TYPE } from "@/constants/code-constant";
 import { DATE_TIME_FORMAT } from "@/constants/date-time-constant";
 import { GRID_WIDTH } from "@/constants/foundation-constant";
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
@@ -42,7 +43,7 @@ export function MenuGrid({
 
   const { data: actionInfos = [] } = useActionInfos();
   const accessActionInfos = actionInfos.filter(
-    (actionInfo) => actionInfo.actionType === "ACCESS",
+    (actionInfo) => actionInfo.actionType === ACTION_TYPE.ACCESS,
   );
 
   const { hasAction } = useAuthorization();

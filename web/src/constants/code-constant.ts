@@ -6,3 +6,8 @@ export const GROUP_CODE = {
   TRANSLATION_TYPE: "TRANSLATION_TYPE",
   TRANSLATION_LOCALE: "TRANSLATION_LOCALE",
 } as const;
+
+export const ACTION_TYPE = {
+  ACCESS: "ACCESS",
+  FUNCTION: "FUNCTION",
+} as const;
