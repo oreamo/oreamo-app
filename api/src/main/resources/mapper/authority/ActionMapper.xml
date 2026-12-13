@@ -7,6 +7,7 @@
             resultType="com.oreamo.authority.model.Action">
         SELECT A.ACTION_CODE
              , A.ACTION_NAME
+             , A.ACTION_TYPE
              , A.ACTION_DESC AS ACTION_DESCRIPTION
              , A.SORT_ORDER
              , A.DATA_STATUS
@@ -51,6 +52,7 @@
             resultType="com.oreamo.authority.model.Action">
         SELECT A.ACTION_CODE
              , A.ACTION_NAME
+             , A.ACTION_TYPE
              , A.ACTION_DESC AS ACTION_DESCRIPTION
              , A.SORT_ORDER
              , A.DATA_STATUS
@@ -70,6 +72,7 @@
         INSERT INTO TB_ACTION (
             ACTION_CODE
           , ACTION_NAME
+          , ACTION_TYPE
           , ACTION_DESC
           , DATA_STATUS
           , SORT_ORDER
@@ -78,6 +81,7 @@
         ) VALUES (
             #{actionCode}
           , #{actionName}
+          , #{actionType}
           , #{actionDescription}
           , #{dataStatus}
           , #{sortOrder}
@@ -90,6 +94,7 @@
             parameterType="com.oreamo.authority.model.ActionUpdate">
         UPDATE TB_ACTION
            SET ACTION_NAME = #{actionName}
+             , ACTION_TYPE = #{actionType}
              , ACTION_DESC = #{actionDescription}
              , DATA_STATUS = #{dataStatus}
              , SORT_ORDER  = #{sortOrder}

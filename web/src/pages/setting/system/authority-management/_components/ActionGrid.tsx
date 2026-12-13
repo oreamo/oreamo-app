@@ -35,7 +35,7 @@ export function ActionGrid({
   const [editActionTarget, setEditActionTarget] = useState<string>();
 
   const { getCodeOptions: getOptions, getCodeName: getOptionName } =
-    useCodeOptions(["DATA_STATUS"]);
+    useCodeOptions(["DATA_STATUS", "ACTION_TYPE"]);
   const { translate } = useTranslate();
 
   const { hasAction } = useAuthorization();
@@ -56,6 +56,7 @@ export function ActionGrid({
         actionSaves: newRows.map((row) => ({
           actionCode: row.actionCode,
           actionName: row.actionName,
+          actionType: row.actionType,
           actionDescription: row.actionDescription,
           sortOrder: row.sortOrder,
           dataStatus: row.dataStatus,
@@ -63,6 +64,7 @@ export function ActionGrid({
         actionUpdates: editedRows.map((row) => ({
           actionCode: row.actionCode,
           actionName: row.actionName,
+          actionType: row.actionType,
           actionDescription: row.actionDescription,
           sortOrder: row.sortOrder,
           dataStatus: row.dataStatus,
@@ -116,6 +118,23 @@ export function ActionGrid({
             editable: true,
             context: {
               required: true,
+            },
+          },
+          {
+            field: "actionType",
+            headerName: translate(TRANSLATION_KEY.authority.label.ACTION_TYPE),
+            width: GRID_WIDTH.md,
+            editable: true,
+            context: {
+              align: "center",
+              required: true,
+              cell: {
+                type: "select",
+                options: getOptions("ACTION_TYPE"),
+              },
+            },
+            valueFormatter: (params) => {
+              return getOptionName("ACTION_TYPE", params.value) ?? "";
             },
           },
           {

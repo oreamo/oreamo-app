@@ -37,6 +37,9 @@ export function MenuDialog({
   const { isIconName } = useIcon();
 
   const { data: actionInfos = [] } = useActionInfos();
+  const accessActionInfos = actionInfos.filter(
+    (actionInfo) => actionInfo.actionType === "ACCESS",
+  );
 
   const { data: menu, isEnabled: isEditMode } = useMenu({
     menuId: menuValue,
@@ -183,7 +186,7 @@ export function MenuDialog({
           name="actionCode"
           label={translate(TRANSLATION_KEY.authority.label.ACTION_CODE)}
           readonly={readonly}
-          options={actionInfos.map((actionInfo) => ({
+          options={accessActionInfos.map((actionInfo) => ({
             value: actionInfo.actionCode,
             label: actionInfo.actionCode,
           }))}

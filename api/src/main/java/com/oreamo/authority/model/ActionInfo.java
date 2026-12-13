@@ -14,4 +14,7 @@ public class ActionInfo {
 
     @Schema(description = "Action Name")
     private String actionName;
+
+    @Schema(description = "Action Type")
+    private String actionType;
 }

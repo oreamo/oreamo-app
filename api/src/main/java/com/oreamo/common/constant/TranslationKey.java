@@ -80,6 +80,7 @@ public class TranslationKey {
             public static final String ACTION = "authority.label.ACTION";
             public static final String ACTION_CODE = "authority.label.ACTION_CODE";
             public static final String ACTION_NAME = "authority.label.ACTION_NAME";
+            public static final String ACTION_TYPE = "authority.label.ACTION_TYPE";
         }
 
         public static class Message {
@@ -104,6 +105,8 @@ public class TranslationKey {
             public static final String MENU_DELETE_FAILURE_BY_SUB_MENU = "menu.message.MENU_DELETE_FAILURE_BY_SUB_MENU";
             public static final String MENU_ENABLE_FAILURE_BY_DISABLED_PARENT_MENU =
                     "menu.message.MENU_ENABLE_FAILURE_BY_DISABLED_PARENT_MENU";
+            public static final String MENU_ACTION_FAILURE_BY_NON_ACCESS_ACTION =
+                    "menu.message.MENU_ACTION_FAILURE_BY_NON_ACCESS_ACTION";
         }
     }
 

@@ -41,6 +41,9 @@ export function MenuGrid({
   const { translate } = useTranslate();
 
   const { data: actionInfos = [] } = useActionInfos();
+  const accessActionInfos = actionInfos.filter(
+    (actionInfo) => actionInfo.actionType === "ACCESS",
+  );
 
   const { hasAction } = useAuthorization();
   const doesNotHaveWriteAction = !hasAction(ACTION.ACT_MENU_WRITE);
@@ -193,7 +196,7 @@ export function MenuGrid({
             context: {
               cell: {
                 type: "select",
-                options: actionInfos.map((actionInfo) => ({
+                options: accessActionInfos.map((actionInfo) => ({
                   value: actionInfo.actionCode,
                   label: actionInfo.actionCode,
                 })),
