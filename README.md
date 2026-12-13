@@ -82,22 +82,17 @@ make format-fix web agent
 
 ## Server Installation
 
-`make server {open|close}` writes `bundle/oreamo-server-{mode}-{tag}.tar` and its `.sha256` file. The tag is `latest`, or the value of `TAG`.
+Make the bundle, which is written to `bundle/` with its `.sha256` file. The service images must be published to GHCR first.
 
-| Mode    | Server network | Bundle                        | File storage |
-| ------- | -------------- | ----------------------------- | ------------ |
-| `open`  | Internet       | Compose file and `init.sh`    | AWS S3       |
-| `close` | Closed network | The above and all the images  | `localstack` |
+| Command             | Server network | Bundle                       | File storage |
+| ------------------- | -------------- | ---------------------------- | ------------ |
+| `make server open`  | Internet       | Compose file and `init.sh`   | AWS S3       |
+| `make server close` | Closed network | The above and all the images | `localstack` |
 
-`localstack` does not keep the files when its container restarts.
-
-The service images are pulled from GHCR, so they must be published first. If they are private, run `docker login ghcr.io` on the machine which makes a `close` bundle, or on the server of an `open` bundle.
-
-On the server, run:
+Copy the bundle to the server and run it. `init.sh` asks for the settings and writes `.env`.
 
 ```bash
-sha256sum -c oreamo-server-close-latest.tar.sha256
-tar -xf oreamo-server-close-latest.tar
+tar -xf oreamo-server-{mode}-latest.tar
 cd oreamo
 ./init.sh
 docker compose up -d
