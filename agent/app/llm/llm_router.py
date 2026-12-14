@@ -10,7 +10,7 @@ router = APIRouter(prefix="/llms", tags=["LLM"])
 
 @router.post("/{llm_key}/test", summary="Post LLM Test")
 async def post_llm_test(
-    *, llm_key: str, llm: LLMClient, db: DbSession
+    llm_key: str, llm: LLMClient, db: DbSession
 ) -> RestResponse[bool]:
     await llm_service.test_llm(llm_key=llm_key, llm=llm, db=db)
     return RestResponse.of_success(True)
