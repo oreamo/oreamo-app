@@ -9,6 +9,7 @@ import com.oreamo.authority.model.ActionCode;
 import com.oreamo.common.dto.PageResponse;
 import com.oreamo.common.dto.RestResponse;
 import com.oreamo.core.security.Authorize;
+import com.oreamo.core.security.Authorizer;
 import com.oreamo.menu.model.*;
 import com.oreamo.user.model.SessionUser;
 
@@ -27,6 +28,7 @@ import lombok.RequiredArgsConstructor;
 public class MenuController {
 
     private final MenuService menuService;
+    private final Authorizer authorizer;
 
     @Operation(summary = "Get Menus")
     @GetMapping
@@ -52,7 +54,7 @@ public class MenuController {
 
     @Operation(summary = "Post Menu")
     @PostMapping
-    @Authorize(action = ActionCode.ACT_MENU_WRITE)
+    @Authorize(action = ActionCode.ACT_MENU_CREATE)
     public RestResponse<Menu> postMenu(@Valid @RequestBody MenuSave menuSave) {
         Menu createdMenu = menuService.saveMenu(menuSave);
         return RestResponse.ofSuccess(createdMenu);
@@ -60,7 +62,7 @@ public class MenuController {
 
     @Operation(summary = "Put Menu")
     @PutMapping("/{menuId}")
-    @Authorize(action = ActionCode.ACT_MENU_WRITE)
+    @Authorize(action = ActionCode.ACT_MENU_UPDATE)
     public RestResponse<Void> putMenu(@Valid @RequestBody MenuUpdate menuUpdate) {
         menuService.updateMenu(menuUpdate);
         return RestResponse.ofSuccess(null);
@@ -68,7 +70,7 @@ public class MenuController {
 
     @Operation(summary = "Delete Menu")
     @DeleteMapping("/{menuId}")
-    @Authorize(action = ActionCode.ACT_MENU_WRITE)
+    @Authorize(action = ActionCode.ACT_MENU_DELETE)
     public RestResponse<Boolean> deleteMenu(@Valid @RequestBody MenuDelete menuDelete) {
         menuService.deleteMenu(menuDelete);
         return RestResponse.ofSuccess(true);
@@ -76,8 +78,9 @@ public class MenuController {
 
     @Operation(summary = "Operate Menus")
     @PostMapping("/operation")
-    @Authorize(action = ActionCode.ACT_MENU_WRITE)
     public RestResponse<Boolean> operationMenus(@Valid @RequestBody MenuOperate menuOperate) {
+        authorizer.authorize(
+                menuOperate, ActionCode.ACT_MENU_CREATE, ActionCode.ACT_MENU_UPDATE, ActionCode.ACT_MENU_DELETE);
         menuService.operateMenus(menuOperate);
         return RestResponse.ofSuccess(true);
     }

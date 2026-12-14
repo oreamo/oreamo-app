@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 import jakarta.validation.Valid;
 
+import com.oreamo.common.model.BatchOperation;
 import com.oreamo.common.model.OperationAuthor;
 
 import org.springframework.util.CollectionUtils;
@@ -19,7 +20,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class MenuOperate extends OperationAuthor {
+public class MenuOperate extends OperationAuthor implements BatchOperation {
 
     @Valid
     private List<MenuSave> menuSaves;
@@ -30,14 +31,17 @@ public class MenuOperate extends OperationAuthor {
     @Valid
     private List<MenuDelete> menuDeletes;
 
+    @Override
     public boolean hasSaveTargets() {
         return !CollectionUtils.isEmpty(menuSaves);
     }
 
+    @Override
     public boolean hasUpdateTargets() {
         return !CollectionUtils.isEmpty(menuUpdates);
     }
 
+    @Override
     public boolean hasDeleteTargets() {
         return !CollectionUtils.isEmpty(menuDeletes);
     }

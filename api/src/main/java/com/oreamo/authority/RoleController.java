@@ -17,6 +17,7 @@ import com.oreamo.authority.model.RolesSearch;
 import com.oreamo.common.dto.PageResponse;
 import com.oreamo.common.dto.RestResponse;
 import com.oreamo.core.security.Authorize;
+import com.oreamo.core.security.Authorizer;
 
 import org.springframework.web.bind.annotation.*;
 
@@ -32,6 +33,7 @@ import lombok.RequiredArgsConstructor;
 public class RoleController {
 
     private final RoleService roleService;
+    private final Authorizer authorizer;
 
     @Operation(summary = "Get Roles")
     @GetMapping
@@ -59,7 +61,7 @@ public class RoleController {
 
     @Operation(summary = "Post Role")
     @PostMapping
-    @Authorize(action = ActionCode.ACT_ROLE_WRITE)
+    @Authorize(action = ActionCode.ACT_ROLE_CREATE)
     public RestResponse<Role> postRole(@Valid @RequestBody RoleSave roleSave) {
         Role createdRole = roleService.saveRole(roleSave);
         return RestResponse.ofSuccess(createdRole);
@@ -67,7 +69,7 @@ public class RoleController {
 
     @Operation(summary = "Put Role")
     @PutMapping("/{roleCode}")
-    @Authorize(action = ActionCode.ACT_ROLE_WRITE)
+    @Authorize(action = ActionCode.ACT_ROLE_UPDATE)
     public RestResponse<Void> putRole(@Valid @RequestBody RoleUpdate roleUpdate) {
         roleService.updateRole(roleUpdate);
         return RestResponse.ofSuccess(null);
@@ -75,7 +77,7 @@ public class RoleController {
 
     @Operation(summary = "Delete Role")
     @DeleteMapping("/{roleCode}")
-    @Authorize(action = ActionCode.ACT_ROLE_WRITE)
+    @Authorize(action = ActionCode.ACT_ROLE_DELETE)
     public RestResponse<Boolean> deleteRole(@Valid @RequestBody RoleDelete roleDelete) {
         roleService.deleteRole(roleDelete);
         return RestResponse.ofSuccess(true);
@@ -83,8 +85,9 @@ public class RoleController {
 
     @Operation(summary = "Operate Roles")
     @PostMapping("/operation")
-    @Authorize(action = ActionCode.ACT_ROLE_WRITE)
     public RestResponse<Boolean> operationRoles(@Valid @RequestBody RoleOperation roleOperation) {
+        authorizer.authorize(
+                roleOperation, ActionCode.ACT_ROLE_CREATE, ActionCode.ACT_ROLE_UPDATE, ActionCode.ACT_ROLE_DELETE);
         roleService.operateRoles(roleOperation);
         return RestResponse.ofSuccess(true);
     }

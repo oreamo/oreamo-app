@@ -42,7 +42,9 @@ export function GroupCodeGrid({
   const { translate } = useTranslate();
 
   const { hasAction } = useAuthorization();
-  const doesNotHaveWriteAction = !hasAction(ACTION.ACT_GROUP_CODE_WRITE);
+  const hasCreateAction = hasAction(ACTION.ACT_GROUP_CODE_CREATE);
+  const hasUpdateAction = hasAction(ACTION.ACT_GROUP_CODE_UPDATE);
+  const hasDeleteAction = hasAction(ACTION.ACT_GROUP_CODE_DELETE);
 
   const { mutate: operateGroupCodes } = useGroupCodeOperation();
 
@@ -100,7 +102,9 @@ export function GroupCodeGrid({
         childGridIds={["common-code-grid"]}
         title={translate(TRANSLATION_KEY.code.label.GROUP_CODE)}
         visibleRowCount={5}
-        readonly={doesNotHaveWriteAction}
+        creatable={hasCreateAction}
+        updatable={hasUpdateAction}
+        deletable={hasDeleteAction}
         rowData={rowData}
         pageInfo={pageInfo}
         onPaginationChange={onPaginationChange}
@@ -209,7 +213,8 @@ export function GroupCodeGrid({
         <GroupCodeDialog
           open={openGroupCodeDialog}
           groupCodeValue={editGroupCodeTarget}
-          readonly={doesNotHaveWriteAction}
+          readonly={editGroupCodeTarget ? !hasUpdateAction : !hasCreateAction}
+          deletable={hasDeleteAction}
           onClose={handleCloseGroupCodeDialog}
         />
       )}

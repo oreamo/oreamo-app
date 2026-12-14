@@ -47,7 +47,9 @@ export function MenuGrid({
   );
 
   const { hasAction } = useAuthorization();
-  const doesNotHaveWriteAction = !hasAction(ACTION.ACT_MENU_WRITE);
+  const hasCreateAction = hasAction(ACTION.ACT_MENU_CREATE);
+  const hasUpdateAction = hasAction(ACTION.ACT_MENU_UPDATE);
+  const hasDeleteAction = hasAction(ACTION.ACT_MENU_DELETE);
 
   const { mutate: operateMenus } = useMenuOperation();
 
@@ -102,7 +104,9 @@ export function MenuGrid({
       <DataGrid<Menu>
         title={translate(TRANSLATION_KEY.menu.label.MENU)}
         visibleRowCount={10}
-        readonly={doesNotHaveWriteAction}
+        creatable={hasCreateAction}
+        updatable={hasUpdateAction}
+        deletable={hasDeleteAction}
         rowData={rowData}
         columnDefs={[
           {
@@ -266,7 +270,8 @@ export function MenuGrid({
         <MenuDialog
           open={openMenuDialog}
           menuValue={editMenuTarget}
-          readonly={doesNotHaveWriteAction}
+          readonly={editMenuTarget ? !hasUpdateAction : !hasCreateAction}
+          deletable={hasDeleteAction}
           onClose={handleCloseMenuDialog}
         />
       )}

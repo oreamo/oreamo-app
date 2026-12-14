@@ -31,6 +31,7 @@ interface UseDataGridColumnsOptions<R extends object> {
   rowStatesRef: RefObject<Map<string, { state: RowEditState; original?: R }>>;
   columnDefs?: (ColDef<R> | ColGroupDef<R>)[] | null;
   gridMode: GridMode;
+  updatable: boolean;
   onDetail?: (data: R) => void;
 }
 
@@ -38,6 +39,7 @@ export function useDataGridColumns<R extends object>({
   columnDefs,
   gridMode,
   rowStatesRef,
+  updatable,
   onDetail,
 }: UseDataGridColumnsOptions<R>) {
   const { translate } = useTranslate();
@@ -149,6 +151,8 @@ export function useDataGridColumns<R extends object>({
 
           if (addable && getRowState(params.node) !== "new") return false;
 
+          if (!updatable && getRowState(params.node) !== "new") return false;
+
           const editable = columnDef.editable;
 
           return typeof editable === "function"
@@ -159,7 +163,10 @@ export function useDataGridColumns<R extends object>({
           gridMode === "edit"
             ? [
                 required && "ag-header-required",
-                columnDef.editable && !addable && "ag-header-editable",
+                columnDef.editable &&
+                  !addable &&
+                  updatable &&
+                  "ag-header-editable",
               ].filter((className): className is string => !!className)
             : undefined,
         cellRenderer: cell?.visible

@@ -17,6 +17,7 @@ import com.oreamo.authority.model.ActionsSearch;
 import com.oreamo.common.dto.PageResponse;
 import com.oreamo.common.dto.RestResponse;
 import com.oreamo.core.security.Authorize;
+import com.oreamo.core.security.Authorizer;
 
 import org.springframework.web.bind.annotation.*;
 
@@ -32,6 +33,7 @@ import lombok.RequiredArgsConstructor;
 public class ActionController {
 
     private final ActionService actionService;
+    private final Authorizer authorizer;
 
     @Operation(summary = "Get Actions")
     @GetMapping
@@ -60,7 +62,7 @@ public class ActionController {
 
     @Operation(summary = "Post Action")
     @PostMapping
-    @Authorize(action = ActionCode.ACT_ACTION_WRITE)
+    @Authorize(action = ActionCode.ACT_ACTION_CREATE)
     public RestResponse<Action> postAction(@Valid @RequestBody ActionSave actionSave) {
         Action createdAction = actionService.saveAction(actionSave);
         return RestResponse.ofSuccess(createdAction);
@@ -68,7 +70,7 @@ public class ActionController {
 
     @Operation(summary = "Put Action")
     @PutMapping("/{actionCode}")
-    @Authorize(action = ActionCode.ACT_ACTION_WRITE)
+    @Authorize(action = ActionCode.ACT_ACTION_UPDATE)
     public RestResponse<Void> putAction(@Valid @RequestBody ActionUpdate actionUpdate) {
         actionService.updateAction(actionUpdate);
         return RestResponse.ofSuccess(null);
@@ -76,7 +78,7 @@ public class ActionController {
 
     @Operation(summary = "Delete Action")
     @DeleteMapping("/{actionCode}")
-    @Authorize(action = ActionCode.ACT_ACTION_WRITE)
+    @Authorize(action = ActionCode.ACT_ACTION_DELETE)
     public RestResponse<Boolean> deleteAction(@Valid @RequestBody ActionDelete actionDelete) {
         actionService.deleteAction(actionDelete);
         return RestResponse.ofSuccess(true);
@@ -84,8 +86,12 @@ public class ActionController {
 
     @Operation(summary = "Operate Actions")
     @PostMapping("/operation")
-    @Authorize(action = ActionCode.ACT_ACTION_WRITE)
     public RestResponse<Boolean> operationActions(@Valid @RequestBody ActionOperation actionOperation) {
+        authorizer.authorize(
+                actionOperation,
+                ActionCode.ACT_ACTION_CREATE,
+                ActionCode.ACT_ACTION_UPDATE,
+                ActionCode.ACT_ACTION_DELETE);
         actionService.operateActions(actionOperation);
         return RestResponse.ofSuccess(true);
     }

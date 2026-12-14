@@ -19,6 +19,7 @@ interface TranslationDialogProps {
   translationCode?: string;
   translationLocale?: string;
   readonly?: boolean;
+  deletable?: boolean;
   onClose: () => void;
 }
 
@@ -29,6 +30,7 @@ export function TranslationDialog({
   translationCode,
   translationLocale,
   readonly = false,
+  deletable = false,
   onClose,
 }: TranslationDialogProps) {
   const { getCodeOptions: getOptions } = useCodeOptions([
@@ -104,6 +106,7 @@ export function TranslationDialog({
       }
       isEditMode={isEditMode}
       readonly={readonly}
+      deletable={deletable}
       getTargetValue={(data) => data.translationCode}
       onSubmit={handleSubmit}
       onDelete={handleDelete}

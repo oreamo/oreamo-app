@@ -4,6 +4,7 @@ import java.util.List;
 
 import jakarta.validation.Valid;
 
+import com.oreamo.common.model.BatchOperation;
 import com.oreamo.common.model.OperationAuthor;
 
 import org.springframework.util.CollectionUtils;
@@ -15,7 +16,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class CommonCodeOperation extends OperationAuthor {
+public class CommonCodeOperation extends OperationAuthor implements BatchOperation {
 
     @Valid
     private List<CommonCodeSave> commonCodeSaves;
@@ -26,14 +27,17 @@ public class CommonCodeOperation extends OperationAuthor {
     @Valid
     private List<CommonCodeDelete> commonCodeDeletes;
 
+    @Override
     public boolean hasSaveTargets() {
         return !CollectionUtils.isEmpty(commonCodeSaves);
     }
 
+    @Override
     public boolean hasUpdateTargets() {
         return !CollectionUtils.isEmpty(commonCodeUpdates);
     }
 
+    @Override
     public boolean hasDeleteTargets() {
         return !CollectionUtils.isEmpty(commonCodeDeletes);
     }

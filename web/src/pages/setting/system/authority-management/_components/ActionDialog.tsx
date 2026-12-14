@@ -17,6 +17,7 @@ interface ActionDialogProps {
   open: boolean;
   actionValue?: string;
   readonly?: boolean;
+  deletable?: boolean;
   onClose: () => void;
 }
 
@@ -24,6 +25,7 @@ export function ActionDialog({
   open,
   actionValue,
   readonly = false,
+  deletable = false,
   onClose,
 }: ActionDialogProps) {
   const { getCodeOptions: getOptions } = useCodeOptions([
@@ -84,6 +86,7 @@ export function ActionDialog({
       formValue={action}
       isEditMode={isEditMode}
       readonly={readonly}
+      deletable={deletable}
       getTargetValue={(data) => data.actionCode}
       onSubmit={handleSubmit}
       onDelete={handleDelete}

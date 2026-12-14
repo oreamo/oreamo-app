@@ -18,6 +18,7 @@ interface CommonCodeDialogProps {
   groupCode: string;
   commonCodeValue?: string;
   readonly?: boolean;
+  deletable?: boolean;
   onClose: () => void;
 }
 
@@ -26,6 +27,7 @@ export function CommonCodeDialog({
   groupCode,
   commonCodeValue,
   readonly = false,
+  deletable = false,
   onClose,
 }: CommonCodeDialogProps) {
   const { getCodeOptions: getOptions } = useCodeOptions(["DATA_STATUS"]);
@@ -80,6 +82,7 @@ export function CommonCodeDialog({
       formValue={commonCode ?? ({ groupCode } as CommonCode)}
       isEditMode={isEditMode}
       readonly={readonly}
+      deletable={deletable}
       getTargetValue={(data) => data.commonCode}
       onSubmit={handleSubmit}
       onDelete={handleDelete}

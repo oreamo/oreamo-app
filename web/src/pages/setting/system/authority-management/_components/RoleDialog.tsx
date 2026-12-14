@@ -16,6 +16,7 @@ interface RoleDialogProps {
   open: boolean;
   roleValue?: string;
   readonly?: boolean;
+  deletable?: boolean;
   onClose: () => void;
 }
 
@@ -23,6 +24,7 @@ export function RoleDialog({
   open,
   roleValue,
   readonly = false,
+  deletable = false,
   onClose,
 }: RoleDialogProps) {
   const { getCodeOptions: getOptions } = useCodeOptions(["DATA_STATUS"]);
@@ -73,6 +75,7 @@ export function RoleDialog({
       formValue={role}
       isEditMode={isEditMode}
       readonly={readonly}
+      deletable={deletable}
       getTargetValue={(data) => data.roleCode}
       onSubmit={handleSubmit}
       onDelete={handleDelete}

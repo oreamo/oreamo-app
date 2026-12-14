@@ -16,11 +16,13 @@ import { RowEditState } from "@/types/ag-grid";
 interface UseDataGridRowStatesOptions<R extends object> {
   gridRef: RefObject<AgGridReact<R> | null>;
   rowDefaultValue?: Partial<R>;
+  updatable: boolean;
 }
 
 export function useDataGridRowStates<R extends object>({
   gridRef,
   rowDefaultValue,
+  updatable,
 }: UseDataGridRowStatesOptions<R>) {
   const rowStatesRef = useRef<
     Map<string, { state: RowEditState; original?: R }>
@@ -114,7 +116,9 @@ export function useDataGridRowStates<R extends object>({
     const selectedNodes = gridRef.current?.api.getSelectedNodes() ?? [];
     const otherNodes = removeNewNodesFromGrid(selectedNodes);
 
-    otherNodes.forEach((node) => {
+    const disableTargetNodes = updatable ? otherNodes : [];
+
+    disableTargetNodes.forEach((node) => {
       if (!node.id || !node.data) return;
 
       const current = rowStatesRef.current.get(node.id);
@@ -129,7 +133,7 @@ export function useDataGridRowStates<R extends object>({
       } as R);
     });
 
-    gridRef.current?.api.redrawRows({ rowNodes: otherNodes });
+    gridRef.current?.api.redrawRows({ rowNodes: disableTargetNodes });
     gridRef.current?.api.deselectAll();
   };
 

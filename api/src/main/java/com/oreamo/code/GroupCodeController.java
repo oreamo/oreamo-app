@@ -14,6 +14,7 @@ import com.oreamo.code.model.GroupCodesSearch;
 import com.oreamo.common.dto.PageResponse;
 import com.oreamo.common.dto.RestResponse;
 import com.oreamo.core.security.Authorize;
+import com.oreamo.core.security.Authorizer;
 
 import org.springframework.web.bind.annotation.*;
 
@@ -29,6 +30,7 @@ import lombok.RequiredArgsConstructor;
 public class GroupCodeController {
 
     private final GroupCodeService groupCodeService;
+    private final Authorizer authorizer;
 
     @Operation(summary = "Get Group Codes")
     @GetMapping
@@ -49,7 +51,7 @@ public class GroupCodeController {
 
     @Operation(summary = "Post Group Code")
     @PostMapping
-    @Authorize(action = ActionCode.ACT_GROUP_CODE_WRITE)
+    @Authorize(action = ActionCode.ACT_GROUP_CODE_CREATE)
     public RestResponse<GroupCode> postGroupCode(@Valid @RequestBody GroupCodeSave groupCodeSave) {
         GroupCode createdGroupCode = groupCodeService.saveGroupCode(groupCodeSave);
         return RestResponse.ofSuccess(createdGroupCode);
@@ -57,7 +59,7 @@ public class GroupCodeController {
 
     @Operation(summary = "Put Group Code")
     @PutMapping("/{groupCode}")
-    @Authorize(action = ActionCode.ACT_GROUP_CODE_WRITE)
+    @Authorize(action = ActionCode.ACT_GROUP_CODE_UPDATE)
     public RestResponse<GroupCode> putGroupCode(@Valid @RequestBody GroupCodeUpdate groupCodeUpdate) {
         GroupCode updatedGroupCode = groupCodeService.updateGroupCode(groupCodeUpdate);
         return RestResponse.ofSuccess(updatedGroupCode);
@@ -65,7 +67,7 @@ public class GroupCodeController {
 
     @Operation(summary = "Delete Group Code")
     @DeleteMapping("/{groupCode}")
-    @Authorize(action = ActionCode.ACT_GROUP_CODE_WRITE)
+    @Authorize(action = ActionCode.ACT_GROUP_CODE_DELETE)
     public RestResponse<Boolean> deleteGroupCode(@Valid @RequestBody GroupCodeDelete groupCodeDelete) {
         groupCodeService.deleteGroupCode(groupCodeDelete);
         return RestResponse.ofSuccess(true);
@@ -73,8 +75,12 @@ public class GroupCodeController {
 
     @Operation(summary = "Operate Group Codes")
     @PostMapping("/operation")
-    @Authorize(action = ActionCode.ACT_GROUP_CODE_WRITE)
     public RestResponse<Boolean> operationGroupCodes(@Valid @RequestBody GroupCodeOperation groupCodeOperation) {
+        authorizer.authorize(
+                groupCodeOperation,
+                ActionCode.ACT_GROUP_CODE_CREATE,
+                ActionCode.ACT_GROUP_CODE_UPDATE,
+                ActionCode.ACT_GROUP_CODE_DELETE);
         groupCodeService.operateGroupCodes(groupCodeOperation);
         return RestResponse.ofSuccess(true);
     }
