@@ -18,16 +18,16 @@ import lombok.Setter;
 @NoArgsConstructor
 public class LLMSave extends OperationAuthor {
 
-    @Schema(description = "LLM Type")
-    @NotBlank(message = TranslationKey.LLM.Label.LLM_TYPE)
-    @Pattern(regexp = "GENERATION|EMBEDDING", message = TranslationKey.LLM.Label.LLM_TYPE)
-    private String llmType;
-
     @Schema(description = "LLM Key")
     @NotBlank(message = TranslationKey.LLM.Label.LLM_KEY)
     @Pattern(regexp = "[a-z0-9-]+", message = TranslationKey.LLM.Label.LLM_KEY)
     @Size(max = 100, message = TranslationKey.LLM.Label.LLM_KEY)
     private String llmKey;
+
+    @Schema(description = "LLM Type")
+    @NotBlank(message = TranslationKey.LLM.Label.LLM_TYPE)
+    @Pattern(regexp = "GENERATION|EMBEDDING", message = TranslationKey.LLM.Label.LLM_TYPE)
+    private String llmType;
 
     @Schema(description = "LLM Provider")
     @NotBlank(message = TranslationKey.LLM.Label.LLM_PROVIDER)

@@ -30,8 +30,8 @@ export function LLMAddForm({ onClose }: LLMAddFormProps) {
 
   const { form, handleSubmit, handleEnter } = useDataForm<LLMSave>({
     defaultValues: {
-      llmType: "",
       llmKey: "",
+      llmType: "",
       llmProvider: "",
       llmModel: "",
       llmApiKey: "",
@@ -66,18 +66,19 @@ export function LLMAddForm({ onClose }: LLMAddFormProps) {
       <Text weight="bold">{translate(TRANSLATION_KEY.llm.label.LLM_ADD)}</Text>
       <Flex direction="column" gap={3}>
         <DetailForm form={form} onEnter={handleEnter}>
-          <DetailForm.Item
-            title={translate(TRANSLATION_KEY.llm.label.LLM_TYPE)}
-            required
-          >
-            <SelectInputField<LLMSave, "llmType">
-              name="llmType"
-              label={translate(TRANSLATION_KEY.llm.label.LLM_TYPE)}
-              options={getCodeOptions("LLM_TYPE")}
+          <LLMFields>
+            <DetailForm.Item
+              title={translate(TRANSLATION_KEY.llm.label.LLM_TYPE)}
               required
-            />
-          </DetailForm.Item>
-          <LLMFields />
+            >
+              <SelectInputField<LLMSave, "llmType">
+                name="llmType"
+                label={translate(TRANSLATION_KEY.llm.label.LLM_TYPE)}
+                options={getCodeOptions("LLM_TYPE")}
+                required
+              />
+            </DetailForm.Item>
+          </LLMFields>
         </DetailForm>
         <Flex justify="end" gap={2}>
           <Button type="button" variant="outlined" onClick={handleCancelClick}>

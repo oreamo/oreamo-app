@@ -17,6 +17,6 @@ VALUES ('DATA_STATUS', 'ENABLED', 'Enabled', 'Data status Enabled', 'ENABLED', 1
      , ('TRANSLATION_TYPE', 'MESSAGE', 'Message', 'Message Type Translation', 'ENABLED', 2)
      , ('TRANSLATION_LOCALE', 'EN', 'English', 'English Locale', 'ENABLED', 1)
      , ('TRANSLATION_LOCALE', 'KO', 'Korean', 'Korean Locale', 'ENABLED', 2)
-     , ('LLM_PROVIDER', 'NVIDIA', 'NVIDIA', 'Models hosted by NVIDIA', 'ENABLED', 1)
      , ('LLM_TYPE', 'GENERATION', 'Generation', 'Models that generate answers', 'ENABLED', 1)
      , ('LLM_TYPE', 'EMBEDDING', 'Embedding', 'Models that turn text into vectors', 'ENABLED', 2)
+     , ('LLM_PROVIDER', 'NVIDIA', 'NVIDIA', 'Models hosted by NVIDIA', 'ENABLED', 1)

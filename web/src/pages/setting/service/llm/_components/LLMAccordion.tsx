@@ -37,15 +37,15 @@ export function LLMAccordion({ llm }: LLMAccordionProps) {
     <Accordion>
       <Accordion.Summary>
         <Flex align="center" gap={2} wrap grow>
-          <Chip label={typeName} size="small" />
           <Text weight="bold" breakWord>
             {llm.llmKey}
           </Text>
-          <Text size="sm" breakWord>
-            {llm.llmModel}
-          </Text>
+          <Chip label={typeName} size="small" />
           <Text size="sm" color="secondary">
             {providerName}
+          </Text>
+          <Text size="sm" breakWord>
+            {llm.llmModel}
           </Text>
           {llm.isDefault && (
             <Chip

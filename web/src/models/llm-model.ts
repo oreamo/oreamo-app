@@ -16,6 +16,11 @@ export interface LLMUpdate {
   dataStatus: DataStatus;
 }
 
-export interface LLMSave extends LLMUpdate {
+export interface LLMSave {
+  llmKey: string;
   llmType: string;
+  llmProvider: string;
+  llmModel: string;
+  llmApiKey: string;
+  dataStatus: DataStatus;
 }

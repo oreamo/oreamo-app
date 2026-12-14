@@ -1,3 +1,5 @@
+import { ReactNode } from "react";
+
 import { Text } from "@/components/common/display/Text";
 import { Flex } from "@/components/common/layout/Flex";
 import { DetailForm } from "@/components/data-form/components/DetailForm";
@@ -12,11 +14,13 @@ import { convertToKey } from "@/utils/key-converter";
 interface LLMFieldsProps {
   isRegistered?: boolean;
   readonly?: boolean;
+  children?: ReactNode;
 }
 
 export function LLMFields({
   isRegistered = false,
   readonly = false,
+  children,
 }: LLMFieldsProps) {
   const { getCodeOptions } = useCodeOptions(["LLM_PROVIDER", "DATA_STATUS"]);
   const { translate } = useTranslate();
@@ -45,6 +49,7 @@ export function LLMFields({
           </Text>
         </Flex>
       </DetailForm.Item>
+      {children}
       <DetailForm.Item
         title={translate(TRANSLATION_KEY.llm.label.LLM_PROVIDER)}
         required

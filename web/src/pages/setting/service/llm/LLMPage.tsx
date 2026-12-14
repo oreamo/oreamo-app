@@ -73,7 +73,7 @@ export function LLMPage() {
           {defaultModels.map(({ typeName, llm }) => {
             return (
               <Text key={llm?.llmKey} size="sm">
-                {typeName}: {llm?.llmKey} ({llm?.llmModel})
+                {llm?.llmKey} ({typeName}, {llm?.llmModel})
               </Text>
             );
           })}

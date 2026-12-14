@@ -68,11 +68,11 @@ export const TRANSLATION_KEY = {
   },
   llm: {
     label: {
+      LLM_KEY: "llm.label.LLM_KEY",
+      LLM_TYPE: "llm.label.LLM_TYPE",
       LLM_PROVIDER: "llm.label.LLM_PROVIDER",
       LLM_MODEL: "llm.label.LLM_MODEL",
       LLM_API_KEY: "llm.label.LLM_API_KEY",
-      LLM_KEY: "llm.label.LLM_KEY",
-      LLM_TYPE: "llm.label.LLM_TYPE",
       LLM_ADD: "llm.label.LLM_ADD",
       DEFAULT_MODEL: "llm.label.DEFAULT_MODEL",
       SET_DEFAULT: "llm.label.SET_DEFAULT",
