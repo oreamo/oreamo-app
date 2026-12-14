@@ -26,5 +26,5 @@ public class LLMInfo extends DataRecord {
     private String llmModel;
 
     @Schema(description = "Whether the model is the default of its type")
-    private boolean defaultModel;
+    private Boolean isDefault;
 }

@@ -7,7 +7,7 @@
              , L.LLM_TYPE
              , L.LLM_PROVIDER
              , L.LLM_MODEL
-             , L.DEFAULT_YN = 'Y' AS DEFAULT_MODEL
+             , L.IS_DEFAULT
              , L.DATA_STATUS
              , L.CREATED_BY
              , L.CREATED_AT
@@ -49,7 +49,7 @@
           , LLM_PROVIDER
           , LLM_MODEL
           , LLM_API_KEY
-          , DEFAULT_YN
+          , IS_DEFAULT
           , DATA_STATUS
           , CREATED_BY
           , UPDATED_BY
@@ -59,12 +59,8 @@
           , #{llmProvider}
           , #{llmModel}
           , #{llmApiKey}
-          , CASE
-                WHEN #{dataStatus} = 'ENABLED'
-                 AND NOT EXISTS (SELECT 1 FROM TB_LLM WHERE LLM_TYPE = #{llmType} AND DEFAULT_YN = 'Y')
-                THEN 'Y'
-                ELSE 'N'
-            END
+          , #{dataStatus} = 'ENABLED'
+            AND NOT EXISTS (SELECT 1 FROM TB_LLM WHERE LLM_TYPE = #{llmType} AND IS_DEFAULT = TRUE)
           , #{dataStatus}
           , #{author}
           , #{author}
@@ -88,17 +84,17 @@
     <update id="clearDefaultLLM"
             parameterType="com.oreamo.llm.model.LLMDefaultUpdate">
         UPDATE TB_LLM
-           SET DEFAULT_YN = 'N'
+           SET IS_DEFAULT = FALSE
              , UPDATED_BY = #{author}
              , UPDATED_AT = NOW()
-         WHERE DEFAULT_YN = 'Y'
+         WHERE IS_DEFAULT = TRUE
            AND LLM_TYPE   = (SELECT LLM_TYPE FROM TB_LLM WHERE LLM_KEY = #{llmKey})
     </update>
 
     <update id="updateDefaultLLM"
             parameterType="com.oreamo.llm.model.LLMDefaultUpdate">
         UPDATE TB_LLM
-           SET DEFAULT_YN = 'Y'
+           SET IS_DEFAULT = TRUE
              , UPDATED_BY = #{author}
              , UPDATED_AT = NOW()
          WHERE LLM_KEY    = #{llmKey}

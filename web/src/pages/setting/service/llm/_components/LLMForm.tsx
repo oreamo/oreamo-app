@@ -126,11 +126,11 @@ export function LLMForm({ llm }: LLMFormProps) {
   };
 
   const isDisabled = llm.dataStatus === DataStatus.DISABLED;
-  const showDefaultButton = !llm.defaultModel;
+  const showDefaultButton = !llm.isDefault;
   const hasSameTypeLLM = llms?.some((other) => {
     return other.llmKey !== llm.llmKey && other.llmType === llm.llmType;
   });
-  const isNotDeletable = llm.defaultModel || !hasSameTypeLLM;
+  const isNotDeletable = llm.isDefault || !hasSameTypeLLM;
 
   return (
     <Flex direction="column" gap={3}>

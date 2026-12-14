@@ -5,7 +5,7 @@ export interface LLM extends DataRecord {
   llmType: string;
   llmProvider: string;
   llmModel: string;
-  defaultModel: boolean;
+  isDefault: boolean;
 }
 
 export interface LLMUpdate {

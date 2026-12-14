@@ -47,7 +47,7 @@ export function LLMAccordion({ llm }: LLMAccordionProps) {
           <Text size="sm" color="secondary">
             {providerName}
           </Text>
-          {llm.defaultModel && (
+          {llm.isDefault && (
             <Chip
               label={translate(TRANSLATION_KEY.llm.label.DEFAULT_MODEL)}
               size="small"

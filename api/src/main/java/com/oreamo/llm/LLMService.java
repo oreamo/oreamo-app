@@ -58,7 +58,7 @@ public class LLMService {
     public LLMInfo updateLLM(LLMUpdate llmUpdate) {
         LLMSearch llmSearch = LLMSearch.ofLLMKey(llmUpdate.getLlmKey());
         LLMInfo llmInfo = getLLM(llmSearch);
-        if (llmInfo.isDefaultModel() && !llmUpdate.isEnabled()) {
+        if (llmInfo.getIsDefault() && !llmUpdate.isEnabled()) {
             throw new RestException(TranslationKey.LLM.Message.LLM_DEFAULT_DISABLE_FAILURE);
         }
 
@@ -109,7 +109,7 @@ public class LLMService {
             throw new RestException(TranslationKey.LLM.Message.LLM_LAST_DELETE_FAILURE);
         }
 
-        if (llmInfo.isDefaultModel()) {
+        if (llmInfo.getIsDefault()) {
             throw new RestException(TranslationKey.LLM.Message.LLM_DEFAULT_DELETE_FAILURE);
         }
 

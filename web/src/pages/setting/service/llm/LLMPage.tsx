@@ -41,7 +41,7 @@ export function LLMPage() {
     return {
       typeName: option.label,
       llm: llms?.find((llm) => {
-        return llm.llmType === option.value && llm.defaultModel;
+        return llm.llmType === option.value && llm.isDefault;
       }),
     };
   });
