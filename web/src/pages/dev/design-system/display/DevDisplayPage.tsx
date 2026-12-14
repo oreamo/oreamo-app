@@ -1,3 +1,4 @@
+import { Accordion } from "@/components/common/display/Accordion";
 import { Badge } from "@/components/common/display/Badge";
 import { Breadcrumb } from "@/components/common/display/Breadcrumb";
 import { Callout } from "@/components/common/display/Callout";
@@ -33,6 +34,17 @@ export function DevDisplayPage() {
               </Flex>
             ))}
           </Flex>
+        </DevComponentCard>
+
+        <DevComponentCard title="Accordion">
+          <Accordion>
+            <Accordion.Summary>
+              <Text size="sm">This is the accordion summary.</Text>
+            </Accordion.Summary>
+            <Accordion.Details>
+              <Text size="sm">This is the accordion details area.</Text>
+            </Accordion.Details>
+          </Accordion>
         </DevComponentCard>
 
         <DevComponentCard title="Card">
