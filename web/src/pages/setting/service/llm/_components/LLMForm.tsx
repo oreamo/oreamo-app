@@ -139,6 +139,13 @@ export function LLMForm({ llm }: LLMFormProps) {
     return other.llmKey !== llm.llmKey && other.llmType === llm.llmType;
   });
   const isNotDeletable = llm.isDefault || !hasSameTypeLLM;
+  const testDisabledTooltip = (() => {
+    if (isDirty && hasConnectionTestAction && !isDisabled) {
+      return {
+        message: translate(TRANSLATION_KEY.llm.message.LLM_TEST_UNSAVED_GUIDE),
+      };
+    }
+  })();
 
   return (
     <Flex direction="column" gap={3}>
@@ -152,6 +159,7 @@ export function LLMForm({ llm }: LLMFormProps) {
             variant="outlined"
             disabled={!hasConnectionTestAction || isDisabled || isDirty}
             loading={isTesting}
+            disabledTooltip={testDisabledTooltip}
             onClick={handleTestClick}
           >
             {translate(TRANSLATION_KEY.llm.label.LLM_TEST)}

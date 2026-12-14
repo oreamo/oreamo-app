@@ -92,6 +92,7 @@ export const TRANSLATION_KEY = {
       LLM_SAVE_CONFIRM: "llm.message.LLM_SAVE_CONFIRM",
       LLM_SAVE_SUCCESS: "llm.message.LLM_SAVE_SUCCESS",
       LLM_TEST_SUCCESS: "llm.message.LLM_TEST_SUCCESS",
+      LLM_TEST_UNSAVED_GUIDE: "llm.message.LLM_TEST_UNSAVED_GUIDE",
     },
   },
   menu: {

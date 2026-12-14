@@ -1,8 +1,19 @@
 import { MouseEvent, ReactNode } from "react";
 
-import { Button as MuiButton, Tooltip, TooltipProps } from "@mui/material";
+import {
+  Box,
+  Button as MuiButton,
+  styled,
+  Tooltip,
+  TooltipProps,
+} from "@mui/material";
 
 import { Icon, IconName } from "@/components/common/display/Icon";
+
+type ButtonTooltip = {
+  message: string;
+  placement?: TooltipProps["placement"];
+};
 
 export interface ButtonProps {
   type?: "button" | "submit" | "reset";
@@ -13,10 +24,8 @@ export interface ButtonProps {
   loading?: boolean;
   startIconName?: IconName;
   endIconName?: IconName;
-  tooltip?: {
-    message: string;
-    placement?: TooltipProps["placement"];
-  };
+  tooltip?: ButtonTooltip;
+  disabledTooltip?: ButtonTooltip;
   children?: ReactNode;
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
@@ -31,6 +40,7 @@ export function Button({
   startIconName,
   endIconName,
   tooltip,
+  disabledTooltip,
   children,
   onClick,
 }: ButtonProps) {
@@ -66,6 +76,18 @@ export function Button({
     </MuiButton>
   );
 
+  const hasDisabledTooltip = disabled && !!disabledTooltip;
+  if (hasDisabledTooltip) {
+    return (
+      <Tooltip
+        title={disabledTooltip.message}
+        placement={disabledTooltip.placement}
+      >
+        <StyledButtonContainer>{button}</StyledButtonContainer>
+      </Tooltip>
+    );
+  }
+
   const hasTooltip = !!tooltip;
   if (hasTooltip) {
     return (
@@ -77,3 +99,7 @@ export function Button({
 
   return button;
 }
+
+const StyledButtonContainer = styled(Box)({
+  display: "inline-flex",
+});
