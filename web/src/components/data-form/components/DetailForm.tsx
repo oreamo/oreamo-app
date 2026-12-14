@@ -76,7 +76,7 @@ const StyledRequiredMark = styled("span")(({ theme }) => ({
 const StyledValueContainer = styled(Flex)(({ theme }) => ({
   minWidth: 0,
 
-  padding: `${theme.spacing(1)} ${theme.spacing(2)}`,
+  padding: theme.spacing(2),
 
   borderTop: `1px solid ${theme.palette.scale[200]}`,
   borderLeft: `1px solid ${theme.palette.scale[200]}`,
