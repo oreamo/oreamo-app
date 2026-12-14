@@ -29,6 +29,15 @@ services:
       AWS_DEFAULT_REGION: ${AWS_REGION}
     volumes:
       - ./localstack/init:/etc/localstack/init/ready.d
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.108.30
+    restart: unless-stopped
+    command: ["--config", "/app/config.yaml"]
+    environment:
+      LITELLM_MASTER_KEY: ${LLM_API_KEY:?}
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+    volumes:
+      - ./litellm/config.yaml:/app/config.yaml:ro
   web:
     image: ghcr.io/oreamo/oreamo-app-web:${OREAMO_VERSION}
     restart: unless-stopped
@@ -49,6 +58,7 @@ services:
       FLYWAY_CLEAN_ON_ERROR: "false"
       APP_AGENT_BASEURL: http://agent:8000
       APP_AGENT_SERVERKEY: ${SERVER_KEY:?}
+      APP_LLM_SECRETKEY: ${LLM_SECRET_KEY:?}
       APP_CLIENT_BASEURL: ${WEB_URL}
       SPRING_SECURITY_SECRET_TOKEN: ${JWT_SECRET:?}
       SPRING_SECURITY_COOKIE_SECURE: ${COOKIE_SECURE}
@@ -71,6 +81,9 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:?}
       REDIS_HOST: redis
       OREAMO_SERVER_KEY: ${SERVER_KEY:?}
+      LLM_BASE_URL: http://litellm:4000/v1
+      LLM_API_KEY: ${LLM_API_KEY:?}
+      LLM_SECRET_KEY: ${LLM_SECRET_KEY:?}
       DEBUG: "false"
     depends_on:
       postgres:

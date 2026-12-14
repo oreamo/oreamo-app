@@ -2,7 +2,7 @@ import { RouteObject } from "react-router";
 
 import { ROUTE } from "@/constants/route-constant";
 import { GeneralPage } from "@/pages/setting/project/general/GeneralPage";
-import { LlmPage } from "@/pages/setting/service/llm/LlmPage";
+import { LLMPage } from "@/pages/setting/service/llm/LLMPage";
 import { AuthorityManagementPage } from "@/pages/setting/system/authority-management/AuthorityManagementPage";
 import { CodeManagementPage } from "@/pages/setting/system/code-management/CodeManagementPage";
 import { MenuManagementPage } from "@/pages/setting/system/menu-management/MenuManagementPage";
@@ -44,7 +44,7 @@ export const SettingRouter: RouteObject[] = [
           {
             id: ROUTE.SETTING.SERVICE_SETTING.LLM.ID,
             path: ROUTE.SETTING.SERVICE_SETTING.LLM.PATH,
-            element: <LlmPage />,
+            element: <LLMPage />,
           },
         ],
       },

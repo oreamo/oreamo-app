@@ -44,6 +44,9 @@ VALUES ('ACT_MAIN_PAGE_ACCESS', 'Main Page Access', 'ACCESS', 'Allows access to 
      , ('ACT_DEV_EDITOR_PAGE_ACCESS', 'Dev Editor Page Access', 'ACCESS', 'Allows access to the editor page of the solutions in the development menu.', 43)
      , ('ACT_PROJECT_GENERAL_PAGE_ACCESS', 'Project General Page Access', 'ACCESS', 'Allows access to the general page of the project, and shows its menu.', 44)
      , ('ACT_LLM_PAGE_ACCESS', 'LLM Page Access', 'ACCESS', 'Allows access to the LLM setting page of the service, and shows its menu.', 45)
-     , ('ACT_LLM_CREATE', 'LLM Create', 'FUNCTION', 'Allows creating the LLM settings.', 46)
-     , ('ACT_LLM_UPDATE', 'LLM Update', 'FUNCTION', 'Allows updating the LLM settings.', 47)
-     , ('ACT_LLM_DELETE', 'LLM Delete', 'FUNCTION', 'Allows deleting the LLM settings.', 48);
+     , ('ACT_LLM_READ', 'LLM Read', 'FUNCTION', 'Allows viewing the LLM settings.', 46)
+     , ('ACT_LLM_CREATE', 'LLM Create', 'FUNCTION', 'Allows creating the LLM settings.', 47)
+     , ('ACT_LLM_UPDATE', 'LLM Update', 'FUNCTION', 'Allows updating the LLM settings.', 48)
+     , ('ACT_LLM_DELETE', 'LLM Delete', 'FUNCTION', 'Allows deleting the LLM settings.', 49)
+     , ('ACT_LLM_SET_DEFAULT', 'LLM Set Default', 'FUNCTION', 'Allows changing the default LLM of each type.', 50)
+     , ('ACT_LLM_CONNECTION_TEST', 'LLM Connection Test', 'FUNCTION', 'Allows testing the connection to the LLM.', 51);

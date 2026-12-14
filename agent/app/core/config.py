@@ -16,6 +16,10 @@ class Settings(BaseSettings):
 
     oreamo_server_key: str
 
+    llm_base_url: str
+    llm_api_key: str
+    llm_secret_key: str
+
     debug: bool = False
 
     model_config = SettingsConfigDict(env_file=(".env", ".env.local"))

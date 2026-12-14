@@ -16,7 +16,8 @@ name="oreamo-server-$mode-$tag"
 staging="$(mktemp -d)"
 trap 'rm -rf "$staging"' EXIT
 
-mkdir -p "$staging/oreamo" "$root/bundle"
+mkdir -p "$staging/oreamo/litellm" "$root/bundle"
+cp "$root/agent/docker/litellm/config.yaml" "$staging/oreamo/litellm/"
 cp "$root/compose.production.yaml" "$staging/oreamo/compose.yaml"
 cp "$root/scripts/server-init.sh" "$staging/oreamo/init.sh"
 chmod +x "$staging/oreamo/init.sh"
