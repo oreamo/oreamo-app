@@ -1,4 +1,7 @@
+import { useFormState } from "react-hook-form";
+
 import { Button } from "@/components/common/button/Button";
+import { IconButton } from "@/components/common/button/IconButton";
 import { Flex } from "@/components/common/layout/Flex";
 import { DetailForm } from "@/components/data-form/components/DetailForm";
 import { useDataForm } from "@/components/data-form/hooks/useDataForm";
@@ -72,6 +75,11 @@ export function LLMForm({ llm }: LLMFormProps) {
       });
     },
   });
+  const { isDirty } = useFormState({ control: form.control });
+
+  const handleResetClick = () => {
+    form.reset();
+  };
 
   const handleTestClick = () => {
     testLLM(undefined, {
@@ -138,15 +146,24 @@ export function LLMForm({ llm }: LLMFormProps) {
         <LLMFields isRegistered readonly={!hasUpdateAction} />
       </DetailForm>
       <Flex justify="between" gap={2}>
-        <Button
-          type="button"
-          variant="outlined"
-          disabled={!hasConnectionTestAction || isDisabled}
-          loading={isTesting}
-          onClick={handleTestClick}
-        >
-          {translate(TRANSLATION_KEY.llm.label.LLM_TEST)}
-        </Button>
+        <Flex align="center" gap={2}>
+          <Button
+            type="button"
+            variant="outlined"
+            disabled={!hasConnectionTestAction || isDisabled || isDirty}
+            loading={isTesting}
+            onClick={handleTestClick}
+          >
+            {translate(TRANSLATION_KEY.llm.label.LLM_TEST)}
+          </Button>
+          {isDirty && (
+            <IconButton
+              iconName="Refresh"
+              variant="outlined"
+              onClick={handleResetClick}
+            />
+          )}
+        </Flex>
         <Flex gap={2}>
           <Button
             type="button"
