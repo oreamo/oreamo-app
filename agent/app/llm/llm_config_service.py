@@ -41,9 +41,11 @@ async def get_llm_config(*, llm_key: str, db: AsyncSession) -> LLMConfig:
     return LLMConfig.of(llm_config_entity=llm_config_entity)
 
 
-async def test_llm_config(*, llm_key: str, llm: AsyncOpenAI, db: AsyncSession) -> None:
+async def test_llm_config(
+    *, llm_key: str, llm_client: AsyncOpenAI, db: AsyncSession
+) -> None:
     llm_config = await get_llm_config(llm_key=llm_key, db=db)
-    client = llm.with_options(timeout=TEST_TIMEOUT_SECONDS, max_retries=0)
+    client = llm_client.with_options(timeout=TEST_TIMEOUT_SECONDS, max_retries=0)
 
     try:
         if llm_config.is_embedding():

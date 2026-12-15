@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from app.common.app_router import router
 from app.common.exception_handler import register_exception_handlers
 from app.core.database import engine
-from app.core.llm import llm
+from app.core.llm_client import llm_client
 from app.core.middleware import (
     ServerKeyMiddleware,
     UnhandledExceptionMiddleware,
@@ -16,7 +16,7 @@ from app.core.redis import redis
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     yield
-    await llm.close()
+    await llm_client.close()
     await redis.aclose()
     await engine.dispose()
 
