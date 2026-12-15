@@ -11,5 +11,5 @@ import com.oreamo.authority.model.ActionCode;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface Authorize {
 
-    ActionCode action();
+    ActionCode[] actions();
 }

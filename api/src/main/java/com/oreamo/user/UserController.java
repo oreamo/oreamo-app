@@ -7,7 +7,6 @@ import com.oreamo.authority.model.ActionCode;
 import com.oreamo.common.dto.PageResponse;
 import com.oreamo.common.dto.RestResponse;
 import com.oreamo.core.security.Authorize;
-import com.oreamo.core.security.Authorizer;
 import com.oreamo.user.model.User;
 import com.oreamo.user.model.UserDelete;
 import com.oreamo.user.model.UserOperation;
@@ -31,11 +30,10 @@ import lombok.RequiredArgsConstructor;
 public class UserController {
 
     private final UserService userService;
-    private final Authorizer authorizer;
 
     @Operation(summary = "Get Users")
     @GetMapping
-    @Authorize(action = ActionCode.ACT_USER_READ)
+    @Authorize(actions = ActionCode.ACT_USER_READ)
     public RestResponse<PageResponse<User>> getUsers(@Valid @ModelAttribute UsersSearch usersSearch) {
         Page<User> users = userService.getUsers(usersSearch);
         return RestResponse.ofSuccess(PageResponse.ofPage(users));
@@ -43,7 +41,7 @@ public class UserController {
 
     @Operation(summary = "Get User")
     @GetMapping("/{username}")
-    @Authorize(action = ActionCode.ACT_USER_READ)
+    @Authorize(actions = ActionCode.ACT_USER_READ)
     public RestResponse<User> getUser(@ModelAttribute UserSearch userSearch) {
         User foundUser = userService.getUser(userSearch);
         return RestResponse.ofSuccess(foundUser);
@@ -51,7 +49,7 @@ public class UserController {
 
     @Operation(summary = "Post User")
     @PostMapping
-    @Authorize(action = ActionCode.ACT_USER_CREATE)
+    @Authorize(actions = ActionCode.ACT_USER_CREATE)
     public RestResponse<User> postUser(@Valid @RequestBody UserSave userSave) {
         User createdUser = userService.saveUser(userSave);
         return RestResponse.ofSuccess(createdUser);
@@ -59,7 +57,7 @@ public class UserController {
 
     @Operation(summary = "Reset User Password")
     @PostMapping("/password/reset")
-    @Authorize(action = ActionCode.ACT_USER_PASSWORD_RESET)
+    @Authorize(actions = ActionCode.ACT_USER_PASSWORD_RESET)
     public RestResponse<Boolean> resetUserPassword(@Valid @RequestBody UserPasswordReset userPasswordReset) {
         userService.resetUserPassword(userPasswordReset);
         return RestResponse.ofSuccess(true);
@@ -67,7 +65,7 @@ public class UserController {
 
     @Operation(summary = "Put User")
     @PutMapping("/{username}")
-    @Authorize(action = ActionCode.ACT_USER_UPDATE)
+    @Authorize(actions = ActionCode.ACT_USER_UPDATE)
     public RestResponse<Void> putUser(@Valid @RequestBody UserUpdate userUpdate) {
         userService.updateUser(userUpdate);
         return RestResponse.ofSuccess(null);
@@ -75,7 +73,7 @@ public class UserController {
 
     @Operation(summary = "Delete User")
     @DeleteMapping("/{username}")
-    @Authorize(action = ActionCode.ACT_USER_DELETE)
+    @Authorize(actions = ActionCode.ACT_USER_DELETE)
     public RestResponse<Boolean> deleteUser(@Valid @RequestBody UserDelete userDelete) {
         userService.deleteUser(userDelete);
         return RestResponse.ofSuccess(true);
@@ -83,9 +81,8 @@ public class UserController {
 
     @Operation(summary = "Operate Users")
     @PostMapping("/operation")
+    @Authorize(actions = {ActionCode.ACT_USER_CREATE, ActionCode.ACT_USER_UPDATE, ActionCode.ACT_USER_DELETE})
     public RestResponse<Boolean> operationUsers(@Valid @RequestBody UserOperation userOperation) {
-        authorizer.authorize(
-                userOperation, ActionCode.ACT_USER_CREATE, ActionCode.ACT_USER_UPDATE, ActionCode.ACT_USER_DELETE);
         userService.operateUsers(userOperation);
         return RestResponse.ofSuccess(true);
     }

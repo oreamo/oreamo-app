@@ -29,7 +29,7 @@ public class LLMConfigController {
 
     @Operation(summary = "Get LLM Configs")
     @GetMapping
-    @Authorize(action = ActionCode.ACT_LLM_CONFIG_READ)
+    @Authorize(actions = ActionCode.ACT_LLM_CONFIG_READ)
     public RestResponse<List<LLMConfigInfo>> getLLMConfigs() {
         List<LLMConfigInfo> llmConfigInfos = llmConfigService.getLLMConfigs();
         return RestResponse.ofSuccess(llmConfigInfos);
@@ -37,7 +37,7 @@ public class LLMConfigController {
 
     @Operation(summary = "Post LLM Config")
     @PostMapping
-    @Authorize(action = ActionCode.ACT_LLM_CONFIG_CREATE)
+    @Authorize(actions = ActionCode.ACT_LLM_CONFIG_CREATE)
     public RestResponse<LLMConfigInfo> postLLMConfig(@Valid @RequestBody LLMConfigSave llmConfigSave) {
         LLMConfigInfo createdLLMConfigInfo = llmConfigService.saveLLMConfig(llmConfigSave);
         return RestResponse.ofSuccess(createdLLMConfigInfo);
@@ -45,7 +45,7 @@ public class LLMConfigController {
 
     @Operation(summary = "Put LLM Config")
     @PutMapping("/{llmKey}")
-    @Authorize(action = ActionCode.ACT_LLM_CONFIG_UPDATE)
+    @Authorize(actions = ActionCode.ACT_LLM_CONFIG_UPDATE)
     public RestResponse<LLMConfigInfo> putLLMConfig(@Valid @RequestBody LLMConfigUpdate llmConfigUpdate) {
         LLMConfigInfo updatedLLMConfigInfo = llmConfigService.updateLLMConfig(llmConfigUpdate);
         return RestResponse.ofSuccess(updatedLLMConfigInfo);
@@ -53,7 +53,7 @@ public class LLMConfigController {
 
     @Operation(summary = "Put Default LLM Config")
     @PutMapping("/{llmKey}/default")
-    @Authorize(action = ActionCode.ACT_LLM_CONFIG_SET_DEFAULT)
+    @Authorize(actions = ActionCode.ACT_LLM_CONFIG_SET_DEFAULT)
     public RestResponse<LLMConfigInfo> putDefaultLLMConfig(
             @ModelAttribute LLMConfigDefaultUpdate llmConfigDefaultUpdate) {
         LLMConfigInfo defaultLLMConfigInfo = llmConfigService.changeDefaultLLMConfig(llmConfigDefaultUpdate);
@@ -62,7 +62,7 @@ public class LLMConfigController {
 
     @Operation(summary = "Post LLM Config Test")
     @PostMapping("/{llmKey}/test")
-    @Authorize(action = ActionCode.ACT_LLM_CONFIG_CONNECTION_TEST)
+    @Authorize(actions = ActionCode.ACT_LLM_CONFIG_CONNECTION_TEST)
     public RestResponse<Boolean> postLLMConfigTest(@PathVariable String llmKey) {
         llmConfigService.testLLMConfig(llmKey);
         return RestResponse.ofSuccess(true);
@@ -70,7 +70,7 @@ public class LLMConfigController {
 
     @Operation(summary = "Delete LLM Config")
     @DeleteMapping("/{llmKey}")
-    @Authorize(action = ActionCode.ACT_LLM_CONFIG_DELETE)
+    @Authorize(actions = ActionCode.ACT_LLM_CONFIG_DELETE)
     public RestResponse<Boolean> deleteLLMConfig(@PathVariable String llmKey) {
         llmConfigService.deleteLLMConfig(llmKey);
         return RestResponse.ofSuccess(true);
