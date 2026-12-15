@@ -16,7 +16,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class LLMSave extends OperationAuthor {
+public class LLMConfigSave extends OperationAuthor {
 
     @Schema(description = "LLM Key")
     @NotBlank(message = TranslationKey.LLM.Label.LLM_KEY)

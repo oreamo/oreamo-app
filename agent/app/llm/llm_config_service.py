@@ -15,8 +15,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.common.enums import DataStatus
 from app.common.exception import RestException
 from app.common.translation_key import TranslationKey
-from app.llm.llm_model import LLMEntity
-from app.llm.llm_schema import LLMConfig
+from app.llm.llm_config_model import LLMConfigEntity
+from app.llm.llm_config_schema import LLMConfig
 
 logger = logging.getLogger(__name__)
 
@@ -28,20 +28,20 @@ TEST_TIMEOUT_SECONDS = 40
 
 
 async def get_llm_config(*, llm_key: str, db: AsyncSession) -> LLMConfig:
-    query = select(LLMEntity).where(
-        LLMEntity.llm_key == llm_key,
-        LLMEntity.data_status == DataStatus.ENABLED,
+    query = select(LLMConfigEntity).where(
+        LLMConfigEntity.llm_key == llm_key,
+        LLMConfigEntity.data_status == DataStatus.ENABLED,
     )
-    llm_entity = (await db.execute(query)).scalar_one_or_none()
-    if llm_entity is None:
+    llm_config_entity = (await db.execute(query)).scalar_one_or_none()
+    if llm_config_entity is None:
         raise RestException(
             TranslationKey.Common.Message.NOT_FOUND_FAILURE,
             TranslationKey.LLM.Label.LLM_MODEL,
         )
-    return LLMConfig.of(llm_entity=llm_entity)
+    return LLMConfig.of(llm_config_entity=llm_config_entity)
 
 
-async def test_llm(*, llm_key: str, llm: AsyncOpenAI, db: AsyncSession) -> None:
+async def test_llm_config(*, llm_key: str, llm: AsyncOpenAI, db: AsyncSession) -> None:
     llm_config = await get_llm_config(llm_key=llm_key, db=db)
     client = llm.with_options(timeout=TEST_TIMEOUT_SECONDS, max_retries=0)
 

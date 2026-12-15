@@ -8,20 +8,20 @@ import { TextInputField } from "@/components/data-form/components/TextInputField
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
 import { useTranslate } from "@/hooks/useTranslate";
-import { LLMUpdate } from "@/models/llm-model";
+import { LLMConfigUpdate } from "@/models/llm-config-model";
 import { convertToKey } from "@/utils/key-converter";
 
-interface LLMFieldsProps {
+interface LLMConfigFieldsProps {
   isRegistered?: boolean;
   readonly?: boolean;
   children?: ReactNode;
 }
 
-export function LLMFields({
+export function LLMConfigFields({
   isRegistered = false,
   readonly = false,
   children,
-}: LLMFieldsProps) {
+}: LLMConfigFieldsProps) {
   const { getCodeOptions } = useCodeOptions(["LLM_PROVIDER", "DATA_STATUS"]);
   const { translate } = useTranslate();
 
@@ -36,7 +36,7 @@ export function LLMFields({
         required
       >
         <Flex direction="column" gap={0.5} fullWidth>
-          <TextInputField<LLMUpdate, "llmKey">
+          <TextInputField<LLMConfigUpdate, "llmKey">
             name="llmKey"
             label={translate(TRANSLATION_KEY.llm.label.LLM_KEY)}
             format={convertToKey}
@@ -54,7 +54,7 @@ export function LLMFields({
         title={translate(TRANSLATION_KEY.llm.label.LLM_PROVIDER)}
         required
       >
-        <SelectInputField<LLMUpdate, "llmProvider">
+        <SelectInputField<LLMConfigUpdate, "llmProvider">
           name="llmProvider"
           label={translate(TRANSLATION_KEY.llm.label.LLM_PROVIDER)}
           options={getCodeOptions("LLM_PROVIDER")}
@@ -67,7 +67,7 @@ export function LLMFields({
         required
       >
         <Flex direction="column" gap={0.5} fullWidth>
-          <TextInputField<LLMUpdate, "llmModel">
+          <TextInputField<LLMConfigUpdate, "llmModel">
             name="llmModel"
             label={translate(TRANSLATION_KEY.llm.label.LLM_MODEL)}
             required
@@ -84,7 +84,7 @@ export function LLMFields({
         required={!isRegistered}
       >
         <Flex direction="column" gap={0.5} fullWidth>
-          <TextInputField<LLMUpdate, "llmApiKey">
+          <TextInputField<LLMConfigUpdate, "llmApiKey">
             name="llmApiKey"
             label={translate(TRANSLATION_KEY.llm.label.LLM_API_KEY)}
             required={!isRegistered}
@@ -101,7 +101,7 @@ export function LLMFields({
         title={translate(TRANSLATION_KEY.common.label.DATA_STATUS)}
         required
       >
-        <SelectInputField<LLMUpdate, "dataStatus">
+        <SelectInputField<LLMConfigUpdate, "dataStatus">
           name="dataStatus"
           label={translate(TRANSLATION_KEY.common.label.DATA_STATUS)}
           options={getCodeOptions("DATA_STATUS")}

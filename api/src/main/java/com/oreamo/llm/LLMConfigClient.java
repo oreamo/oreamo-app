@@ -6,9 +6,9 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
-@FeignClient(name = "llm", url = "${app.agent.base-url}")
-public interface LLMClient {
+@FeignClient(name = "llm-config", url = "${app.agent.base-url}")
+public interface LLMConfigClient {
 
-    @PostMapping("/llms/{llmKey}/test")
-    RestResponse<Boolean> postLLMTest(@PathVariable("llmKey") String llmKey);
+    @PostMapping("/llm-configs/{llmKey}/test")
+    RestResponse<Boolean> postLLMConfigTest(@PathVariable("llmKey") String llmKey);
 }

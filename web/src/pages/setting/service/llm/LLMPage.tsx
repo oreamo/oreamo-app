@@ -13,9 +13,9 @@ import { useAuthorization } from "@/hooks/useAuthorization";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
 import { useTranslate } from "@/hooks/useTranslate";
 import { PageLayout } from "@/pages/_components/PageLayout";
-import { LLMAccordion } from "@/pages/setting/service/llm/_components/LLMAccordion";
-import { LLMAddForm } from "@/pages/setting/service/llm/_components/LLMAddForm";
-import { useLLMs } from "@/resources/llm/useLLMs";
+import { LLMConfigAccordion } from "@/pages/setting/service/llm/_components/LLMConfigAccordion";
+import { LLMConfigAddForm } from "@/pages/setting/service/llm/_components/LLMConfigAddForm";
+import { useLLMConfigs } from "@/resources/llm/useLLMConfigs";
 
 export function LLMPage() {
   const [isAdding, setIsAdding] = useState(false);
@@ -24,7 +24,7 @@ export function LLMPage() {
   const { translate } = useTranslate();
   const { getCodeOptions } = useCodeOptions(["LLM_TYPE"]);
 
-  const { data: llms, isPending } = useLLMs();
+  const { data: llmConfigs, isPending } = useLLMConfigs();
 
   const handleAddClick = () => {
     setIsAdding(true);
@@ -36,17 +36,17 @@ export function LLMPage() {
 
   if (isPending) return null;
 
-  const hasCreateAction = hasAction(ACTION.ACT_LLM_CREATE);
+  const hasCreateAction = hasAction(ACTION.ACT_LLM_CONFIG_CREATE);
   const defaultModels = getCodeOptions("LLM_TYPE").map((option) => {
     return {
       typeName: option.label,
-      llm: llms?.find((llm) => {
-        return llm.llmType === option.value && llm.isDefault;
+      llmConfig: llmConfigs?.find((llmConfig) => {
+        return llmConfig.llmType === option.value && llmConfig.isDefault;
       }),
     };
   });
   const isDefaultModelMissing = defaultModels.some((defaultModel) => {
-    return !defaultModel.llm;
+    return !defaultModel.llmConfig;
   });
   const isDefaultModelConfigured =
     defaultModels.length > 0 && !isDefaultModelMissing;
@@ -70,10 +70,10 @@ export function LLMPage() {
             TRANSLATION_KEY.llm.message.DEFAULT_CONFIGURED_TITLE,
           )}
         >
-          {defaultModels.map(({ typeName, llm }) => {
+          {defaultModels.map(({ typeName, llmConfig }) => {
             return (
-              <Text key={llm?.llmKey} size="sm">
-                {llm?.llmKey} ({typeName}, {llm?.llmModel})
+              <Text key={llmConfig?.llmKey} size="sm">
+                {llmConfig?.llmKey} ({typeName}, {llmConfig?.llmModel})
               </Text>
             );
           })}
@@ -83,11 +83,13 @@ export function LLMPage() {
         </Callout>
       )}
       <Accordion.Group>
-        {llms?.map((llm) => {
-          return <LLMAccordion key={llm.llmKey} llm={llm} />;
+        {llmConfigs?.map((llmConfig) => {
+          return (
+            <LLMConfigAccordion key={llmConfig.llmKey} llmConfig={llmConfig} />
+          );
         })}
       </Accordion.Group>
-      {isAdding && <LLMAddForm onClose={handleAddClose} />}
+      {isAdding && <LLMConfigAddForm onClose={handleAddClose} />}
       {!isAdding && (
         <StyledLLMPageContainer direction="column">
           <Button

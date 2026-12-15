@@ -8,7 +8,7 @@ from app.common.exception import RestException
 from app.common.schema import Schema
 from app.common.translation_key import TranslationKey
 from app.core.security import decrypt
-from app.llm.llm_model import LLMEntity
+from app.llm.llm_config_model import LLMConfigEntity
 
 
 class LLMType(StrEnum):
@@ -39,18 +39,18 @@ class LLMConfig(Schema):
     llm_api_key: SecretStr = Field(description="API key of the provider")
 
     @classmethod
-    def of(cls, *, llm_entity: LLMEntity) -> Self:
+    def of(cls, *, llm_config_entity: LLMConfigEntity) -> Self:
         try:
-            llm_api_key = decrypt(encrypted=llm_entity.llm_api_key)
+            llm_api_key = decrypt(encrypted=llm_config_entity.llm_api_key)
         except (InvalidTag, ValueError) as error:
             raise RestException(
                 TranslationKey.LLM.Message.LLM_API_KEY_UNREADABLE
             ) from error
         return cls(
-            llm_key=llm_entity.llm_key,
-            llm_type=LLMType(llm_entity.llm_type),
-            llm_provider=LLMProvider(llm_entity.llm_provider),
-            llm_model=llm_entity.llm_model,
+            llm_key=llm_config_entity.llm_key,
+            llm_type=LLMType(llm_config_entity.llm_type),
+            llm_provider=LLMProvider(llm_config_entity.llm_provider),
+            llm_model=llm_config_entity.llm_model,
             llm_api_key=SecretStr(llm_api_key),
         )
 

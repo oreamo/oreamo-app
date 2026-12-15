@@ -4,8 +4,8 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.core.database import Base
 
 
-class LLMEntity(Base):
-    __tablename__ = "tb_llm"
+class LLMConfigEntity(Base):
+    __tablename__ = "tb_llm_config"
 
     llm_key: Mapped[str] = mapped_column(String(100), primary_key=True)
     llm_type: Mapped[str] = mapped_column(String(50))

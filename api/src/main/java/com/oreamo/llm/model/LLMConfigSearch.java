@@ -13,7 +13,7 @@ import lombok.Setter;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class LLMSearch {
+public class LLMConfigSearch {
 
     @Schema(description = "LLM Key")
     private String llmKey;
@@ -21,11 +21,11 @@ public class LLMSearch {
     @Schema(description = "LLM Type")
     private String llmType;
 
-    public static LLMSearch ofLLMKey(String llmKey) {
-        return LLMSearch.builder().llmKey(llmKey).build();
+    public static LLMConfigSearch ofLLMKey(String llmKey) {
+        return LLMConfigSearch.builder().llmKey(llmKey).build();
     }
 
-    public static LLMSearch ofLLMType(String llmType) {
-        return LLMSearch.builder().llmType(llmType).build();
+    public static LLMConfigSearch ofLLMType(String llmType) {
+        return LLMConfigSearch.builder().llmType(llmType).build();
     }
 }

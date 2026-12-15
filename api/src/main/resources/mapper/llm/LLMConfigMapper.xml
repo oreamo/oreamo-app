@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.oreamo.llm.LLMConfigRepository">
+
+    <sql id="llmConfigColumns">
+        SELECT LC.LLM_KEY
+             , LC.LLM_TYPE
+             , LC.LLM_PROVIDER
+             , LC.LLM_MODEL
+             , LC.IS_DEFAULT
+             , LC.DATA_STATUS
+             , LC.CREATED_BY
+             , LC.CREATED_AT
+             , LC.UPDATED_BY
+             , LC.UPDATED_AT
+          FROM TB_LLM_CONFIG LC
+    </sql>
+
+    <sql id="llmConfigConditions">
+         WHERE TRUE
+            <if test="llmKey != null and llmKey != ''">
+           AND LC.LLM_KEY = #{llmKey}
+            </if>
+            <if test="llmType != null and llmType != ''">
+           AND LC.LLM_TYPE = #{llmType}
+            </if>
+    </sql>
+
+    <select id="selectLLMConfigs"
+            parameterType="com.oreamo.llm.model.LLMConfigSearch"
+            resultType="com.oreamo.llm.model.LLMConfigInfo">
+        <include refid="llmConfigColumns" />
+        <include refid="llmConfigConditions" />
+         ORDER BY LC.CREATED_AT, LC.LLM_KEY
+    </select>
+
+    <select id="selectLLMConfig"
+            parameterType="com.oreamo.llm.model.LLMConfigSearch"
+            resultType="com.oreamo.llm.model.LLMConfigInfo">
+        <include refid="llmConfigColumns" />
+        <include refid="llmConfigConditions" />
+    </select>
+
+    <insert id="insertLLMConfig"
+            parameterType="com.oreamo.llm.model.LLMConfigSave">
+        INSERT INTO TB_LLM_CONFIG (
+            LLM_KEY
+          , LLM_TYPE
+          , LLM_PROVIDER
+          , LLM_MODEL
+          , LLM_API_KEY
+          , IS_DEFAULT
+          , DATA_STATUS
+          , CREATED_BY
+          , UPDATED_BY
+        ) VALUES (
+            #{llmKey}
+          , #{llmType}
+          , #{llmProvider}
+          , #{llmModel}
+          , #{llmApiKey}
+          , #{dataStatus} = 'ENABLED'
+            AND NOT EXISTS (SELECT 1 FROM TB_LLM_CONFIG WHERE LLM_TYPE = #{llmType} AND IS_DEFAULT = TRUE)
+          , #{dataStatus}
+          , #{author}
+          , #{author}
+        )
+    </insert>
+
+    <update id="updateLLMConfig"
+            parameterType="com.oreamo.llm.model.LLMConfigUpdate">
+        UPDATE TB_LLM_CONFIG
+           SET LLM_PROVIDER = #{llmProvider}
+             , LLM_MODEL    = #{llmModel}
+            <if test="llmApiKey != null">
+             , LLM_API_KEY  = #{llmApiKey}
+            </if>
+             , DATA_STATUS  = #{dataStatus}
+             , UPDATED_BY   = #{author}
+             , UPDATED_AT   = NOW()
+         WHERE LLM_KEY      = #{llmKey}
+    </update>
+
+    <update id="clearDefaultLLMConfig"
+            parameterType="com.oreamo.llm.model.LLMConfigDefaultUpdate">
+        UPDATE TB_LLM_CONFIG
+           SET IS_DEFAULT = FALSE
+             , UPDATED_BY = #{author}
+             , UPDATED_AT = NOW()
+         WHERE IS_DEFAULT = TRUE
+           AND LLM_TYPE   = (SELECT LLM_TYPE FROM TB_LLM_CONFIG WHERE LLM_KEY = #{llmKey})
+    </update>
+
+    <update id="updateDefaultLLMConfig"
+            parameterType="com.oreamo.llm.model.LLMConfigDefaultUpdate">
+        UPDATE TB_LLM_CONFIG
+           SET IS_DEFAULT = TRUE
+             , UPDATED_BY = #{author}
+             , UPDATED_AT = NOW()
+         WHERE LLM_KEY    = #{llmKey}
+    </update>
+
+    <delete id="deleteLLMConfig"
+            parameterType="com.oreamo.llm.model.LLMConfigSearch">
+        DELETE FROM TB_LLM_CONFIG
+         WHERE LLM_KEY = #{llmKey}
+    </delete>
+
+</mapper>

@@ -9,26 +9,26 @@ import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
 import { useTranslate } from "@/hooks/useTranslate";
 import { DataStatus } from "@/models/common-model";
-import { LLMSave } from "@/models/llm-model";
-import { LLMFields } from "@/pages/setting/service/llm/_components/LLMFields";
-import { useLLMSave } from "@/resources/llm/useLLMSave";
+import { LLMConfigSave } from "@/models/llm-config-model";
+import { LLMConfigFields } from "@/pages/setting/service/llm/_components/LLMConfigFields";
+import { useLLMConfigSave } from "@/resources/llm/useLLMConfigSave";
 import { useSystemConfirm } from "@/stores/system-dialog-store";
 import { useSystemToast } from "@/stores/system-toast-store";
 
-interface LLMAddFormProps {
+interface LLMConfigAddFormProps {
   onClose: () => void;
 }
 
-export function LLMAddForm({ onClose }: LLMAddFormProps) {
+export function LLMConfigAddForm({ onClose }: LLMConfigAddFormProps) {
   const confirm = useSystemConfirm();
   const toast = useSystemToast();
 
   const { getCodeOptions } = useCodeOptions(["LLM_TYPE"]);
   const { translate } = useTranslate();
 
-  const { mutate: saveLLM } = useLLMSave();
+  const { mutate: saveLLMConfig } = useLLMConfigSave();
 
-  const { form, handleSubmit, handleEnter } = useDataForm<LLMSave>({
+  const { form, handleSubmit, handleEnter } = useDataForm<LLMConfigSave>({
     defaultValues: {
       llmKey: "",
       llmType: "",
@@ -41,7 +41,7 @@ export function LLMAddForm({ onClose }: LLMAddFormProps) {
       confirm({
         content: translate(TRANSLATION_KEY.llm.message.LLM_SAVE_CONFIRM),
         onConfirm: () => {
-          saveLLM(data, {
+          saveLLMConfig(data, {
             onSuccess: () => {
               toast({
                 type: "success",
@@ -66,19 +66,19 @@ export function LLMAddForm({ onClose }: LLMAddFormProps) {
       <Text weight="bold">{translate(TRANSLATION_KEY.llm.label.LLM_ADD)}</Text>
       <Flex direction="column" gap={3}>
         <DetailForm form={form} onEnter={handleEnter}>
-          <LLMFields>
+          <LLMConfigFields>
             <DetailForm.Item
               title={translate(TRANSLATION_KEY.llm.label.LLM_TYPE)}
               required
             >
-              <SelectInputField<LLMSave, "llmType">
+              <SelectInputField<LLMConfigSave, "llmType">
                 name="llmType"
                 label={translate(TRANSLATION_KEY.llm.label.LLM_TYPE)}
                 options={getCodeOptions("LLM_TYPE")}
                 required
               />
             </DetailForm.Item>
-          </LLMFields>
+          </LLMConfigFields>
         </DetailForm>
         <Flex justify="end" gap={2}>
           <Button type="button" variant="outlined" onClick={handleCancelClick}>

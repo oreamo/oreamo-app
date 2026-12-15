@@ -10,49 +10,55 @@ import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useAuthorization } from "@/hooks/useAuthorization";
 import { useTranslate } from "@/hooks/useTranslate";
 import { DataStatus } from "@/models/common-model";
-import { LLM, LLMUpdate } from "@/models/llm-model";
-import { LLMFields } from "@/pages/setting/service/llm/_components/LLMFields";
-import { useLLMDefaultUpdate } from "@/resources/llm/useLLMDefaultUpdate";
-import { useLLMDelete } from "@/resources/llm/useLLMDelete";
-import { useLLMs } from "@/resources/llm/useLLMs";
-import { useLLMTest } from "@/resources/llm/useLLMTest";
-import { useLLMUpdate } from "@/resources/llm/useLLMUpdate";
+import { LLMConfig, LLMConfigUpdate } from "@/models/llm-config-model";
+import { LLMConfigFields } from "@/pages/setting/service/llm/_components/LLMConfigFields";
+import { useLLMConfigDefaultUpdate } from "@/resources/llm/useLLMConfigDefaultUpdate";
+import { useLLMConfigDelete } from "@/resources/llm/useLLMConfigDelete";
+import { useLLMConfigs } from "@/resources/llm/useLLMConfigs";
+import { useLLMConfigTest } from "@/resources/llm/useLLMConfigTest";
+import { useLLMConfigUpdate } from "@/resources/llm/useLLMConfigUpdate";
 import { useSystemConfirm } from "@/stores/system-dialog-store";
 import { useSystemToast } from "@/stores/system-toast-store";
 
-interface LLMFormProps {
-  llm: LLM;
+interface LLMConfigFormProps {
+  llmConfig: LLMConfig;
 }
 
-export function LLMForm({ llm }: LLMFormProps) {
+export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
   const confirm = useSystemConfirm();
   const toast = useSystemToast();
 
   const { hasAction } = useAuthorization();
   const { translate } = useTranslate();
 
-  const hasUpdateAction = hasAction(ACTION.ACT_LLM_UPDATE);
-  const hasDeleteAction = hasAction(ACTION.ACT_LLM_DELETE);
-  const hasSetDefaultAction = hasAction(ACTION.ACT_LLM_SET_DEFAULT);
-  const hasConnectionTestAction = hasAction(ACTION.ACT_LLM_CONNECTION_TEST);
+  const hasUpdateAction = hasAction(ACTION.ACT_LLM_CONFIG_UPDATE);
+  const hasDeleteAction = hasAction(ACTION.ACT_LLM_CONFIG_DELETE);
+  const hasSetDefaultAction = hasAction(ACTION.ACT_LLM_CONFIG_SET_DEFAULT);
+  const hasConnectionTestAction = hasAction(
+    ACTION.ACT_LLM_CONFIG_CONNECTION_TEST,
+  );
 
-  const { data: llms } = useLLMs();
-  const { mutate: updateLLM } = useLLMUpdate({ llmKey: llm.llmKey });
-  const { mutate: updateDefaultLLM } = useLLMDefaultUpdate({
-    llmKey: llm.llmKey,
+  const { data: llmConfigs } = useLLMConfigs();
+  const { mutate: updateLLMConfig } = useLLMConfigUpdate({
+    llmKey: llmConfig.llmKey,
   });
-  const { mutate: deleteLLM } = useLLMDelete({ llmKey: llm.llmKey });
-  const { mutate: testLLM, isPending: isTesting } = useLLMTest({
-    llmKey: llm.llmKey,
+  const { mutate: updateDefaultLLMConfig } = useLLMConfigDefaultUpdate({
+    llmKey: llmConfig.llmKey,
+  });
+  const { mutate: deleteLLMConfig } = useLLMConfigDelete({
+    llmKey: llmConfig.llmKey,
+  });
+  const { mutate: testLLMConfig, isPending: isTesting } = useLLMConfigTest({
+    llmKey: llmConfig.llmKey,
   });
 
-  const { form, handleSubmit, handleEnter } = useDataForm<LLMUpdate>({
+  const { form, handleSubmit, handleEnter } = useDataForm<LLMConfigUpdate>({
     values: {
-      llmKey: llm.llmKey,
-      llmProvider: llm.llmProvider,
-      llmModel: llm.llmModel,
+      llmKey: llmConfig.llmKey,
+      llmProvider: llmConfig.llmProvider,
+      llmModel: llmConfig.llmModel,
       llmApiKey: "",
-      dataStatus: llm.dataStatus,
+      dataStatus: llmConfig.dataStatus,
     },
     onValid: (data) => {
       if (!hasUpdateAction) return;
@@ -60,7 +66,7 @@ export function LLMForm({ llm }: LLMFormProps) {
       confirm({
         content: translate(TRANSLATION_KEY.llm.message.LLM_SAVE_CONFIRM),
         onConfirm: () => {
-          updateLLM(data, {
+          updateLLMConfig(data, {
             onSuccess: () => {
               form.resetField("llmApiKey");
               toast({
@@ -82,7 +88,7 @@ export function LLMForm({ llm }: LLMFormProps) {
   };
 
   const handleTestClick = () => {
-    testLLM(undefined, {
+    testLLMConfig(undefined, {
       onSuccess: () => {
         toast({
           type: "success",
@@ -96,7 +102,7 @@ export function LLMForm({ llm }: LLMFormProps) {
     confirm({
       content: translate(TRANSLATION_KEY.llm.message.DEFAULT_CONFIRM),
       onConfirm: () => {
-        updateDefaultLLM(undefined, {
+        updateDefaultLLMConfig(undefined, {
           onSuccess: () => {
             toast({
               type: "success",
@@ -112,10 +118,10 @@ export function LLMForm({ llm }: LLMFormProps) {
     confirm({
       content: translate(TRANSLATION_KEY.common.message.DELETE_CONFIRM, {
         deleteTarget: TRANSLATION_KEY.llm.label.LLM_MODEL,
-        deleteTargetValue: llm.llmModel,
+        deleteTargetValue: llmConfig.llmModel,
       }),
       onConfirm: () => {
-        deleteLLM(undefined, {
+        deleteLLMConfig(undefined, {
           onSuccess: () => {
             toast({
               type: "success",
@@ -123,7 +129,7 @@ export function LLMForm({ llm }: LLMFormProps) {
                 TRANSLATION_KEY.common.message.DELETE_SUCCESS,
                 {
                   deleteTarget: TRANSLATION_KEY.llm.label.LLM_MODEL,
-                  deleteTargetValue: llm.llmModel,
+                  deleteTargetValue: llmConfig.llmModel,
                 },
               ),
             });
@@ -133,12 +139,14 @@ export function LLMForm({ llm }: LLMFormProps) {
     });
   };
 
-  const isDisabled = llm.dataStatus === DataStatus.DISABLED;
-  const showDefaultButton = !llm.isDefault;
-  const hasSameTypeLLM = llms?.some((other) => {
-    return other.llmKey !== llm.llmKey && other.llmType === llm.llmType;
+  const isDisabled = llmConfig.dataStatus === DataStatus.DISABLED;
+  const showDefaultButton = !llmConfig.isDefault;
+  const hasSameTypeLLMConfig = llmConfigs?.some((other) => {
+    return (
+      other.llmKey !== llmConfig.llmKey && other.llmType === llmConfig.llmType
+    );
   });
-  const isNotDeletable = llm.isDefault || !hasSameTypeLLM;
+  const isNotDeletable = llmConfig.isDefault || !hasSameTypeLLMConfig;
   const testDisabledTooltip = (() => {
     if (isDirty && hasConnectionTestAction && !isDisabled) {
       return {
@@ -150,7 +158,7 @@ export function LLMForm({ llm }: LLMFormProps) {
   return (
     <Flex direction="column" gap={3}>
       <DetailForm form={form} onEnter={handleEnter}>
-        <LLMFields isRegistered readonly={!hasUpdateAction} />
+        <LLMConfigFields isRegistered readonly={!hasUpdateAction} />
       </DetailForm>
       <Flex justify="between" gap={2}>
         <Flex align="center" gap={2}>

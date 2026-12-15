@@ -1,6 +1,6 @@
 import { DataRecord, DataStatus } from "@/models/common-model";
 
-export interface LLM extends DataRecord {
+export interface LLMConfig extends DataRecord {
   llmKey: string;
   llmType: string;
   llmProvider: string;
@@ -8,7 +8,7 @@ export interface LLM extends DataRecord {
   isDefault: boolean;
 }
 
-export interface LLMUpdate {
+export interface LLMConfigUpdate {
   llmKey: string;
   llmProvider: string;
   llmModel: string;
@@ -16,7 +16,7 @@ export interface LLMUpdate {
   dataStatus: DataStatus;
 }
 
-export interface LLMSave {
+export interface LLMConfigSave {
   llmKey: string;
   llmType: string;
   llmProvider: string;
