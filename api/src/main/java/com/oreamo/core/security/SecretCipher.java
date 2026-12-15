@@ -31,7 +31,7 @@ public class SecretCipher {
 
     private final SecretKeySpec secretKey;
 
-    public SecretCipher(@Value("${app.llm.secret-key}") String secretKey) {
+    public SecretCipher(@Value("${app.llm.api-key-secret}") String secretKey) {
         this.secretKey = new SecretKeySpec(HexFormat.of().parseHex(secretKey), ALGORITHM);
     }
 

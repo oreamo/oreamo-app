@@ -60,12 +60,12 @@ After changing `docker/litellm/config.yaml`, run `docker compose up -d --force-r
 
 `.env` is for local development with Docker services. Write the secrets in `.env.local`, which is not committed and overrides `.env`.
 
-| Variable            | Description                               |
-| ------------------- | ----------------------------------------- |
-| `DB_CLEAN_ON_ERROR` | Clean database on migration error (local) |
-| `LLM_BASE_URL`      | OpenAI compatible URL of LiteLLM Proxy    |
-| `LLM_API_KEY`       | Key of LiteLLM Proxy                      |
-| `LLM_SECRET_KEY`    | Key to decrypt the API keys of the models |
+| Variable             | Description                               |
+| -------------------- | ----------------------------------------- |
+| `DB_CLEAN_ON_ERROR`  | Clean database on migration error (local) |
+| `LLM_BASE_URL`       | OpenAI compatible URL of LiteLLM Proxy    |
+| `LITELLM_MASTER_KEY` | Master key of LiteLLM Proxy               |
+| `LLM_API_KEY_SECRET` | Key to decrypt the API keys of the models |
 
 On a server, set the values with environment variables.
 

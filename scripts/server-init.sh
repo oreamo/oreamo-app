@@ -75,8 +75,8 @@ ask_secret DB_PASSWORD "Database password" 8
 ask_secret JWT_SECRET "JWT secret" 32
 ask_secret SERVER_KEY "Server key between api and agent" 16
 ask INITIAL_PASSWORD "Initial password of new users"
-LLM_API_KEY="sk-$(random)"
-LLM_SECRET_KEY="$(random)"
+LITELLM_MASTER_KEY="sk-$(random)"
+LLM_API_KEY_SECRET="$(random)"
 
 if [ "$BUNDLE_MODE" = "close" ]; then
   COMPOSE_PROFILES="close"
@@ -98,7 +98,7 @@ umask 077
 for name in COMPOSE_PROFILES OREAMO_VERSION WEB_PORT API_PORT WEB_URL API_URL COOKIE_SECURE \
   DB_PASSWORD JWT_SECRET SERVER_KEY INITIAL_PASSWORD \
   AWS_REGION S3_ENDPOINT S3_BUCKET S3_ACCESS_KEY S3_SECRET_KEY \
-  LLM_API_KEY LLM_SECRET_KEY; do
+  LITELLM_MASTER_KEY LLM_API_KEY_SECRET; do
   printf "%s='%s'\n" "$name" "${!name}"
 done > .env
 

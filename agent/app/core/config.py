@@ -17,8 +17,8 @@ class Settings(BaseSettings):
     oreamo_server_key: str
 
     llm_base_url: str
-    llm_api_key: str
-    llm_secret_key: str
+    litellm_master_key: str
+    llm_api_key_secret: str
 
     debug: bool = False
 

@@ -6,7 +6,7 @@ from app.core.config import settings
 
 IV_LENGTH = 12
 
-cipher = AESGCM(bytes.fromhex(settings.llm_secret_key))
+cipher = AESGCM(bytes.fromhex(settings.llm_api_key_secret))
 
 
 def decrypt(*, encrypted: str) -> str:

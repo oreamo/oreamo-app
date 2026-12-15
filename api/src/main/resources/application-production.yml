@@ -20,7 +20,7 @@ app:
   client:
     base-url: ${APP_CLIENT_BASEURL}
   llm:
-    secret-key: ${APP_LLM_SECRETKEY}
+    api-key-secret: ${APP_LLM_APIKEYSECRET}
   agent:
     base-url: ${APP_AGENT_BASEURL}
     server-key: ${APP_AGENT_SERVERKEY}

@@ -37,7 +37,7 @@ services:
     ports:
       - "4000:4000"
     environment:
-      LITELLM_MASTER_KEY: sk-oreamo-llm
+      LITELLM_MASTER_KEY: "sk-lite-llm-dev-key"
       LITELLM_LOCAL_MODEL_COST_MAP: "True"
     volumes:
       - ./agent/docker/litellm/config.yaml:/app/config.yaml:ro
@@ -64,7 +64,7 @@ services:
       AWS_S3_ENDPOINT: http://localstack:4566
       APP_AGENT_BASEURL: http://agent:8000
       APP_AGENT_SERVERKEY: "OREAMO_SERVER_KEY"
-      APP_LLM_SECRETKEY: c65245151a18dfb84db3a52501333d9f2d3ec12801d2e4b3425fcacec36482aa
+      APP_LLM_APIKEYSECRET: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
       APP_CLIENT_BASEURL: http://localhost:3000
       SPRING_SECURITY_SECRET_TOKEN: "SPRING_SECURITY_JWT_SECRET_VALUE"
       SPRING_SECURITY_COOKIE_SECURE: "false"
@@ -91,8 +91,8 @@ services:
       DEBUG: "true"
       REDIS_HOST: redis
       LLM_BASE_URL: http://litellm:4000/v1
-      LLM_API_KEY: sk-oreamo-llm
-      LLM_SECRET_KEY: c65245151a18dfb84db3a52501333d9f2d3ec12801d2e4b3425fcacec36482aa
+      LITELLM_MASTER_KEY: "sk-lite-llm-dev-key"
+      LLM_API_KEY_SECRET: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
       AWS_S3_ENDPOINT: http://localstack:4566
 
 networks:
