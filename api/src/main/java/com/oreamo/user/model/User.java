@@ -19,7 +19,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class User extends DataRecord {
 
-    @Schema(description = "Username", example = "oreamo-admin")
+    @Schema(description = "Username", example = "oreamo-service")
     private String username;
 
     @Schema(description = "Name", example = "Admin")
@@ -36,7 +36,7 @@ public class User extends DataRecord {
     @Schema(hidden = true)
     private LocalDateTime passwordChangedAt;
 
-    @Schema(description = "Role Code", example = "ROLE_ADMIN")
+    @Schema(description = "Role Code", example = "ROLE_SERVICE_ADMIN")
     private String roleCode;
 
     @Schema(description = "Profile Image File Group ID")

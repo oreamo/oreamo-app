@@ -34,7 +34,7 @@ public class UserUpdate extends OperationAuthor {
     @Size(max = 100, message = TranslationKey.User.Label.EMAIL)
     private String email;
 
-    @Schema(description = "Role Code", example = "ROLE_USER")
+    @Schema(description = "Role Code", example = "ROLE_PROJECT_DEVELOPER")
     @NotBlank(message = TranslationKey.Authority.Label.ROLE)
     private String roleCode;
 
