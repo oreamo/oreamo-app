@@ -6,9 +6,11 @@ from app.core.config import settings
 
 IV_LENGTH = 12
 
-cipher = AESGCM(bytes.fromhex(settings.llm_api_key_secret))
+secret_cipher = AESGCM(bytes.fromhex(settings.llm_api_key_secret))
 
 
 def decrypt(*, encrypted: str) -> str:
     payload = b64decode(encrypted)
-    return cipher.decrypt(payload[:IV_LENGTH], payload[IV_LENGTH:], None).decode()
+    return secret_cipher.decrypt(
+        payload[:IV_LENGTH], payload[IV_LENGTH:], None
+    ).decode()

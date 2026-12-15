@@ -7,7 +7,7 @@ from pydantic import Field, SecretStr
 from app.common.exception import RestException
 from app.common.schema import Schema
 from app.common.translation_key import TranslationKey
-from app.core.security import decrypt
+from app.core.secret_cipher import decrypt
 from app.llm.llm_config_model import LLMConfigEntity
 
 
