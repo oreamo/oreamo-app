@@ -1,4 +1,4 @@
-package com.oreamo.core.security;
+package com.oreamo.common.cipher;
 
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;

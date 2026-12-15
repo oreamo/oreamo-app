@@ -2,9 +2,9 @@ package com.oreamo.llm;
 
 import java.util.List;
 
+import com.oreamo.common.cipher.SecretCipher;
 import com.oreamo.common.constant.TranslationKey;
 import com.oreamo.common.exception.RestException;
-import com.oreamo.core.security.SecretCipher;
 import com.oreamo.llm.model.LLMConfigDefaultUpdate;
 import com.oreamo.llm.model.LLMConfigInfo;
 import com.oreamo.llm.model.LLMConfigSave;
