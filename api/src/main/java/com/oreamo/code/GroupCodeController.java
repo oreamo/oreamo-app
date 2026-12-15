@@ -79,7 +79,7 @@ public class GroupCodeController {
                 ActionCode.ACT_GROUP_CODE_UPDATE,
                 ActionCode.ACT_GROUP_CODE_DELETE
             })
-    public RestResponse<Boolean> operationGroupCodes(@Valid @RequestBody GroupCodeOperation groupCodeOperation) {
+    public RestResponse<Boolean> operateGroupCodes(@Valid @RequestBody GroupCodeOperation groupCodeOperation) {
         groupCodeService.operateGroupCodes(groupCodeOperation);
         return RestResponse.ofSuccess(true);
     }

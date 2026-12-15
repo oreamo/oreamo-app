@@ -77,7 +77,7 @@ public class MenuController {
     @Operation(summary = "Operate Menus")
     @PostMapping("/operation")
     @Authorize(actions = {ActionCode.ACT_MENU_CREATE, ActionCode.ACT_MENU_UPDATE, ActionCode.ACT_MENU_DELETE})
-    public RestResponse<Boolean> operationMenus(@Valid @RequestBody MenuOperate menuOperate) {
+    public RestResponse<Boolean> operateMenus(@Valid @RequestBody MenuOperate menuOperate) {
         menuService.operateMenus(menuOperate);
         return RestResponse.ofSuccess(true);
     }

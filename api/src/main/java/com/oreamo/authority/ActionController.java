@@ -85,7 +85,7 @@ public class ActionController {
     @Operation(summary = "Operate Actions")
     @PostMapping("/operation")
     @Authorize(actions = {ActionCode.ACT_ACTION_CREATE, ActionCode.ACT_ACTION_UPDATE, ActionCode.ACT_ACTION_DELETE})
-    public RestResponse<Boolean> operationActions(@Valid @RequestBody ActionOperation actionOperation) {
+    public RestResponse<Boolean> operateActions(@Valid @RequestBody ActionOperation actionOperation) {
         actionService.operateActions(actionOperation);
         return RestResponse.ofSuccess(true);
     }

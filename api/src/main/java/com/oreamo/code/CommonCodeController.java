@@ -92,7 +92,7 @@ public class CommonCodeController {
                 ActionCode.ACT_COMMON_CODE_UPDATE,
                 ActionCode.ACT_COMMON_CODE_DELETE
             })
-    public RestResponse<Boolean> operationCommonCodes(@Valid @RequestBody CommonCodeOperation commonCodeOperation) {
+    public RestResponse<Boolean> operateCommonCodes(@Valid @RequestBody CommonCodeOperation commonCodeOperation) {
         commonCodeService.operateCommonCodes(commonCodeOperation);
         return RestResponse.ofSuccess(true);
     }

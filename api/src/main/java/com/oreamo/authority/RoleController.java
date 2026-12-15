@@ -84,7 +84,7 @@ public class RoleController {
     @Operation(summary = "Operate Roles")
     @PostMapping("/operation")
     @Authorize(actions = {ActionCode.ACT_ROLE_CREATE, ActionCode.ACT_ROLE_UPDATE, ActionCode.ACT_ROLE_DELETE})
-    public RestResponse<Boolean> operationRoles(@Valid @RequestBody RoleOperation roleOperation) {
+    public RestResponse<Boolean> operateRoles(@Valid @RequestBody RoleOperation roleOperation) {
         roleService.operateRoles(roleOperation);
         return RestResponse.ofSuccess(true);
     }

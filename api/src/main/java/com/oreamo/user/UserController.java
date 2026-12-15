@@ -82,7 +82,7 @@ public class UserController {
     @Operation(summary = "Operate Users")
     @PostMapping("/operation")
     @Authorize(actions = {ActionCode.ACT_USER_CREATE, ActionCode.ACT_USER_UPDATE, ActionCode.ACT_USER_DELETE})
-    public RestResponse<Boolean> operationUsers(@Valid @RequestBody UserOperation userOperation) {
+    public RestResponse<Boolean> operateUsers(@Valid @RequestBody UserOperation userOperation) {
         userService.operateUsers(userOperation);
         return RestResponse.ofSuccess(true);
     }

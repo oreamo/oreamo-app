@@ -80,7 +80,7 @@ public class TranslationController {
                 ActionCode.ACT_TRANSLATION_UPDATE,
                 ActionCode.ACT_TRANSLATION_DELETE
             })
-    public RestResponse<Boolean> operationTranslations(@Valid @RequestBody TranslationOperation translationOperation) {
+    public RestResponse<Boolean> operateTranslations(@Valid @RequestBody TranslationOperation translationOperation) {
         translationService.operateTranslations(translationOperation);
         return RestResponse.ofSuccess(true);
     }
