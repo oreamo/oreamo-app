@@ -4,7 +4,6 @@ import java.util.List;
 
 import jakarta.validation.Valid;
 
-import com.oreamo.common.model.BatchOperation;
 import com.oreamo.common.model.OperationAuthor;
 
 import org.springframework.util.CollectionUtils;
@@ -16,7 +15,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class TranslationOperation extends OperationAuthor implements BatchOperation {
+public class TranslationOperation extends OperationAuthor {
 
     @Valid
     private List<TranslationSave> translationSaves;
@@ -27,17 +26,14 @@ public class TranslationOperation extends OperationAuthor implements BatchOperat
     @Valid
     private List<TranslationDelete> translationDeletes;
 
-    @Override
     public boolean hasSaveTargets() {
         return !CollectionUtils.isEmpty(translationSaves);
     }
 
-    @Override
     public boolean hasUpdateTargets() {
         return !CollectionUtils.isEmpty(translationUpdates);
     }
 
-    @Override
     public boolean hasDeleteTargets() {
         return !CollectionUtils.isEmpty(translationDeletes);
     }
