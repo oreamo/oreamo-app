@@ -3,7 +3,6 @@ package com.oreamo.llm;
 import java.util.List;
 import java.util.Optional;
 
-import com.oreamo.llm.model.LLMConfigDefaultUpdate;
 import com.oreamo.llm.model.LLMConfigInfo;
 import com.oreamo.llm.model.LLMConfigSave;
 import com.oreamo.llm.model.LLMConfigSearch;
@@ -21,8 +20,6 @@ public interface LLMConfigRepository {
     int insertLLMConfig(LLMConfigSave llmConfigSave);
 
     int updateLLMConfig(LLMConfigUpdate llmConfigUpdate);
-
-    int updateDefaultLLMConfig(LLMConfigDefaultUpdate llmConfigDefaultUpdate);
 
     int deleteLLMConfig(LLMConfigSearch llmConfigSearch);
 }

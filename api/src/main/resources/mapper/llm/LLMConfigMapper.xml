@@ -70,24 +70,24 @@
     <update id="updateLLMConfig"
             parameterType="com.oreamo.llm.model.LLMConfigUpdate">
         UPDATE TB_LLM_CONFIG
-           SET LLM_PROVIDER = #{llmProvider}
+           SET UPDATED_BY   = #{author}
+             , UPDATED_AT   = NOW()
+            <if test="llmProvider != null">
+             , LLM_PROVIDER = #{llmProvider}
+            </if>
+            <if test="llmModel != null">
              , LLM_MODEL    = #{llmModel}
+            </if>
             <if test="llmApiKey != null">
              , LLM_API_KEY  = #{llmApiKey}
             </if>
+            <if test="dataStatus != null">
              , DATA_STATUS  = #{dataStatus}
-             , UPDATED_BY   = #{author}
-             , UPDATED_AT   = NOW()
+            </if>
+            <if test="isDefault != null">
+             , IS_DEFAULT   = #{isDefault}
+            </if>
          WHERE LLM_KEY      = #{llmKey}
-    </update>
-
-    <update id="updateDefaultLLMConfig"
-            parameterType="com.oreamo.llm.model.LLMConfigDefaultUpdate">
-        UPDATE TB_LLM_CONFIG
-           SET IS_DEFAULT = #{isDefault}
-             , UPDATED_BY = #{author}
-             , UPDATED_AT = NOW()
-         WHERE LLM_KEY    = #{llmKey}
     </update>
 
     <delete id="deleteLLMConfig"

@@ -4,6 +4,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.oreamo.common.constant.TranslationKey;
 import com.oreamo.common.enums.DataStatus;
 import com.oreamo.common.model.OperationAuthor;
@@ -41,6 +42,17 @@ public class LLMConfigUpdate extends OperationAuthor {
     @NotBlank(message = TranslationKey.Common.Label.DATA_STATUS)
     @Pattern(regexp = "ENABLED|DISABLED", message = TranslationKey.Common.Label.DATA_STATUS)
     private String dataStatus;
+
+    @JsonIgnore
+    private Boolean isDefault;
+
+    public static LLMConfigUpdate ofDefault(String llmKey, boolean isDefault, String author) {
+        LLMConfigUpdate llmConfigUpdate = new LLMConfigUpdate();
+        llmConfigUpdate.setLlmKey(llmKey);
+        llmConfigUpdate.setIsDefault(isDefault);
+        llmConfigUpdate.setAuthor(author);
+        return llmConfigUpdate;
+    }
 
     public boolean isEnabled() {
         return DataStatus.ofValue(dataStatus).isEnabled();
