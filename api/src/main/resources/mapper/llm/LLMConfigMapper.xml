@@ -81,20 +81,10 @@
          WHERE LLM_KEY      = #{llmKey}
     </update>
 
-    <update id="clearDefaultLLMConfig"
-            parameterType="com.oreamo.llm.model.LLMConfigDefaultUpdate">
-        UPDATE TB_LLM_CONFIG
-           SET IS_DEFAULT = FALSE
-             , UPDATED_BY = #{author}
-             , UPDATED_AT = NOW()
-         WHERE IS_DEFAULT = TRUE
-           AND LLM_TYPE   = (SELECT LLM_TYPE FROM TB_LLM_CONFIG WHERE LLM_KEY = #{llmKey})
-    </update>
-
     <update id="updateDefaultLLMConfig"
             parameterType="com.oreamo.llm.model.LLMConfigDefaultUpdate">
         UPDATE TB_LLM_CONFIG
-           SET IS_DEFAULT = TRUE
+           SET IS_DEFAULT = #{isDefault}
              , UPDATED_BY = #{author}
              , UPDATED_AT = NOW()
          WHERE LLM_KEY    = #{llmKey}

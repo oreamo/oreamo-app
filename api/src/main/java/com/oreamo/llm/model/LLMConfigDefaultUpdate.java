@@ -15,4 +15,7 @@ public class LLMConfigDefaultUpdate extends OperationAuthor {
 
     @Schema(description = "LLM Key")
     private String llmKey;
+
+    @Schema(description = "Whether the model is the default of its type", hidden = true)
+    private Boolean isDefault;
 }

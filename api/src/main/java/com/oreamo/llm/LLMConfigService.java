@@ -85,7 +85,18 @@ public class LLMConfigService {
             throw new RestException(TranslationKey.LLM.Message.LLM_DISABLED_DEFAULT_FAILURE);
         }
 
-        llmConfigRepository.clearDefaultLLMConfig(llmConfigDefaultUpdate);
+        String llmKey = llmConfigDefaultUpdate.getLlmKey();
+        llmConfigRepository.selectLLMConfigs(LLMConfigSearch.ofLLMType(llmConfigInfo.getLlmType())).stream()
+                .filter(LLMConfigInfo::getIsDefault)
+                .findFirst()
+                .ifPresent(defaultLLMConfigInfo -> {
+                    llmConfigDefaultUpdate.setLlmKey(defaultLLMConfigInfo.getLlmKey());
+                    llmConfigDefaultUpdate.setIsDefault(false);
+                    llmConfigRepository.updateDefaultLLMConfig(llmConfigDefaultUpdate);
+                });
+
+        llmConfigDefaultUpdate.setLlmKey(llmKey);
+        llmConfigDefaultUpdate.setIsDefault(true);
         int updatedCount = llmConfigRepository.updateDefaultLLMConfig(llmConfigDefaultUpdate);
         if (updatedCount == 0) {
             throw new RestException(TranslationKey.Common.Message.UPDATE_FAILURE);

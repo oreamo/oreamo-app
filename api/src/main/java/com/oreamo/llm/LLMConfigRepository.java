@@ -22,8 +22,6 @@ public interface LLMConfigRepository {
 
     int updateLLMConfig(LLMConfigUpdate llmConfigUpdate);
 
-    int clearDefaultLLMConfig(LLMConfigDefaultUpdate llmConfigDefaultUpdate);
-
     int updateDefaultLLMConfig(LLMConfigDefaultUpdate llmConfigDefaultUpdate);
 
     int deleteLLMConfig(LLMConfigSearch llmConfigSearch);
