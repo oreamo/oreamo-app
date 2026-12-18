@@ -56,7 +56,15 @@ public class LLMConfigUpdate extends OperationAuthor {
         return llmConfigUpdate;
     }
 
-    public static LLMConfigUpdate ofDataStatus(String llmKey, DataStatus dataStatus, String author) {
+    public static LLMConfigUpdate ofArchive(LLMConfigArchive llmConfigArchive) {
+        return ofDataStatus(llmConfigArchive.getLlmKey(), DataStatus.DISABLED, llmConfigArchive.getAuthor());
+    }
+
+    public static LLMConfigUpdate ofRestore(LLMConfigRestore llmConfigRestore) {
+        return ofDataStatus(llmConfigRestore.getLlmKey(), DataStatus.ENABLED, llmConfigRestore.getAuthor());
+    }
+
+    private static LLMConfigUpdate ofDataStatus(String llmKey, DataStatus dataStatus, String author) {
         LLMConfigUpdate llmConfigUpdate = new LLMConfigUpdate();
         llmConfigUpdate.setLlmKey(llmKey);
         llmConfigUpdate.setDataStatus(dataStatus.getValue());

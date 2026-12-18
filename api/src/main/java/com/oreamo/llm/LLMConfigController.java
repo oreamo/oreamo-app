@@ -6,7 +6,6 @@ import jakarta.validation.Valid;
 
 import com.oreamo.authority.model.ActionCode;
 import com.oreamo.common.dto.RestResponse;
-import com.oreamo.common.enums.DataStatus;
 import com.oreamo.core.security.Authorize;
 import com.oreamo.llm.model.LLMConfig;
 import com.oreamo.llm.model.LLMConfigArchive;
@@ -66,8 +65,7 @@ public class LLMConfigController {
     @PutMapping("/{llmKey}/archive")
     @Authorize(actions = ActionCode.ACT_LLM_CONFIG_ARCHIVE)
     public RestResponse<LLMConfig> putLLMConfigArchive(@ModelAttribute LLMConfigArchive llmConfigArchive) {
-        LLMConfig archivedLLMConfig = llmConfigService.updateLLMConfig(LLMConfigUpdate.ofDataStatus(
-                llmConfigArchive.getLlmKey(), DataStatus.DISABLED, llmConfigArchive.getAuthor()));
+        LLMConfig archivedLLMConfig = llmConfigService.updateLLMConfig(LLMConfigUpdate.ofArchive(llmConfigArchive));
         return RestResponse.ofSuccess(archivedLLMConfig);
     }
 
@@ -75,8 +73,7 @@ public class LLMConfigController {
     @PutMapping("/{llmKey}/restore")
     @Authorize(actions = ActionCode.ACT_LLM_CONFIG_RESTORE)
     public RestResponse<LLMConfig> putLLMConfigRestore(@ModelAttribute LLMConfigRestore llmConfigRestore) {
-        LLMConfig restoredLLMConfig = llmConfigService.updateLLMConfig(LLMConfigUpdate.ofDataStatus(
-                llmConfigRestore.getLlmKey(), DataStatus.ENABLED, llmConfigRestore.getAuthor()));
+        LLMConfig restoredLLMConfig = llmConfigService.updateLLMConfig(LLMConfigUpdate.ofRestore(llmConfigRestore));
         return RestResponse.ofSuccess(restoredLLMConfig);
     }
 
