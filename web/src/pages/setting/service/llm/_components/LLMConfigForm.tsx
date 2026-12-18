@@ -198,14 +198,11 @@ export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
       </DetailForm>
       {isArchived ? (
         <Flex justify="end" gap={2}>
-          <Button
-            type="button"
-            status="caution"
-            disabled={!hasDeleteAction}
-            onClick={handleDeleteClick}
-          >
-            {translate(TRANSLATION_KEY.common.label.DELETE)}
-          </Button>
+          {hasDeleteAction && (
+            <Button type="button" status="caution" onClick={handleDeleteClick}>
+              {translate(TRANSLATION_KEY.common.label.DELETE)}
+            </Button>
+          )}
           <Button
             type="button"
             status="submit"
@@ -247,19 +244,22 @@ export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
           <Flex gap={2}>
             <Button
               type="button"
+              status="caution"
               disabled={!hasArchiveAction || llmConfig.isDefault}
               onClick={handleArchiveClick}
             >
               {translate(TRANSLATION_KEY.llm.label.LLM_ARCHIVE)}
             </Button>
-            <Button
-              type="button"
-              status="caution"
-              disabled={!hasDeleteAction || llmConfig.isDefault}
-              onClick={handleDeleteClick}
-            >
-              {translate(TRANSLATION_KEY.common.label.DELETE)}
-            </Button>
+            {hasDeleteAction && (
+              <Button
+                type="button"
+                status="caution"
+                disabled={llmConfig.isDefault}
+                onClick={handleDeleteClick}
+              >
+                {translate(TRANSLATION_KEY.common.label.DELETE)}
+              </Button>
+            )}
             <Button
               type="button"
               status="submit"

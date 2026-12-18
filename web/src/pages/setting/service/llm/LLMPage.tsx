@@ -111,7 +111,7 @@ export function LLMPage() {
         </StyledLLMPageContainer>
       )}
       {!!archivedLLMConfigs?.length && (
-        <StyledLLMPageArchivedSection direction="column" gap={2}>
+        <Flex direction="column" gap={2}>
           <Text weight="bold" color="secondary">
             {translate(TRANSLATION_KEY.llm.label.LLM_ARCHIVED)}
           </Text>
@@ -125,27 +125,11 @@ export function LLMPage() {
               );
             })}
           </Accordion.Group>
-        </StyledLLMPageArchivedSection>
+        </Flex>
       )}
     </PageLayout>
   );
 }
-
-const StyledLLMPageArchivedSection = styled(Flex)(({ theme }) => ({
-  "& .MuiAccordion-root": {
-    borderStyle: "dashed",
-
-    backgroundColor: theme.palette.scale[100],
-
-    opacity: 0.7,
-    filter: "grayscale(1)",
-
-    "&:hover, &:focus-within, &.Mui-expanded": {
-      opacity: 1,
-      filter: "none",
-    },
-  },
-}));
 
 const StyledLLMPageContainer = styled(Flex)(({ theme }) => ({
   "& > button": {
