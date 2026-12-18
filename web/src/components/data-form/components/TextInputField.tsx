@@ -1,5 +1,3 @@
-import { ChangeEvent } from "react";
-
 import { FieldPath, FieldValues } from "react-hook-form";
 
 import { TextInput, TextInputProps } from "@/components/common/input/TextInput";
@@ -30,18 +28,6 @@ export function TextInputField<
     <Field
       {...fieldProps}
       render={({ field, error }) => {
-        const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-          if (format) {
-            const input = event.target;
-            const cursor = input.selectionEnd ?? input.value.length;
-            const formattedCursor = format(input.value.slice(0, cursor)).length;
-            input.value = format(input.value);
-            input.setSelectionRange(formattedCursor, formattedCursor);
-          }
-
-          field.onChange(event);
-        };
-
         return (
           <TextInput
             {...renderProps}
@@ -54,7 +40,8 @@ export function TextInputField<
             disabled={disabled}
             error={!!error}
             maxLength={maxLength}
-            onChange={handleChange}
+            format={format}
+            onChange={field.onChange}
             onBlur={field.onBlur}
           />
         );
