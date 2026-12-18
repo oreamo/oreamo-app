@@ -120,7 +120,7 @@ export function DetailFormModal<TFieldValues extends FieldValues>({
       title={translate(labelKey)}
       actions={[
         {
-          variant: "outlined",
+          status: "cancel",
           label: !readonly
             ? translate(TRANSLATION_KEY.common.label.CANCEL)
             : translate(TRANSLATION_KEY.common.label.CLOSE),
@@ -129,7 +129,7 @@ export function DetailFormModal<TFieldValues extends FieldValues>({
         ...(!readonly
           ? [
               {
-                variant: "contained" as const,
+                status: "submit" as const,
                 label: isEditMode
                   ? translate(TRANSLATION_KEY.common.label.EDIT)
                   : translate(TRANSLATION_KEY.common.label.SAVE),
@@ -140,7 +140,7 @@ export function DetailFormModal<TFieldValues extends FieldValues>({
         ...(isEditMode && deletable && onDelete
           ? [
               {
-                variant: "contained" as const,
+                status: "submit" as const,
                 label: translate(TRANSLATION_KEY.common.label.DELETE),
                 onClick: handleDelete,
               },

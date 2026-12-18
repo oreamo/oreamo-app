@@ -45,7 +45,7 @@ export function SearchForm<TFieldValues extends FieldValues>({
               variant="outlined"
               onClick={handleRefresh}
             />
-            <Button type="button" variant="contained" onClick={handleSearch}>
+            <Button type="button" status="submit" onClick={handleSearch}>
               {translate(TRANSLATION_KEY.common.label.SEARCH)}
             </Button>
           </SearchForm.Item>

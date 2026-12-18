@@ -200,7 +200,7 @@ export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
         <Flex justify="end" gap={2}>
           <Button
             type="button"
-            variant="outlined"
+            status="caution"
             disabled={!hasDeleteAction}
             onClick={handleDeleteClick}
           >
@@ -208,7 +208,7 @@ export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
           </Button>
           <Button
             type="button"
-            variant="contained"
+            status="submit"
             disabled={!hasRestoreAction}
             onClick={handleRestoreClick}
           >
@@ -220,7 +220,6 @@ export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
           <Flex align="center" gap={2}>
             <Button
               type="button"
-              variant="outlined"
               disabled={!hasConnectionTestAction || isDirty}
               loading={isTesting}
               disabledTooltip={testDisabledTooltip}
@@ -228,6 +227,15 @@ export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
             >
               {translate(TRANSLATION_KEY.llm.label.LLM_TEST)}
             </Button>
+            {showDefaultButton && (
+              <Button
+                type="button"
+                disabled={!hasSetDefaultAction}
+                onClick={handleDefaultClick}
+              >
+                {translate(TRANSLATION_KEY.llm.label.SET_DEFAULT)}
+              </Button>
+            )}
             {isDirty && (
               <IconButton
                 iconName="Refresh"
@@ -239,7 +247,14 @@ export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
           <Flex gap={2}>
             <Button
               type="button"
-              variant="outlined"
+              disabled={!hasArchiveAction || llmConfig.isDefault}
+              onClick={handleArchiveClick}
+            >
+              {translate(TRANSLATION_KEY.llm.label.LLM_ARCHIVE)}
+            </Button>
+            <Button
+              type="button"
+              status="caution"
               disabled={!hasDeleteAction || llmConfig.isDefault}
               onClick={handleDeleteClick}
             >
@@ -247,25 +262,7 @@ export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
             </Button>
             <Button
               type="button"
-              variant="outlined"
-              disabled={!hasArchiveAction || llmConfig.isDefault}
-              onClick={handleArchiveClick}
-            >
-              {translate(TRANSLATION_KEY.llm.label.LLM_ARCHIVE)}
-            </Button>
-            {showDefaultButton && (
-              <Button
-                type="button"
-                variant="outlined"
-                disabled={!hasSetDefaultAction}
-                onClick={handleDefaultClick}
-              >
-                {translate(TRANSLATION_KEY.llm.label.SET_DEFAULT)}
-              </Button>
-            )}
-            <Button
-              type="button"
-              variant="contained"
+              status="submit"
               disabled={!hasUpdateAction}
               onClick={handleSubmit}
             >

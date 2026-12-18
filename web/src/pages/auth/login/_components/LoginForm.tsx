@@ -138,7 +138,7 @@ export function LoginForm({ onPasswordChangeRequire }: LoginFormProps) {
           <DataForm.Column span>
             <Button
               type="button"
-              variant="contained"
+              status="submit"
               size="large"
               fullWidth
               onClick={handleLoginSubmit}

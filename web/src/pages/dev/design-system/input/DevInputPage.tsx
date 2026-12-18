@@ -481,7 +481,7 @@ export function DevInputPage() {
         </DevCardGrid>
 
         <Flex gap={1} justify="end">
-          <Button variant="contained" onClick={handleSubmit}>
+          <Button status="submit" onClick={handleSubmit}>
             Submit
           </Button>
         </Flex>

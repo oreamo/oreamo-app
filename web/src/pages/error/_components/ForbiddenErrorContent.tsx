@@ -38,7 +38,7 @@ export function ForbiddenErrorContent() {
         TRANSLATION_KEY.common.message.FORBIDDEN_ERROR_CONTENT_DESCRIPTION,
       )}
       actions={
-        <Button variant="contained" onClick={handleLogoutClick}>
+        <Button status="submit" onClick={handleLogoutClick}>
           {translate(TRANSLATION_KEY.user.label.SIGN_OUT)}
         </Button>
       }

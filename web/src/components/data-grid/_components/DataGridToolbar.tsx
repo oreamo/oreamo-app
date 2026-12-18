@@ -203,7 +203,7 @@ export function DataGridToolbar<R>({
         </Flex>
         <Flex gap={1} align="center">
           {mode === "edit" && (
-            <Button variant="contained" size="small" onClick={handleSave}>
+            <Button status="submit" size="small" onClick={handleSave}>
               {translate(TRANSLATION_KEY.common.label.SAVE)}
             </Button>
           )}

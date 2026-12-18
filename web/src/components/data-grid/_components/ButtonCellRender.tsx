@@ -19,7 +19,7 @@ export function ButtonCellRender({
   };
 
   return (
-    <Button variant="outlined" size="small" fullWidth onClick={handleClick}>
+    <Button size="small" fullWidth onClick={handleClick}>
       {label}
     </Button>
   );

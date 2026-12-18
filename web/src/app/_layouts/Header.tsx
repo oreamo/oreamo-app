@@ -45,13 +45,18 @@ export function Header({
         {isDesktop ? (
           <Flex gap={0.5} align="center">
             {menuTreeNodes?.map((menu) => (
-              <Button key={menu.menuId} onClick={() => handleMenuClick(menu)}>
+              <Button
+                key={menu.menuId}
+                status="navigate"
+                onClick={() => handleMenuClick(menu)}
+              >
                 {menu.menuName}
               </Button>
             ))}
           </Flex>
         ) : (
           <Button
+            status="navigate"
             startIconName={isMenuListOpen ? "Close" : "Menu"}
             onClick={onMenuButtonClick}
           >

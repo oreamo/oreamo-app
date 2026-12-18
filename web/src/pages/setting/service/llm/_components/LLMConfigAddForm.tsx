@@ -79,10 +79,10 @@ export function LLMConfigAddForm({ onClose }: LLMConfigAddFormProps) {
           </LLMConfigFields>
         </DetailForm>
         <Flex justify="end" gap={2}>
-          <Button type="button" variant="outlined" onClick={handleCancelClick}>
+          <Button type="button" status="cancel" onClick={handleCancelClick}>
             {translate(TRANSLATION_KEY.common.label.CANCEL)}
           </Button>
-          <Button type="button" variant="contained" onClick={handleSubmit}>
+          <Button type="button" status="submit" onClick={handleSubmit}>
             {translate(TRANSLATION_KEY.common.label.SAVE)}
           </Button>
         </Flex>

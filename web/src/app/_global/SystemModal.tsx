@@ -45,7 +45,7 @@ export function SystemModal() {
         if (type === "alert") {
           return [
             {
-              variant: "contained",
+              status: "submit",
               label: translate(TRANSLATION_KEY.common.label.CLOSE),
               onClick: handleClose,
             },
@@ -55,12 +55,12 @@ export function SystemModal() {
         if (type === "confirm") {
           return [
             {
-              variant: "outlined",
+              status: "cancel",
               label: translate(TRANSLATION_KEY.common.label.CANCEL),
               onClick: handleCancel,
             },
             {
-              variant: "contained",
+              status: "submit",
               label: translate(TRANSLATION_KEY.common.label.CONFIRM),
               onClick: handleConfirm,
             },

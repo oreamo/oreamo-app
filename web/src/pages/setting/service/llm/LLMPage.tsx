@@ -100,6 +100,7 @@ export function LLMPage() {
       {!isAdding && (
         <StyledLLMPageContainer direction="column">
           <Button
+            status="navigate"
             fullWidth
             startIconName="Add"
             disabled={!hasCreateAction}
@@ -130,13 +131,21 @@ export function LLMPage() {
   );
 }
 
-const StyledLLMPageArchivedSection = styled(Flex)({
-  opacity: 0.6,
+const StyledLLMPageArchivedSection = styled(Flex)(({ theme }) => ({
+  "& .MuiAccordion-root": {
+    borderStyle: "dashed",
 
-  "&:hover, &:focus-within": {
-    opacity: 1,
+    backgroundColor: theme.palette.scale[100],
+
+    opacity: 0.7,
+    filter: "grayscale(1)",
+
+    "&:hover, &:focus-within, &.Mui-expanded": {
+      opacity: 1,
+      filter: "none",
+    },
   },
-});
+}));
 
 const StyledLLMPageContainer = styled(Flex)(({ theme }) => ({
   "& > button": {

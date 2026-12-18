@@ -22,6 +22,19 @@ export const buttonTheme: ThemeOptions = {
       defaultProps: {
         disableElevation: true,
       },
+      variants: [
+        {
+          props: { variant: "outlined", color: "error" },
+          style: ({ theme }) => ({
+            borderColor: alpha(theme.palette.semantic.error, 0.5),
+            color: theme.palette.semantic.error,
+            "&:hover": {
+              borderColor: theme.palette.semantic.error,
+              backgroundColor: alpha(theme.palette.semantic.error, 0.08),
+            },
+          }),
+        },
+      ],
       styleOverrides: {
         root: ({ theme }) => ({
           minWidth: 0,

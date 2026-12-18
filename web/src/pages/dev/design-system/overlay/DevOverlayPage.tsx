@@ -58,7 +58,7 @@ export function DevOverlayPage() {
     <PageLayout>
       <DevCardGrid>
         <DevComponentCard title="Modal">
-          <Button variant="contained" onClick={handleModalOpen}>
+          <Button status="submit" onClick={handleModalOpen}>
             Open Modal
           </Button>
         </DevComponentCard>
@@ -68,7 +68,6 @@ export function DevOverlayPage() {
             {POPPER_PLACEMENTS.map((placement) => (
               <Button
                 key={placement}
-                variant="outlined"
                 onClick={(event) => handlePopperOpen(event, placement)}
               >
                 {placement}
@@ -80,11 +79,7 @@ export function DevOverlayPage() {
         <DevComponentCard title="Toast">
           <Flex gap={2} wrap>
             {TOAST_TYPES.map((type) => (
-              <Button
-                key={type}
-                variant="outlined"
-                onClick={() => handleToastOpen(type)}
-              >
+              <Button key={type} onClick={() => handleToastOpen(type)}>
                 {type}
               </Button>
             ))}
@@ -113,12 +108,12 @@ export function DevOverlayPage() {
         size="medium"
         actions={[
           {
-            variant: "outlined",
+            status: "cancel",
             label: "Cancel",
             onClick: handleModalClose,
           },
           {
-            variant: "contained",
+            status: "submit",
             label: "Confirm",
             onClick: handleModalClose,
           },

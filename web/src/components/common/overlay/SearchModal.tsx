@@ -27,12 +27,12 @@ export function SearchModal({
       actions={[
         {
           label: translate(TRANSLATION_KEY.common.label.CANCEL),
-          variant: "outlined",
+          status: "cancel",
           onClick: onCancel,
         },
         {
           label: translate(TRANSLATION_KEY.common.label.CONFIRM),
-          variant: "contained",
+          status: "submit",
           onClick: onConfirm,
         },
       ]}

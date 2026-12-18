@@ -15,9 +15,22 @@ type ButtonTooltip = {
   placement?: TooltipProps["placement"];
 };
 
+type ButtonStatus = "submit" | "default" | "cancel" | "navigate" | "caution";
+
+const BUTTON_STATUS_STYLES = {
+  submit: { variant: "contained", color: "primary" },
+  default: { variant: "outlined", color: "primary" },
+  cancel: { variant: "outlined", color: "primary" },
+  navigate: { variant: "text", color: "primary" },
+  caution: { variant: "outlined", color: "error" },
+} as const satisfies Record<
+  ButtonStatus,
+  { variant: "contained" | "outlined" | "text"; color: "primary" | "error" }
+>;
+
 export interface ButtonProps {
   type?: "button" | "submit" | "reset";
-  variant?: "contained" | "outlined" | "text";
+  status?: ButtonStatus;
   size?: "small" | "medium" | "large";
   fullWidth?: boolean;
   disabled?: boolean;
@@ -32,7 +45,7 @@ export interface ButtonProps {
 
 export function Button({
   type,
-  variant,
+  status = "default",
   size,
   fullWidth,
   disabled,
@@ -60,11 +73,14 @@ export function Button({
     }
   })();
 
+  const { variant, color } = BUTTON_STATUS_STYLES[status];
+
   const button = (
     <MuiButton
       type={type}
       variant={variant}
       size={size}
+      color={color}
       fullWidth={fullWidth}
       disabled={disabled}
       loading={loading}
