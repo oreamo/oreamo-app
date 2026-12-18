@@ -11,6 +11,7 @@ import com.oreamo.common.model.OperationAuthor;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -44,6 +45,14 @@ public class LLMConfigUpdate extends OperationAuthor {
     @JsonIgnore
     private Boolean isDefault;
 
+    @Builder
+    private LLMConfigUpdate(String llmKey, String dataStatus, Boolean isDefault, String author) {
+        this.llmKey = llmKey;
+        this.dataStatus = dataStatus;
+        this.isDefault = isDefault;
+        setAuthor(author);
+    }
+
     public boolean hasDataStatus() {
         return dataStatus != null;
     }
@@ -57,18 +66,18 @@ public class LLMConfigUpdate extends OperationAuthor {
     }
 
     public static LLMConfigUpdate ofArchive(LLMConfigArchive llmConfigArchive) {
-        return ofDataStatus(llmConfigArchive.getLlmKey(), DataStatus.DISABLED, llmConfigArchive.getAuthor());
+        return LLMConfigUpdate.builder()
+                .llmKey(llmConfigArchive.getLlmKey())
+                .dataStatus(DataStatus.DISABLED.getValue())
+                .author(llmConfigArchive.getAuthor())
+                .build();
     }
 
     public static LLMConfigUpdate ofRestore(LLMConfigRestore llmConfigRestore) {
-        return ofDataStatus(llmConfigRestore.getLlmKey(), DataStatus.ENABLED, llmConfigRestore.getAuthor());
-    }
-
-    private static LLMConfigUpdate ofDataStatus(String llmKey, DataStatus dataStatus, String author) {
-        LLMConfigUpdate llmConfigUpdate = new LLMConfigUpdate();
-        llmConfigUpdate.setLlmKey(llmKey);
-        llmConfigUpdate.setDataStatus(dataStatus.getValue());
-        llmConfigUpdate.setAuthor(author);
-        return llmConfigUpdate;
+        return LLMConfigUpdate.builder()
+                .llmKey(llmConfigRestore.getLlmKey())
+                .dataStatus(DataStatus.ENABLED.getValue())
+                .author(llmConfigRestore.getAuthor())
+                .build();
     }
 }
