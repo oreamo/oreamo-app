@@ -28,13 +28,6 @@ export function LLMConfigAddForm({ onClose }: LLMConfigAddFormProps) {
   const { mutate: saveLLMConfig } = useLLMConfigSave();
 
   const { form, handleSubmit, handleEnter } = useDataForm<LLMConfigSave>({
-    defaultValues: {
-      llmKey: "",
-      llmType: "",
-      llmProvider: "",
-      llmModel: "",
-      llmApiKey: "",
-    },
     onValid: (data) => {
       confirm({
         content: translate(TRANSLATION_KEY.llm.message.LLM_SAVE_CONFIRM),
