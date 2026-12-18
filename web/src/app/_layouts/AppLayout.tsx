@@ -24,7 +24,7 @@ export function AppLayout() {
   const { data: menuTreeNodes } = useMenuTree();
   const { isMenuActive } = useMenuMatch();
 
-  const [selectedMenuId, setSelectedMenuId] = useState<string | null>(null);
+  const [selectedMenuId, setSelectedMenuId] = useState<string>();
   const [isMenuListOpen, setIsMenuListOpen] = useState(false);
 
   useMenuTabOpenEffect({ enabled: isDesktop && isMenuTabEnabled });
@@ -40,7 +40,7 @@ export function AppLayout() {
   };
 
   const handleMenuTabChange = () => {
-    setSelectedMenuId(null);
+    setSelectedMenuId(undefined);
   };
 
   const handleMenuListToggle = () => {

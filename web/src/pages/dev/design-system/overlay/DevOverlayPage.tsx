@@ -29,7 +29,7 @@ export function DevOverlayPage() {
   const [popper, setPopper] = useState<{
     anchorEl: HTMLElement;
     placement: PopperPlacement;
-  } | null>(null);
+  }>();
 
   const handleModalOpen = () => {
     setModalOpen(true);
@@ -47,7 +47,7 @@ export function DevOverlayPage() {
   };
 
   const handlePopperClose = () => {
-    setPopper(null);
+    setPopper(undefined);
   };
 
   const handleToastOpen = (type: (typeof TOAST_TYPES)[number]) => {

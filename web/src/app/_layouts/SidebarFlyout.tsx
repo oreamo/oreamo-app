@@ -8,7 +8,7 @@ import { MenuTreeNode } from "@/models/menu-model";
 
 interface SidebarFlyoutProps {
   open: boolean;
-  anchorEl?: HTMLElement | null;
+  anchorEl?: HTMLElement;
   menu?: MenuTreeNode;
   onMenuClick: (menu: MenuTreeNode) => void;
   onClose: () => void;

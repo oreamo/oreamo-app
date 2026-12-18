@@ -7,7 +7,7 @@ import { useMedia } from "@/hooks/useMedia";
 
 interface DropdownProps {
   open: boolean;
-  anchorEl?: HTMLElement | null;
+  anchorEl?: HTMLElement;
   align?: "left" | "right";
   title?: string;
   children: ReactNode;

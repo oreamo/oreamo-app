@@ -15,7 +15,7 @@ type PopperSide = "top" | "right" | "bottom" | "left";
 
 interface PopperProps {
   open: boolean;
-  anchorEl?: HTMLElement | null;
+  anchorEl?: HTMLElement;
   placement?: PopperPlacement;
   className?: string;
   children: ReactNode;

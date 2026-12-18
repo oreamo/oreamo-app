@@ -1,9 +1,10 @@
 import { createContext } from "react";
 
 interface AccordionGroupContextValue {
-  expandedId: string | null;
-  onExpandedChange: (expandedId: string | null) => void;
+  expandedId?: string;
+  onExpandedChange: (expandedId?: string) => void;
 }
 
-export const AccordionGroupContext =
-  createContext<AccordionGroupContextValue | null>(null);
+export const AccordionGroupContext = createContext<
+  AccordionGroupContextValue | undefined
+>(undefined);

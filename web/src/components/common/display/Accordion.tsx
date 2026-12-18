@@ -20,7 +20,7 @@ export function Accordion({ children }: AccordionProps) {
   const group = useContext(AccordionGroupContext);
 
   const handleChange = (_: SyntheticEvent, isExpanded: boolean) => {
-    group?.onExpandedChange(isExpanded ? id : null);
+    group?.onExpandedChange(isExpanded ? id : undefined);
   };
 
   return (
@@ -61,7 +61,7 @@ interface AccordionGroupProps {
 }
 
 function AccordionGroup({ children }: AccordionGroupProps) {
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [expandedId, setExpandedId] = useState<string>();
 
   return (
     <AccordionGroupContext
