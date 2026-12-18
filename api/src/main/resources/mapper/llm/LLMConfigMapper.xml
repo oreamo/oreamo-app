@@ -28,7 +28,7 @@
 
     <select id="selectLLMConfigs"
             parameterType="com.oreamo.llm.model.LLMConfigSearch"
-            resultType="com.oreamo.llm.model.LLMConfigInfo">
+            resultType="com.oreamo.llm.model.LLMConfig">
         <include refid="llmConfigColumns" />
         <include refid="llmConfigConditions" />
          ORDER BY LC.CREATED_AT, LC.LLM_KEY
@@ -36,7 +36,7 @@
 
     <select id="selectLLMConfig"
             parameterType="com.oreamo.llm.model.LLMConfigSearch"
-            resultType="com.oreamo.llm.model.LLMConfigInfo">
+            resultType="com.oreamo.llm.model.LLMConfig">
         <include refid="llmConfigColumns" />
         <include refid="llmConfigConditions" />
     </select>

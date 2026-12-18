@@ -7,8 +7,8 @@ import jakarta.validation.Valid;
 import com.oreamo.authority.model.ActionCode;
 import com.oreamo.common.dto.RestResponse;
 import com.oreamo.core.security.Authorize;
+import com.oreamo.llm.model.LLMConfig;
 import com.oreamo.llm.model.LLMConfigDefaultUpdate;
-import com.oreamo.llm.model.LLMConfigInfo;
 import com.oreamo.llm.model.LLMConfigSave;
 import com.oreamo.llm.model.LLMConfigUpdate;
 
@@ -30,34 +30,33 @@ public class LLMConfigController {
     @Operation(summary = "Get LLM Configs")
     @GetMapping
     @Authorize(actions = ActionCode.ACT_LLM_CONFIG_READ)
-    public RestResponse<List<LLMConfigInfo>> getLLMConfigs() {
-        List<LLMConfigInfo> llmConfigInfos = llmConfigService.getLLMConfigs();
-        return RestResponse.ofSuccess(llmConfigInfos);
+    public RestResponse<List<LLMConfig>> getLLMConfigs() {
+        List<LLMConfig> llmConfigs = llmConfigService.getLLMConfigs();
+        return RestResponse.ofSuccess(llmConfigs);
     }
 
     @Operation(summary = "Post LLM Config")
     @PostMapping
     @Authorize(actions = ActionCode.ACT_LLM_CONFIG_CREATE)
-    public RestResponse<LLMConfigInfo> postLLMConfig(@Valid @RequestBody LLMConfigSave llmConfigSave) {
-        LLMConfigInfo createdLLMConfigInfo = llmConfigService.saveLLMConfig(llmConfigSave);
-        return RestResponse.ofSuccess(createdLLMConfigInfo);
+    public RestResponse<LLMConfig> postLLMConfig(@Valid @RequestBody LLMConfigSave llmConfigSave) {
+        LLMConfig createdLLMConfig = llmConfigService.saveLLMConfig(llmConfigSave);
+        return RestResponse.ofSuccess(createdLLMConfig);
     }
 
     @Operation(summary = "Put LLM Config")
     @PutMapping("/{llmKey}")
     @Authorize(actions = ActionCode.ACT_LLM_CONFIG_UPDATE)
-    public RestResponse<LLMConfigInfo> putLLMConfig(@Valid @RequestBody LLMConfigUpdate llmConfigUpdate) {
-        LLMConfigInfo updatedLLMConfigInfo = llmConfigService.updateLLMConfig(llmConfigUpdate);
-        return RestResponse.ofSuccess(updatedLLMConfigInfo);
+    public RestResponse<LLMConfig> putLLMConfig(@Valid @RequestBody LLMConfigUpdate llmConfigUpdate) {
+        LLMConfig updatedLLMConfig = llmConfigService.updateLLMConfig(llmConfigUpdate);
+        return RestResponse.ofSuccess(updatedLLMConfig);
     }
 
     @Operation(summary = "Put Default LLM Config")
     @PutMapping("/{llmKey}/default")
     @Authorize(actions = ActionCode.ACT_LLM_CONFIG_SET_DEFAULT)
-    public RestResponse<LLMConfigInfo> putDefaultLLMConfig(
-            @ModelAttribute LLMConfigDefaultUpdate llmConfigDefaultUpdate) {
-        LLMConfigInfo defaultLLMConfigInfo = llmConfigService.changeDefaultLLMConfig(llmConfigDefaultUpdate);
-        return RestResponse.ofSuccess(defaultLLMConfigInfo);
+    public RestResponse<LLMConfig> putDefaultLLMConfig(@ModelAttribute LLMConfigDefaultUpdate llmConfigDefaultUpdate) {
+        LLMConfig defaultLLMConfig = llmConfigService.changeDefaultLLMConfig(llmConfigDefaultUpdate);
+        return RestResponse.ofSuccess(defaultLLMConfig);
     }
 
     @Operation(summary = "Post LLM Config Test")

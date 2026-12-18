@@ -11,7 +11,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class LLMConfigInfo extends DataRecord {
+public class LLMConfig extends DataRecord {
 
     @Schema(description = "LLM Key")
     private String llmKey;
