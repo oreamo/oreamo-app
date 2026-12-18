@@ -102,9 +102,7 @@ export function TranslationGrid({
     <Card>
       <DataGrid<Translation>
         title={translate(TRANSLATION_KEY.translation.label.TRANSLATION)}
-        creatable={hasCreateAction}
-        updatable={hasUpdateAction}
-        deletable={hasDeleteAction}
+        readonly={!hasCreateAction && !hasUpdateAction && !hasDeleteAction}
         rowData={rowData}
         columnDefs={[
           {

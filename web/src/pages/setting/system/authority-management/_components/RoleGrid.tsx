@@ -101,9 +101,7 @@ export function RoleGrid({
         childGridIds={["action-grid"]}
         title={translate(TRANSLATION_KEY.authority.label.ROLE)}
         grow
-        creatable={hasCreateAction}
-        updatable={hasUpdateAction}
-        deletable={hasDeleteAction}
+        readonly={!hasCreateAction && !hasUpdateAction && !hasDeleteAction}
         rowData={rowData}
         columnDefs={[
           {

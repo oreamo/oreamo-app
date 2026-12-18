@@ -45,9 +45,6 @@ export interface DataGridProps<R extends object> extends AgGridReactProps<R> {
   pageInfo?: PageInfo<R>;
   visibleRowCount?: 5 | 10 | 20;
   grow?: boolean;
-  creatable?: boolean;
-  updatable?: boolean;
-  deletable?: boolean;
   readonly?: boolean;
   selectionMode?: "single" | "multi";
   enableSelectByClick?: boolean;
@@ -72,10 +69,7 @@ export function DataGrid<R extends object>({
   columnDefs,
   visibleRowCount = 10,
   grow = false,
-  creatable = true,
-  updatable = true,
-  deletable = true,
-  readonly = !creatable && !updatable && !deletable,
+  readonly = false,
   selectionMode,
   enableSelectByClick = false,
   selectedRows,
@@ -109,13 +103,12 @@ export function DataGrid<R extends object>({
     resetChanges,
     handleRowCellEditingStarted,
     handleRowCellValueChanged,
-  } = useDataGridRowStates<R>({ gridRef, rowDefaultValue, updatable });
+  } = useDataGridRowStates<R>({ gridRef, rowDefaultValue });
 
   const resolvedColumnDefs = useDataGridColumns<R>({
     rowStatesRef,
     columnDefs,
     gridMode,
-    updatable,
     onDetail,
   });
 
@@ -207,9 +200,6 @@ export function DataGrid<R extends object>({
         title={title}
         mode={gridMode}
         pageInfo={pageInfo}
-        creatable={creatable}
-        updatable={updatable}
-        deletable={deletable}
         readonly={readonly}
         hasPendingChanges={hasPendingChanges}
         discardChanges={discardChanges}

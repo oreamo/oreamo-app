@@ -131,9 +131,6 @@ export function UserGrid({
       <DataGrid<User>
         title={translate(TRANSLATION_KEY.user.label.USER)}
         visibleRowCount={10}
-        creatable={hasCreateAction}
-        updatable={hasUpdateAction}
-        deletable={hasDeleteAction}
         readonly={
           !hasCreateAction &&
           !hasUpdateAction &&

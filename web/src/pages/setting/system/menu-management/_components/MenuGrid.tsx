@@ -104,9 +104,7 @@ export function MenuGrid({
       <DataGrid<Menu>
         title={translate(TRANSLATION_KEY.menu.label.MENU)}
         visibleRowCount={10}
-        creatable={hasCreateAction}
-        updatable={hasUpdateAction}
-        deletable={hasDeleteAction}
+        readonly={!hasCreateAction && !hasUpdateAction && !hasDeleteAction}
         rowData={rowData}
         columnDefs={[
           {

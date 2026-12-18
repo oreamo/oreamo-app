@@ -94,9 +94,7 @@ export function ActionGrid({
         gridId="action-grid"
         title={translate(TRANSLATION_KEY.authority.label.ACTION)}
         grow
-        creatable={hasCreateAction}
-        updatable={hasUpdateAction}
-        deletable={hasDeleteAction}
+        readonly={!hasCreateAction && !hasUpdateAction && !hasDeleteAction}
         rowData={rowData}
         columnDefs={[
           {

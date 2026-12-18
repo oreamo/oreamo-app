@@ -102,9 +102,7 @@ export function GroupCodeGrid({
         childGridIds={["common-code-grid"]}
         title={translate(TRANSLATION_KEY.code.label.GROUP_CODE)}
         visibleRowCount={5}
-        creatable={hasCreateAction}
-        updatable={hasUpdateAction}
-        deletable={hasDeleteAction}
+        readonly={!hasCreateAction && !hasUpdateAction && !hasDeleteAction}
         rowData={rowData}
         pageInfo={pageInfo}
         onPaginationChange={onPaginationChange}

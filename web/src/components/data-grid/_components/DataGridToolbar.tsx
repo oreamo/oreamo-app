@@ -24,9 +24,6 @@ export interface DataGridToolbarProps<R> {
   title?: string;
   mode: GridMode;
   pageInfo?: PageInfo<R>;
-  creatable: boolean;
-  updatable: boolean;
-  deletable: boolean;
   readonly?: boolean;
   hasPendingChanges: () => boolean;
   discardChanges: () => void;
@@ -48,9 +45,6 @@ export function DataGridToolbar<R>({
   title,
   mode,
   pageInfo,
-  creatable,
-  updatable,
-  deletable,
   readonly = false,
   hasPendingChanges,
   discardChanges,
@@ -143,7 +137,7 @@ export function DataGridToolbar<R>({
       </Flex>
       <StyledActionContainer gap={1} align="center" justify="end" wrap>
         <Flex gap={1} align="center">
-          {mode === "read" && onAdd && creatable && !readonly && (
+          {mode === "read" && onAdd && !readonly && (
             <IconButton
               iconName="PostAdd"
               tooltip={{
@@ -156,39 +150,33 @@ export function DataGridToolbar<R>({
           )}
           {mode === "edit" && (
             <>
-              {creatable && (
-                <IconButton
-                  iconName="Add"
-                  tooltip={{
-                    message: `${translate(TRANSLATION_KEY.common.label.ADD)} ${translate(TRANSLATION_KEY.common.label.ROW)}`,
-                    placement: "top",
-                  }}
-                  {...actionButtonCommonProps}
-                  onClick={onAddRow}
-                />
-              )}
-              {(creatable || updatable) && (
-                <IconButton
-                  iconName="Remove"
-                  tooltip={{
-                    message: `${translate(TRANSLATION_KEY.common.label.REMOVE)} ${translate(TRANSLATION_KEY.common.label.ROW)}`,
-                    placement: "top",
-                  }}
-                  {...actionButtonCommonProps}
-                  onClick={onRemoveRow}
-                />
-              )}
-              {deletable && (
-                <IconButton
-                  iconName="Delete"
-                  tooltip={{
-                    message: `${translate(TRANSLATION_KEY.common.label.DELETE)} ${translate(TRANSLATION_KEY.common.label.ROW)}`,
-                    placement: "top",
-                  }}
-                  {...actionButtonCommonProps}
-                  onClick={onDeleteRow}
-                />
-              )}
+              <IconButton
+                iconName="Add"
+                tooltip={{
+                  message: `${translate(TRANSLATION_KEY.common.label.ADD)} ${translate(TRANSLATION_KEY.common.label.ROW)}`,
+                  placement: "top",
+                }}
+                {...actionButtonCommonProps}
+                onClick={onAddRow}
+              />
+              <IconButton
+                iconName="Remove"
+                tooltip={{
+                  message: `${translate(TRANSLATION_KEY.common.label.REMOVE)} ${translate(TRANSLATION_KEY.common.label.ROW)}`,
+                  placement: "top",
+                }}
+                {...actionButtonCommonProps}
+                onClick={onRemoveRow}
+              />
+              <IconButton
+                iconName="Delete"
+                tooltip={{
+                  message: `${translate(TRANSLATION_KEY.common.label.DELETE)} ${translate(TRANSLATION_KEY.common.label.ROW)}`,
+                  placement: "top",
+                }}
+                {...actionButtonCommonProps}
+                onClick={onDeleteRow}
+              />
               <IconButton
                 iconName="SettingsBackupRestore"
                 tooltip={{

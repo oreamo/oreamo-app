@@ -97,9 +97,7 @@ export function CommonCodeGrid({
         gridId="common-code-grid"
         title={translate(TRANSLATION_KEY.code.label.COMMON_CODE)}
         visibleRowCount={5}
-        creatable={hasCreateAction}
-        updatable={hasUpdateAction}
-        deletable={hasDeleteAction}
+        readonly={!hasCreateAction && !hasUpdateAction && !hasDeleteAction}
         rowData={rowData}
         columnDefs={[
           {
