@@ -58,11 +58,11 @@ public class LLMConfigUpdate extends OperationAuthor {
     }
 
     public static LLMConfigUpdate ofDefault(String llmKey, boolean isDefault, String author) {
-        LLMConfigUpdate llmConfigUpdate = new LLMConfigUpdate();
-        llmConfigUpdate.setLlmKey(llmKey);
-        llmConfigUpdate.setIsDefault(isDefault);
-        llmConfigUpdate.setAuthor(author);
-        return llmConfigUpdate;
+        return LLMConfigUpdate.builder()
+                .llmKey(llmKey)
+                .isDefault(isDefault)
+                .author(author)
+                .build();
     }
 
     public static LLMConfigUpdate ofArchive(LLMConfigArchive llmConfigArchive) {
