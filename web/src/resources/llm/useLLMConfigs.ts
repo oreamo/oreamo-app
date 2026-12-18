@@ -1,4 +1,4 @@
-import { LLMConfig } from "@/models/llm-config-model";
+import { LLMConfig } from "@/models/llm-model";
 import { useFetch } from "@/resources/_hooks/useFetch";
 
 export function useLLMConfigs() {

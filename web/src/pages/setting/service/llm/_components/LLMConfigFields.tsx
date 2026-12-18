@@ -8,7 +8,7 @@ import { TextInputField } from "@/components/data-form/components/TextInputField
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
 import { useTranslate } from "@/hooks/useTranslate";
-import { LLMConfigUpdate } from "@/models/llm-config-model";
+import { LLMConfigUpdate } from "@/models/llm-model";
 import { convertToKey } from "@/utils/key-converter";
 
 interface LLMConfigFieldsProps {

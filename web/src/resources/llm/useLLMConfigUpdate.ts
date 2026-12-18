@@ -1,4 +1,4 @@
-import { LLMConfig, LLMConfigUpdate } from "@/models/llm-config-model";
+import { LLMConfig, LLMConfigUpdate } from "@/models/llm-model";
 import { useAction } from "@/resources/_hooks/useAction";
 
 interface UseLLMConfigUpdateOptions {

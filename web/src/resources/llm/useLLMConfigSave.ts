@@ -1,4 +1,4 @@
-import { LLMConfig, LLMConfigSave } from "@/models/llm-config-model";
+import { LLMConfig, LLMConfigSave } from "@/models/llm-model";
 import { useAction } from "@/resources/_hooks/useAction";
 
 export function useLLMConfigSave() {

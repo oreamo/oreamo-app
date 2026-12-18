@@ -10,7 +10,7 @@ import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useAuthorization } from "@/hooks/useAuthorization";
 import { useTranslate } from "@/hooks/useTranslate";
 import { DataStatus } from "@/models/common-model";
-import { LLMConfig, LLMConfigUpdate } from "@/models/llm-config-model";
+import { LLMConfig, LLMConfigUpdate } from "@/models/llm-model";
 import { LLMConfigFields } from "@/pages/setting/service/llm/_components/LLMConfigFields";
 import { useLLMConfigArchive } from "@/resources/llm/useLLMConfigArchive";
 import { useLLMConfigDefaultUpdate } from "@/resources/llm/useLLMConfigDefaultUpdate";

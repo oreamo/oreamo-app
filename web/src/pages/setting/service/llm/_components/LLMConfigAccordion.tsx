@@ -5,7 +5,7 @@ import { Flex } from "@/components/common/layout/Flex";
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
 import { useTranslate } from "@/hooks/useTranslate";
-import { LLMConfig } from "@/models/llm-config-model";
+import { LLMConfig } from "@/models/llm-model";
 import { LLMConfigForm } from "@/pages/setting/service/llm/_components/LLMConfigForm";
 
 interface LLMConfigAccordionProps {
