@@ -13,6 +13,7 @@ import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useAuthorization } from "@/hooks/useAuthorization";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
 import { useTranslate } from "@/hooks/useTranslate";
+import { convertToKey } from "@/libs/key-converter";
 import { DataStatus } from "@/models/common-model";
 import { LLMConfig, LLMConfigSave } from "@/models/llm-model";
 import { useLLMConfigArchive } from "@/resources/llm/useLLMConfigArchive";
@@ -24,7 +25,6 @@ import { useLLMConfigTest } from "@/resources/llm/useLLMConfigTest";
 import { useLLMConfigUpdate } from "@/resources/llm/useLLMConfigUpdate";
 import { useSystemConfirm } from "@/stores/system-dialog-store";
 import { useSystemToast } from "@/stores/system-toast-store";
-import { convertToKey } from "@/utils/key-converter";
 
 interface LLMConfigFormProps {
   llmConfig?: LLMConfig;
