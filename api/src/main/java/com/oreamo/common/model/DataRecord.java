@@ -35,6 +35,6 @@ public class DataRecord {
     }
 
     public boolean isDisabled() {
-        return !isEnabled();
+        return DataStatus.ofValue(dataStatus).isDisabled();
     }
 }

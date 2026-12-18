@@ -59,6 +59,6 @@ public class LLMConfigUpdate extends OperationAuthor {
     }
 
     public boolean isDisabled() {
-        return !isEnabled();
+        return DataStatus.ofValue(dataStatus).isDisabled();
     }
 }
