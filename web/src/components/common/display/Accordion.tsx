@@ -14,18 +14,6 @@ interface AccordionProps {
   children: NonNullable<ReactNode>;
 }
 
-interface AccordionSummaryProps {
-  children: ReactNode;
-}
-
-interface AccordionDetailsProps {
-  children: ReactNode;
-}
-
-interface AccordionGroupProps {
-  children: ReactNode;
-}
-
 export function Accordion({ children }: AccordionProps) {
   const id = useId();
 
@@ -48,6 +36,10 @@ export function Accordion({ children }: AccordionProps) {
   );
 }
 
+interface AccordionSummaryProps {
+  children: ReactNode;
+}
+
 function AccordionSummary({ children }: AccordionSummaryProps) {
   return (
     <MuiAccordionSummary expandIcon={<Icon iconName="ExpandMore" />}>
@@ -56,8 +48,16 @@ function AccordionSummary({ children }: AccordionSummaryProps) {
   );
 }
 
+interface AccordionDetailsProps {
+  children: ReactNode;
+}
+
 function AccordionDetails({ children }: AccordionDetailsProps) {
   return <MuiAccordionDetails>{children}</MuiAccordionDetails>;
+}
+
+interface AccordionGroupProps {
+  children: ReactNode;
 }
 
 function AccordionGroup({ children }: AccordionGroupProps) {

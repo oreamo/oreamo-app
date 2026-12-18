@@ -14,15 +14,6 @@ interface PageLayoutProps {
   children: ReactNode;
 }
 
-interface PageLayoutRowProps {
-  grow?: boolean;
-  children: ReactNode;
-}
-
-interface PageLayoutColumnProps {
-  children: ReactNode;
-}
-
 export function PageLayout({ className, title, children }: PageLayoutProps) {
   const { data: menuTreeNodes } = useMenuTree();
   const { findCurrentMenu, findCurrentMenuPath } = useMenuMatch();
@@ -47,12 +38,21 @@ export function PageLayout({ className, title, children }: PageLayoutProps) {
   );
 }
 
+interface PageLayoutRowProps {
+  grow?: boolean;
+  children: ReactNode;
+}
+
 function PageLayoutRow({ grow = false, children }: PageLayoutRowProps) {
   return (
     <Flex gap={2} grow={grow}>
       {children}
     </Flex>
   );
+}
+
+interface PageLayoutColumnProps {
+  children: ReactNode;
 }
 
 function PageLayoutColumn({ children }: PageLayoutColumnProps) {
