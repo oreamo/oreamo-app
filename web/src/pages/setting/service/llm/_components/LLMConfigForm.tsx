@@ -2,34 +2,41 @@ import { useFormState } from "react-hook-form";
 
 import { Button } from "@/components/common/button/Button";
 import { IconButton } from "@/components/common/button/IconButton";
+import { Text } from "@/components/common/display/Text";
 import { Flex } from "@/components/common/layout/Flex";
 import { DetailForm } from "@/components/data-form/components/DetailForm";
+import { SelectInputField } from "@/components/data-form/components/SelectInputField";
+import { TextInputField } from "@/components/data-form/components/TextInputField";
 import { useDataForm } from "@/components/data-form/hooks/useDataForm";
 import { ACTION } from "@/constants/action-constant";
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useAuthorization } from "@/hooks/useAuthorization";
+import { useCodeOptions } from "@/hooks/useCodeOptions";
 import { useTranslate } from "@/hooks/useTranslate";
 import { DataStatus } from "@/models/common-model";
-import { LLMConfig, LLMConfigUpdate } from "@/models/llm-model";
-import { LLMConfigFields } from "@/pages/setting/service/llm/_components/LLMConfigFields";
+import { LLMConfig, LLMConfigSave } from "@/models/llm-model";
 import { useLLMConfigArchive } from "@/resources/llm/useLLMConfigArchive";
 import { useLLMConfigDefaultUpdate } from "@/resources/llm/useLLMConfigDefaultUpdate";
 import { useLLMConfigDelete } from "@/resources/llm/useLLMConfigDelete";
 import { useLLMConfigRestore } from "@/resources/llm/useLLMConfigRestore";
+import { useLLMConfigSave } from "@/resources/llm/useLLMConfigSave";
 import { useLLMConfigTest } from "@/resources/llm/useLLMConfigTest";
 import { useLLMConfigUpdate } from "@/resources/llm/useLLMConfigUpdate";
 import { useSystemConfirm } from "@/stores/system-dialog-store";
 import { useSystemToast } from "@/stores/system-toast-store";
+import { convertToKey } from "@/utils/key-converter";
 
 interface LLMConfigFormProps {
-  llmConfig: LLMConfig;
+  llmConfig?: LLMConfig;
+  onClose?: () => void;
 }
 
-export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
+export function LLMConfigForm({ llmConfig, onClose }: LLMConfigFormProps) {
   const confirm = useSystemConfirm();
   const toast = useSystemToast();
 
   const { hasAction } = useAuthorization();
+  const { getCodeOptions } = useCodeOptions(["LLM_TYPE", "LLM_PROVIDER"]);
   const { translate } = useTranslate();
 
   const hasUpdateAction = hasAction(ACTION.ACT_LLM_CONFIG_UPDATE);
@@ -41,54 +48,88 @@ export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
     ACTION.ACT_LLM_CONFIG_CONNECTION_TEST,
   );
 
+  const { mutate: saveLLMConfig } = useLLMConfigSave();
   const { mutate: updateLLMConfig } = useLLMConfigUpdate({
-    llmKey: llmConfig.llmKey,
+    llmKey: llmConfig?.llmKey,
   });
   const { mutate: updateDefaultLLMConfig } = useLLMConfigDefaultUpdate({
-    llmKey: llmConfig.llmKey,
+    llmKey: llmConfig?.llmKey,
   });
   const { mutate: archiveLLMConfig } = useLLMConfigArchive({
-    llmKey: llmConfig.llmKey,
+    llmKey: llmConfig?.llmKey,
   });
   const { mutate: restoreLLMConfig } = useLLMConfigRestore({
-    llmKey: llmConfig.llmKey,
+    llmKey: llmConfig?.llmKey,
   });
   const { mutate: deleteLLMConfig } = useLLMConfigDelete({
-    llmKey: llmConfig.llmKey,
+    llmKey: llmConfig?.llmKey,
   });
   const { mutate: testLLMConfig, isPending: isTesting } = useLLMConfigTest({
-    llmKey: llmConfig.llmKey,
+    llmKey: llmConfig?.llmKey,
   });
 
-  const { form, handleSubmit, handleEnter } = useDataForm<LLMConfigUpdate>({
-    values: {
+  const { form, handleSubmit, handleEnter } = useDataForm<LLMConfigSave>({
+    values: llmConfig && {
       llmKey: llmConfig.llmKey,
+      llmType: llmConfig.llmType,
       llmProvider: llmConfig.llmProvider,
       llmModel: llmConfig.llmModel,
       llmApiKey: "",
     },
     onValid: (data) => {
+      if (!llmConfig) {
+        confirm({
+          content: translate(TRANSLATION_KEY.llm.message.LLM_SAVE_CONFIRM),
+          onConfirm: () => {
+            saveLLMConfig(data, {
+              onSuccess: () => {
+                toast({
+                  type: "success",
+                  message: translate(
+                    TRANSLATION_KEY.llm.message.LLM_SAVE_SUCCESS,
+                  ),
+                });
+                onClose?.();
+              },
+            });
+          },
+        });
+        return;
+      }
+
       if (!hasUpdateAction) return;
 
       confirm({
         content: translate(TRANSLATION_KEY.llm.message.LLM_SAVE_CONFIRM),
         onConfirm: () => {
-          updateLLMConfig(data, {
-            onSuccess: () => {
-              form.resetField("llmApiKey");
-              toast({
-                type: "success",
-                message: translate(
-                  TRANSLATION_KEY.llm.message.LLM_SAVE_SUCCESS,
-                ),
-              });
+          updateLLMConfig(
+            {
+              llmKey: data.llmKey,
+              llmProvider: data.llmProvider,
+              llmModel: data.llmModel,
+              llmApiKey: data.llmApiKey,
             },
-          });
+            {
+              onSuccess: () => {
+                form.resetField("llmApiKey");
+                toast({
+                  type: "success",
+                  message: translate(
+                    TRANSLATION_KEY.llm.message.LLM_SAVE_SUCCESS,
+                  ),
+                });
+              },
+            },
+          );
         },
       });
     },
   });
   const { isDirty } = useFormState({ control: form.control });
+
+  const handleCancelClick = () => {
+    onClose?.();
+  };
 
   const handleResetClick = () => {
     form.reset();
@@ -157,7 +198,7 @@ export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
     confirm({
       content: translate(TRANSLATION_KEY.common.message.DELETE_CONFIRM, {
         deleteTarget: TRANSLATION_KEY.llm.label.LLM_MODEL,
-        deleteTargetValue: llmConfig.llmModel,
+        deleteTargetValue: llmConfig?.llmModel ?? "",
       }),
       onConfirm: () => {
         deleteLLMConfig(undefined, {
@@ -168,7 +209,7 @@ export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
                 TRANSLATION_KEY.common.message.DELETE_SUCCESS,
                 {
                   deleteTarget: TRANSLATION_KEY.llm.label.LLM_MODEL,
-                  deleteTargetValue: llmConfig.llmModel,
+                  deleteTargetValue: llmConfig?.llmModel ?? "",
                 },
               ),
             });
@@ -178,8 +219,14 @@ export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
     });
   };
 
-  const isArchived = llmConfig.dataStatus === DataStatus.DISABLED;
-  const showDefaultButton = !llmConfig.isDefault;
+  const isRegistered = !!llmConfig;
+  const isArchived = llmConfig?.dataStatus === DataStatus.DISABLED;
+  const isDefault = llmConfig?.isDefault ?? false;
+  const readonly = isRegistered && (!hasUpdateAction || isArchived);
+  const apiKeyGuideKey = isRegistered
+    ? TRANSLATION_KEY.llm.message.API_KEY_KEEP_GUIDE
+    : TRANSLATION_KEY.llm.message.API_KEY_GUIDE;
+  const showDefaultButton = !isDefault;
   const testDisabledTooltip = (() => {
     if (isDirty && hasConnectionTestAction) {
       return {
@@ -191,12 +238,95 @@ export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
   return (
     <Flex direction="column" gap={3}>
       <DetailForm form={form} onEnter={handleEnter}>
-        <LLMConfigFields
-          isRegistered
-          readonly={!hasUpdateAction || isArchived}
-        />
+        <DetailForm.Item
+          title={translate(TRANSLATION_KEY.llm.label.LLM_KEY)}
+          required
+        >
+          <Flex direction="column" gap={0.5} fullWidth>
+            <TextInputField<LLMConfigSave, "llmKey">
+              name="llmKey"
+              label={translate(TRANSLATION_KEY.llm.label.LLM_KEY)}
+              format={convertToKey}
+              required
+              readonly={isRegistered}
+              maxLength={100}
+            />
+            <Text size="sm" color="secondary">
+              {translate(TRANSLATION_KEY.llm.message.KEY_GUIDE)}
+            </Text>
+          </Flex>
+        </DetailForm.Item>
+        {!isRegistered && (
+          <DetailForm.Item
+            title={translate(TRANSLATION_KEY.llm.label.LLM_TYPE)}
+            required
+          >
+            <SelectInputField<LLMConfigSave, "llmType">
+              name="llmType"
+              label={translate(TRANSLATION_KEY.llm.label.LLM_TYPE)}
+              options={getCodeOptions("LLM_TYPE")}
+              required
+            />
+          </DetailForm.Item>
+        )}
+        <DetailForm.Item
+          title={translate(TRANSLATION_KEY.llm.label.LLM_PROVIDER)}
+          required
+        >
+          <SelectInputField<LLMConfigSave, "llmProvider">
+            name="llmProvider"
+            label={translate(TRANSLATION_KEY.llm.label.LLM_PROVIDER)}
+            options={getCodeOptions("LLM_PROVIDER")}
+            required
+            readonly={readonly}
+          />
+        </DetailForm.Item>
+        <DetailForm.Item
+          title={translate(TRANSLATION_KEY.llm.label.LLM_MODEL)}
+          required
+        >
+          <Flex direction="column" gap={0.5} fullWidth>
+            <TextInputField<LLMConfigSave, "llmModel">
+              name="llmModel"
+              label={translate(TRANSLATION_KEY.llm.label.LLM_MODEL)}
+              required
+              readonly={readonly}
+              maxLength={200}
+            />
+            <Text size="sm" color="secondary">
+              {translate(TRANSLATION_KEY.llm.message.MODEL_GUIDE)}
+            </Text>
+          </Flex>
+        </DetailForm.Item>
+        <DetailForm.Item
+          title={translate(TRANSLATION_KEY.llm.label.LLM_API_KEY)}
+          required={!isRegistered}
+        >
+          <Flex direction="column" gap={0.5} fullWidth>
+            <TextInputField<LLMConfigSave, "llmApiKey">
+              name="llmApiKey"
+              label={translate(TRANSLATION_KEY.llm.label.LLM_API_KEY)}
+              required={!isRegistered}
+              readonly={readonly}
+              maxLength={200}
+              renderProps={{ type: "password" }}
+            />
+            <Text size="sm" color="secondary">
+              {translate(apiKeyGuideKey)}
+            </Text>
+          </Flex>
+        </DetailForm.Item>
       </DetailForm>
-      {isArchived ? (
+      {!isRegistered ? (
+        <Flex justify="end" gap={2}>
+          <Button type="button" status="cancel" onClick={handleCancelClick}>
+            {translate(TRANSLATION_KEY.common.label.CANCEL)}
+          </Button>
+          <Button type="button" status="submit" onClick={handleSubmit}>
+            {translate(TRANSLATION_KEY.common.label.SAVE)}
+          </Button>
+        </Flex>
+      ) : isArchived ? (
         <Flex justify="end" gap={2}>
           {hasDeleteAction && (
             <Button type="button" status="caution" onClick={handleDeleteClick}>
@@ -245,7 +375,7 @@ export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
             <Button
               type="button"
               status="caution"
-              disabled={!hasArchiveAction || llmConfig.isDefault}
+              disabled={!hasArchiveAction || isDefault}
               onClick={handleArchiveClick}
             >
               {translate(TRANSLATION_KEY.llm.label.LLM_ARCHIVE)}
@@ -254,7 +384,7 @@ export function LLMConfigForm({ llmConfig }: LLMConfigFormProps) {
               <Button
                 type="button"
                 status="caution"
-                disabled={llmConfig.isDefault}
+                disabled={isDefault}
                 onClick={handleDeleteClick}
               >
                 {translate(TRANSLATION_KEY.common.label.DELETE)}

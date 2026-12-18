@@ -5,6 +5,7 @@ import { styled } from "@mui/material";
 import { Button } from "@/components/common/button/Button";
 import { Accordion } from "@/components/common/display/Accordion";
 import { Callout } from "@/components/common/display/Callout";
+import { Card } from "@/components/common/display/Card";
 import { Text } from "@/components/common/display/Text";
 import { Flex } from "@/components/common/layout/Flex";
 import { ACTION } from "@/constants/action-constant";
@@ -15,7 +16,7 @@ import { useTranslate } from "@/hooks/useTranslate";
 import { DataStatus } from "@/models/common-model";
 import { PageLayout } from "@/pages/_components/PageLayout";
 import { LLMConfigAccordion } from "@/pages/setting/service/llm/_components/LLMConfigAccordion";
-import { LLMConfigAddForm } from "@/pages/setting/service/llm/_components/LLMConfigAddForm";
+import { LLMConfigForm } from "@/pages/setting/service/llm/_components/LLMConfigForm";
 import { useLLMConfigs } from "@/resources/llm/useLLMConfigs";
 
 export function LLMPage() {
@@ -96,7 +97,14 @@ export function LLMPage() {
           );
         })}
       </Accordion.Group>
-      {isAdding && <LLMConfigAddForm onClose={handleAddClose} />}
+      {isAdding && (
+        <Card>
+          <Text weight="bold">
+            {translate(TRANSLATION_KEY.llm.label.LLM_ADD)}
+          </Text>
+          <LLMConfigForm onClose={handleAddClose} />
+        </Card>
+      )}
       {!isAdding && (
         <StyledLLMPageContainer direction="column">
           <Button

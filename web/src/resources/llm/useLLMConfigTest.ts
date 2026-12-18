@@ -1,7 +1,7 @@
 import { useAction } from "@/resources/_hooks/useAction";
 
 interface UseLLMConfigTestOptions {
-  llmKey: string;
+  llmKey?: string;
 }
 
 export function useLLMConfigTest({ llmKey }: UseLLMConfigTestOptions) {

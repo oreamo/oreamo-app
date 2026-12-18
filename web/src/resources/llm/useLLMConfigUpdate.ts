@@ -2,7 +2,7 @@ import { LLMConfig, LLMConfigUpdate } from "@/models/llm-model";
 import { useAction } from "@/resources/_hooks/useAction";
 
 interface UseLLMConfigUpdateOptions {
-  llmKey: string;
+  llmKey?: string;
 }
 
 export function useLLMConfigUpdate({ llmKey }: UseLLMConfigUpdateOptions) {

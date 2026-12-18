@@ -1,7 +1,7 @@
 import { useAction } from "@/resources/_hooks/useAction";
 
 interface UseLLMConfigDeleteOptions {
-  llmKey: string;
+  llmKey?: string;
 }
 
 export function useLLMConfigDelete({ llmKey }: UseLLMConfigDeleteOptions) {
