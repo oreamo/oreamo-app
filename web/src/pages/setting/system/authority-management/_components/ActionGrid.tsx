@@ -38,7 +38,7 @@ export function ActionGrid({
     useCodeOptions(["DATA_STATUS", "ACTION_TYPE"]);
   const { translate } = useTranslate();
 
-  const { hasAction } = useAuthorization();
+  const { hasAction, hasActions } = useAuthorization();
   const hasCreateAction = hasAction(ACTION.ACT_ACTION_CREATE);
   const hasUpdateAction = hasAction(ACTION.ACT_ACTION_UPDATE);
   const hasDeleteAction = hasAction(ACTION.ACT_ACTION_DELETE);
@@ -94,7 +94,13 @@ export function ActionGrid({
         gridId="action-grid"
         title={translate(TRANSLATION_KEY.authority.label.ACTION)}
         grow
-        readonly={!hasCreateAction && !hasUpdateAction && !hasDeleteAction}
+        readonly={
+          !hasActions([
+            ACTION.ACT_ACTION_CREATE,
+            ACTION.ACT_ACTION_UPDATE,
+            ACTION.ACT_ACTION_DELETE,
+          ])
+        }
         rowData={rowData}
         columnDefs={[
           {

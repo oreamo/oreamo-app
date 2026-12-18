@@ -44,7 +44,7 @@ export function TranslationGrid({
     ]);
   const { translate } = useTranslate();
 
-  const { hasAction } = useAuthorization();
+  const { hasAction, hasActions } = useAuthorization();
   const hasCreateAction = hasAction(ACTION.ACT_TRANSLATION_CREATE);
   const hasUpdateAction = hasAction(ACTION.ACT_TRANSLATION_UPDATE);
   const hasDeleteAction = hasAction(ACTION.ACT_TRANSLATION_DELETE);
@@ -102,7 +102,13 @@ export function TranslationGrid({
     <Card>
       <DataGrid<Translation>
         title={translate(TRANSLATION_KEY.translation.label.TRANSLATION)}
-        readonly={!hasCreateAction && !hasUpdateAction && !hasDeleteAction}
+        readonly={
+          !hasActions([
+            ACTION.ACT_TRANSLATION_CREATE,
+            ACTION.ACT_TRANSLATION_UPDATE,
+            ACTION.ACT_TRANSLATION_DELETE,
+          ])
+        }
         rowData={rowData}
         columnDefs={[
           {

@@ -44,7 +44,7 @@ export function UserGrid({
   const { getCodeOptions: getOptions } = useCodeOptions(["DATA_STATUS"]);
   const { translate } = useTranslate();
 
-  const { hasAction } = useAuthorization();
+  const { hasAction, hasActions } = useAuthorization();
   const hasCreateAction = hasAction(ACTION.ACT_USER_CREATE);
   const hasUpdateAction = hasAction(ACTION.ACT_USER_UPDATE);
   const hasDeleteAction = hasAction(ACTION.ACT_USER_DELETE);
@@ -132,10 +132,11 @@ export function UserGrid({
         title={translate(TRANSLATION_KEY.user.label.USER)}
         visibleRowCount={10}
         readonly={
-          !hasCreateAction &&
-          !hasUpdateAction &&
-          !hasDeleteAction &&
-          !hasPasswordResetAction
+          !hasActions([
+            ACTION.ACT_USER_CREATE,
+            ACTION.ACT_USER_UPDATE,
+            ACTION.ACT_USER_DELETE,
+          ]) && !hasPasswordResetAction
         }
         rowData={rowData}
         columnDefs={[

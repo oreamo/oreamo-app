@@ -41,7 +41,7 @@ export function RoleGrid({
     useCodeOptions(["DATA_STATUS"]);
   const { translate } = useTranslate();
 
-  const { hasAction } = useAuthorization();
+  const { hasAction, hasActions } = useAuthorization();
   const hasCreateAction = hasAction(ACTION.ACT_ROLE_CREATE);
   const hasUpdateAction = hasAction(ACTION.ACT_ROLE_UPDATE);
   const hasDeleteAction = hasAction(ACTION.ACT_ROLE_DELETE);
@@ -101,7 +101,13 @@ export function RoleGrid({
         childGridIds={["action-grid"]}
         title={translate(TRANSLATION_KEY.authority.label.ROLE)}
         grow
-        readonly={!hasCreateAction && !hasUpdateAction && !hasDeleteAction}
+        readonly={
+          !hasActions([
+            ACTION.ACT_ROLE_CREATE,
+            ACTION.ACT_ROLE_UPDATE,
+            ACTION.ACT_ROLE_DELETE,
+          ])
+        }
         rowData={rowData}
         columnDefs={[
           {
