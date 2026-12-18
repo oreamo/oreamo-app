@@ -131,7 +131,7 @@ class CommonCodeService {
                 .orElseThrow(() -> new RestException(
                         TranslationKey.Common.Message.NOT_FOUND_FAILURE, TranslationKey.Code.Label.GROUP_CODE));
 
-        if (!foundGroupCode.isEnabled()) {
+        if (foundGroupCode.isDisabled()) {
             throw new RestException(TranslationKey.Code.Message.COMMON_CODE_ENABLE_FAILURE_BY_DISABLED_GROUP_CODE);
         }
     }

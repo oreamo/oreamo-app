@@ -59,7 +59,7 @@ public class LLMConfigService {
     public LLMConfig updateLLMConfig(LLMConfigUpdate llmConfigUpdate) {
         LLMConfigSearch llmConfigSearch = LLMConfigSearch.ofLLMKey(llmConfigUpdate.getLlmKey());
         LLMConfig llmConfig = getLLMConfig(llmConfigSearch);
-        if (llmConfig.getIsDefault() && !llmConfigUpdate.isEnabled()) {
+        if (llmConfig.getIsDefault() && llmConfigUpdate.isDisabled()) {
             throw new RestException(TranslationKey.LLM.Message.LLM_DEFAULT_DISABLE_FAILURE);
         }
 
@@ -81,7 +81,7 @@ public class LLMConfigService {
     public LLMConfig changeDefaultLLMConfig(LLMConfigDefaultUpdate llmConfigDefaultUpdate) {
         LLMConfigSearch llmConfigSearch = LLMConfigSearch.ofLLMKey(llmConfigDefaultUpdate.getLlmKey());
         LLMConfig llmConfig = getLLMConfig(llmConfigSearch);
-        if (!llmConfig.isEnabled()) {
+        if (llmConfig.isDisabled()) {
             throw new RestException(TranslationKey.LLM.Message.LLM_DISABLED_DEFAULT_FAILURE);
         }
 
