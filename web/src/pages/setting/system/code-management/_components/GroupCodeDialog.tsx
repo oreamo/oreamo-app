@@ -17,7 +17,6 @@ interface GroupCodeDialogProps {
   open: boolean;
   groupCodeValue?: string;
   readonly?: boolean;
-  deletable?: boolean;
   onClose: () => void;
 }
 
@@ -25,7 +24,6 @@ export function GroupCodeDialog({
   open,
   groupCodeValue,
   readonly = false,
-  deletable = false,
   onClose,
 }: GroupCodeDialogProps) {
   const { getCodeOptions: getOptions } = useCodeOptions(["DATA_STATUS"]);
@@ -63,7 +61,6 @@ export function GroupCodeDialog({
       formValue={groupCode}
       isEditMode={isEditMode}
       readonly={readonly}
-      deletable={deletable}
       getTargetValue={(data) => data.groupCode}
       onSubmit={handleSubmit}
       onDelete={handleDelete}

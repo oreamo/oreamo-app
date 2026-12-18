@@ -16,7 +16,6 @@ interface UserDialogProps {
   open: boolean;
   userValue?: string;
   readonly?: boolean;
-  deletable?: boolean;
   onClose: () => void;
 }
 
@@ -24,7 +23,6 @@ export function UserDialog({
   open,
   userValue,
   readonly = false,
-  deletable = false,
   onClose,
 }: UserDialogProps) {
   const { getCodeOptions: getOptions } = useCodeOptions(["DATA_STATUS"]);
@@ -84,7 +82,6 @@ export function UserDialog({
       formValue={user ?? ({} as User)}
       isEditMode={isEditMode}
       readonly={readonly}
-      deletable={deletable}
       getTargetValue={(data) => data.username}
       onSubmit={handleSubmit}
       onDelete={handleDelete}

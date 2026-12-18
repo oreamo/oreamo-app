@@ -40,10 +40,12 @@ export function CommonCodeGrid({
     useCodeOptions(["DATA_STATUS"]);
   const { translate } = useTranslate();
 
-  const { hasAction, hasActions } = useAuthorization();
-  const hasCreateAction = hasAction(ACTION.ACT_COMMON_CODE_CREATE);
-  const hasUpdateAction = hasAction(ACTION.ACT_COMMON_CODE_UPDATE);
-  const hasDeleteAction = hasAction(ACTION.ACT_COMMON_CODE_DELETE);
+  const { hasActions } = useAuthorization();
+  const hasWriteActions = hasActions([
+    ACTION.ACT_COMMON_CODE_CREATE,
+    ACTION.ACT_COMMON_CODE_UPDATE,
+    ACTION.ACT_COMMON_CODE_DELETE,
+  ]);
 
   const { mutate: operateCommonCodes } = useCommonCodeOperation();
 
@@ -97,13 +99,7 @@ export function CommonCodeGrid({
         gridId="common-code-grid"
         title={translate(TRANSLATION_KEY.code.label.COMMON_CODE)}
         visibleRowCount={5}
-        readonly={
-          !hasActions([
-            ACTION.ACT_COMMON_CODE_CREATE,
-            ACTION.ACT_COMMON_CODE_UPDATE,
-            ACTION.ACT_COMMON_CODE_DELETE,
-          ])
-        }
+        readonly={!hasWriteActions}
         rowData={rowData}
         columnDefs={[
           {
@@ -221,8 +217,7 @@ export function CommonCodeGrid({
           open={openCommonCodeDialog}
           groupCode={groupCode}
           commonCodeValue={editCommonCodeTarget}
-          readonly={editCommonCodeTarget ? !hasUpdateAction : !hasCreateAction}
-          deletable={hasDeleteAction}
+          readonly={!hasWriteActions}
           onClose={handleCloseCommonCodeDialog}
         />
       )}

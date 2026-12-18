@@ -21,7 +21,6 @@ interface MenuDialogProps {
   open: boolean;
   menuValue?: string;
   readonly?: boolean;
-  deletable?: boolean;
   onClose: () => void;
 }
 
@@ -29,7 +28,6 @@ export function MenuDialog({
   open,
   menuValue,
   readonly = false,
-  deletable = false,
   onClose,
 }: MenuDialogProps) {
   const { getCodeOptions: getOptions } = useCodeOptions([
@@ -86,7 +84,6 @@ export function MenuDialog({
       formValue={menu ?? ({} as Menu)}
       isEditMode={isEditMode}
       readonly={readonly}
-      deletable={deletable}
       getTargetValue={(data) => data.menuId}
       onSubmit={handleSubmit}
       onDelete={handleDelete}

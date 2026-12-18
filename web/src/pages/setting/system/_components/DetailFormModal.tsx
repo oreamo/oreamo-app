@@ -21,7 +21,6 @@ interface DetailFormModalProps<TFieldValues extends FieldValues> {
   formValue?: TFieldValues;
   isEditMode: boolean;
   readonly?: boolean;
-  deletable?: boolean;
   getTargetValue: (data: TFieldValues) => string;
   onSubmit: (data: TFieldValues, options: MutateOptions) => void;
   onDelete?: (options: MutateOptions) => void;
@@ -36,7 +35,6 @@ export function DetailFormModal<TFieldValues extends FieldValues>({
   formValue,
   isEditMode,
   readonly = false,
-  deletable = false,
   getTargetValue,
   onSubmit,
   onDelete,
@@ -137,7 +135,7 @@ export function DetailFormModal<TFieldValues extends FieldValues>({
               },
             ]
           : []),
-        ...(isEditMode && deletable && onDelete
+        ...(isEditMode && !readonly && onDelete
           ? [
               {
                 status: "submit" as const,
