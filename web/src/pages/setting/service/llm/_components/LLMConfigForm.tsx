@@ -12,8 +12,8 @@ import { ACTION } from "@/constants/action-constant";
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useAuthorization } from "@/hooks/useAuthorization";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
+import { useKeyConverter } from "@/hooks/useKeyConverter";
 import { useTranslate } from "@/hooks/useTranslate";
-import { convertToKey } from "@/libs/key-converter";
 import { DataStatus } from "@/models/common-model";
 import { LLMConfig, LLMConfigSave } from "@/models/llm-model";
 import { useLLMConfigArchive } from "@/resources/llm/useLLMConfigArchive";
@@ -37,6 +37,7 @@ export function LLMConfigForm({ llmConfig, onClose }: LLMConfigFormProps) {
 
   const { hasAction } = useAuthorization();
   const { getCodeOptions } = useCodeOptions(["LLM_TYPE", "LLM_PROVIDER"]);
+  const { convertInputToKey } = useKeyConverter();
   const { translate } = useTranslate();
 
   const hasUpdateAction = hasAction(ACTION.ACT_LLM_CONFIG_UPDATE);
@@ -246,7 +247,7 @@ export function LLMConfigForm({ llmConfig, onClose }: LLMConfigFormProps) {
             <TextInputField<LLMConfigSave, "llmKey">
               name="llmKey"
               label={translate(TRANSLATION_KEY.llm.label.LLM_KEY)}
-              format={convertToKey}
+              format={convertInputToKey}
               required
               readonly={isRegistered}
               maxLength={100}
