@@ -44,6 +44,10 @@ public class LLMConfigUpdate extends OperationAuthor {
     @JsonIgnore
     private Boolean isDefault;
 
+    public boolean hasDataStatus() {
+        return dataStatus != null;
+    }
+
     public static LLMConfigUpdate ofDefault(String llmKey, boolean isDefault, String author) {
         LLMConfigUpdate llmConfigUpdate = new LLMConfigUpdate();
         llmConfigUpdate.setLlmKey(llmKey);

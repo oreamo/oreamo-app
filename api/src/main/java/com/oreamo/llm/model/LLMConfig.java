@@ -27,4 +27,8 @@ public class LLMConfig extends DataRecord {
 
     @Schema(description = "Whether the model is the default of its type")
     private Boolean isDefault;
+
+    public boolean canArchive() {
+        return !isDefault;
+    }
 }

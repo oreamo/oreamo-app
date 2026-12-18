@@ -7,9 +7,7 @@ import com.oreamo.common.constant.TranslationKey;
 import com.oreamo.common.enums.DataStatus;
 import com.oreamo.common.exception.RestException;
 import com.oreamo.llm.model.LLMConfig;
-import com.oreamo.llm.model.LLMConfigArchive;
 import com.oreamo.llm.model.LLMConfigDefaultUpdate;
-import com.oreamo.llm.model.LLMConfigRestore;
 import com.oreamo.llm.model.LLMConfigSave;
 import com.oreamo.llm.model.LLMConfigSearch;
 import com.oreamo.llm.model.LLMConfigUpdate;
@@ -62,15 +60,17 @@ public class LLMConfigService {
     public LLMConfig updateLLMConfig(LLMConfigUpdate llmConfigUpdate) {
         LLMConfigSearch llmConfigSearch = LLMConfigSearch.ofLLMKey(llmConfigUpdate.getLlmKey());
         LLMConfig llmConfig = getLLMConfig(llmConfigSearch);
-        if (llmConfig.isDisabled()) {
-            throw new RestException(TranslationKey.LLM.Message.LLM_ARCHIVED_FAILURE);
+        if (llmConfigUpdate.hasDataStatus()) {
+            validateDataStatusChange(llmConfig, DataStatus.ofValue(llmConfigUpdate.getDataStatus()));
+        } else {
+            validateUpdatable(llmConfig);
+            llmConfigUpdate.setLlmModel(llmConfigUpdate.getLlmModel().strip());
+            llmConfigUpdate.setLlmApiKey(
+                    StringUtils.hasText(llmConfigUpdate.getLlmApiKey())
+                            ? secretCipher.encrypt(
+                                    llmConfigUpdate.getLlmApiKey().strip())
+                            : null);
         }
-
-        llmConfigUpdate.setLlmModel(llmConfigUpdate.getLlmModel().strip());
-        llmConfigUpdate.setLlmApiKey(
-                StringUtils.hasText(llmConfigUpdate.getLlmApiKey())
-                        ? secretCipher.encrypt(llmConfigUpdate.getLlmApiKey().strip())
-                        : null);
 
         int updatedCount = llmConfigRepository.updateLLMConfig(llmConfigUpdate);
         if (updatedCount == 0) {
@@ -103,37 +103,6 @@ public class LLMConfigService {
         return getLLMConfig(llmConfigSearch);
     }
 
-    @Transactional
-    public LLMConfig archiveLLMConfig(LLMConfigArchive llmConfigArchive) {
-        LLMConfigSearch llmConfigSearch = LLMConfigSearch.ofLLMKey(llmConfigArchive.getLlmKey());
-        LLMConfig llmConfig = getLLMConfig(llmConfigSearch);
-        if (llmConfig.getIsDefault()) {
-            throw new RestException(TranslationKey.LLM.Message.LLM_DEFAULT_ARCHIVE_FAILURE);
-        }
-
-        int updatedCount = llmConfigRepository.updateLLMConfig(LLMConfigUpdate.ofDataStatus(
-                llmConfigArchive.getLlmKey(), DataStatus.DISABLED, llmConfigArchive.getAuthor()));
-        if (updatedCount == 0) {
-            throw new RestException(TranslationKey.Common.Message.UPDATE_FAILURE);
-        }
-
-        return getLLMConfig(llmConfigSearch);
-    }
-
-    @Transactional
-    public LLMConfig restoreLLMConfig(LLMConfigRestore llmConfigRestore) {
-        LLMConfigSearch llmConfigSearch = LLMConfigSearch.ofLLMKey(llmConfigRestore.getLlmKey());
-        getLLMConfig(llmConfigSearch);
-
-        int updatedCount = llmConfigRepository.updateLLMConfig(LLMConfigUpdate.ofDataStatus(
-                llmConfigRestore.getLlmKey(), DataStatus.ENABLED, llmConfigRestore.getAuthor()));
-        if (updatedCount == 0) {
-            throw new RestException(TranslationKey.Common.Message.UPDATE_FAILURE);
-        }
-
-        return getLLMConfig(llmConfigSearch);
-    }
-
     public void testLLMConfig(String llmKey) {
         LLMConfig llmConfig = getLLMConfig(LLMConfigSearch.ofLLMKey(llmKey));
         if (llmConfig.isDisabled()) {
@@ -154,6 +123,18 @@ public class LLMConfigService {
         int deletedCount = llmConfigRepository.deleteLLMConfig(llmConfigSearch);
         if (deletedCount == 0) {
             throw new RestException(TranslationKey.Common.Message.DELETE_FAILURE);
+        }
+    }
+
+    private void validateUpdatable(LLMConfig llmConfig) {
+        if (llmConfig.isDisabled()) {
+            throw new RestException(TranslationKey.LLM.Message.LLM_ARCHIVED_FAILURE);
+        }
+    }
+
+    private void validateDataStatusChange(LLMConfig llmConfig, DataStatus dataStatus) {
+        if (dataStatus.isDisabled() && !llmConfig.canArchive()) {
+            throw new RestException(TranslationKey.LLM.Message.LLM_DEFAULT_ARCHIVE_FAILURE);
         }
     }
 
