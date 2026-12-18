@@ -8,7 +8,9 @@ import com.oreamo.authority.model.ActionCode;
 import com.oreamo.common.dto.RestResponse;
 import com.oreamo.core.security.Authorize;
 import com.oreamo.llm.model.LLMConfig;
+import com.oreamo.llm.model.LLMConfigArchive;
 import com.oreamo.llm.model.LLMConfigDefaultUpdate;
+import com.oreamo.llm.model.LLMConfigRestore;
 import com.oreamo.llm.model.LLMConfigSave;
 import com.oreamo.llm.model.LLMConfigUpdate;
 
@@ -57,6 +59,22 @@ public class LLMConfigController {
     public RestResponse<LLMConfig> putDefaultLLMConfig(@ModelAttribute LLMConfigDefaultUpdate llmConfigDefaultUpdate) {
         LLMConfig defaultLLMConfig = llmConfigService.changeDefaultLLMConfig(llmConfigDefaultUpdate);
         return RestResponse.ofSuccess(defaultLLMConfig);
+    }
+
+    @Operation(summary = "Put LLM Config Archive")
+    @PutMapping("/{llmKey}/archive")
+    @Authorize(actions = ActionCode.ACT_LLM_CONFIG_ARCHIVE)
+    public RestResponse<LLMConfig> putLLMConfigArchive(@ModelAttribute LLMConfigArchive llmConfigArchive) {
+        LLMConfig archivedLLMConfig = llmConfigService.archiveLLMConfig(llmConfigArchive);
+        return RestResponse.ofSuccess(archivedLLMConfig);
+    }
+
+    @Operation(summary = "Put LLM Config Restore")
+    @PutMapping("/{llmKey}/restore")
+    @Authorize(actions = ActionCode.ACT_LLM_CONFIG_RESTORE)
+    public RestResponse<LLMConfig> putLLMConfigRestore(@ModelAttribute LLMConfigRestore llmConfigRestore) {
+        LLMConfig restoredLLMConfig = llmConfigService.restoreLLMConfig(llmConfigRestore);
+        return RestResponse.ofSuccess(restoredLLMConfig);
     }
 
     @Operation(summary = "Post LLM Config Test")

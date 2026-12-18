@@ -47,6 +47,8 @@ VALUES ('ACT_MAIN_PAGE_ACCESS', 'Main Page Access', 'ACCESS', 'Allows access to 
      , ('ACT_LLM_CONFIG_READ', 'LLM Config Read', 'FUNCTION', 'Allows viewing the LLM settings.', 46)
      , ('ACT_LLM_CONFIG_CREATE', 'LLM Config Create', 'FUNCTION', 'Allows creating the LLM settings.', 47)
      , ('ACT_LLM_CONFIG_UPDATE', 'LLM Config Update', 'FUNCTION', 'Allows updating the LLM settings.', 48)
-     , ('ACT_LLM_CONFIG_DELETE', 'LLM Config Delete', 'FUNCTION', 'Allows deleting the LLM settings.', 49)
-     , ('ACT_LLM_CONFIG_SET_DEFAULT', 'LLM Config Set Default', 'FUNCTION', 'Allows changing the default LLM of each type.', 50)
-     , ('ACT_LLM_CONFIG_CONNECTION_TEST', 'LLM Config Connection Test', 'FUNCTION', 'Allows testing the connection to the LLM.', 51);
+     , ('ACT_LLM_CONFIG_ARCHIVE', 'LLM Config Archive', 'FUNCTION', 'Allows archiving the LLM settings, which disables them.', 49)
+     , ('ACT_LLM_CONFIG_RESTORE', 'LLM Config Restore', 'FUNCTION', 'Allows restoring the archived LLM settings.', 50)
+     , ('ACT_LLM_CONFIG_DELETE', 'LLM Config Delete', 'FUNCTION', 'Allows permanently deleting the LLM settings.', 51)
+     , ('ACT_LLM_CONFIG_SET_DEFAULT', 'LLM Config Set Default', 'FUNCTION', 'Allows changing the default LLM of each type.', 52)
+     , ('ACT_LLM_CONFIG_CONNECTION_TEST', 'LLM Config Connection Test', 'FUNCTION', 'Allows testing the connection to the LLM.', 53);

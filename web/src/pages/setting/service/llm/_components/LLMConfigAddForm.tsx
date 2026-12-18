@@ -8,7 +8,6 @@ import { useDataForm } from "@/components/data-form/hooks/useDataForm";
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
 import { useTranslate } from "@/hooks/useTranslate";
-import { DataStatus } from "@/models/common-model";
 import { LLMConfigSave } from "@/models/llm-config-model";
 import { LLMConfigFields } from "@/pages/setting/service/llm/_components/LLMConfigFields";
 import { useLLMConfigSave } from "@/resources/llm/useLLMConfigSave";
@@ -35,7 +34,6 @@ export function LLMConfigAddForm({ onClose }: LLMConfigAddFormProps) {
       llmProvider: "",
       llmModel: "",
       llmApiKey: "",
-      dataStatus: DataStatus.ENABLED,
     },
     onValid: (data) => {
       confirm({

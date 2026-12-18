@@ -38,9 +38,7 @@ public class LLMConfigUpdate extends OperationAuthor {
     @Size(max = 200, message = TranslationKey.LLM.Label.LLM_API_KEY)
     private String llmApiKey;
 
-    @Schema(description = "Data Status", example = "ENABLED")
-    @NotBlank(message = TranslationKey.Common.Label.DATA_STATUS)
-    @Pattern(regexp = "ENABLED|DISABLED", message = TranslationKey.Common.Label.DATA_STATUS)
+    @JsonIgnore
     private String dataStatus;
 
     @JsonIgnore
@@ -54,11 +52,11 @@ public class LLMConfigUpdate extends OperationAuthor {
         return llmConfigUpdate;
     }
 
-    public boolean isEnabled() {
-        return DataStatus.ofValue(dataStatus).isEnabled();
-    }
-
-    public boolean isDisabled() {
-        return DataStatus.ofValue(dataStatus).isDisabled();
+    public static LLMConfigUpdate ofDataStatus(String llmKey, DataStatus dataStatus, String author) {
+        LLMConfigUpdate llmConfigUpdate = new LLMConfigUpdate();
+        llmConfigUpdate.setLlmKey(llmKey);
+        llmConfigUpdate.setDataStatus(dataStatus.getValue());
+        llmConfigUpdate.setAuthor(author);
+        return llmConfigUpdate;
     }
 }

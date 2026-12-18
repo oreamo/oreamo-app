@@ -102,8 +102,8 @@ public class TranslationKey {
         public static class Message {
 
             public static final String LLM_DEFAULT_DELETE_FAILURE = "llm.message.LLM_DEFAULT_DELETE_FAILURE";
-            public static final String LLM_LAST_DELETE_FAILURE = "llm.message.LLM_LAST_DELETE_FAILURE";
-            public static final String LLM_DEFAULT_DISABLE_FAILURE = "llm.message.LLM_DEFAULT_DISABLE_FAILURE";
+            public static final String LLM_DEFAULT_ARCHIVE_FAILURE = "llm.message.LLM_DEFAULT_ARCHIVE_FAILURE";
+            public static final String LLM_ARCHIVED_FAILURE = "llm.message.LLM_ARCHIVED_FAILURE";
             public static final String LLM_DISABLED_DEFAULT_FAILURE = "llm.message.LLM_DISABLED_DEFAULT_FAILURE";
         }
     }

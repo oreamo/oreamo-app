@@ -43,9 +43,4 @@ public class LLMConfigSave extends OperationAuthor {
     @NotBlank(message = TranslationKey.LLM.Label.LLM_API_KEY)
     @Size(max = 200, message = TranslationKey.LLM.Label.LLM_API_KEY)
     private String llmApiKey;
-
-    @Schema(description = "Data Status", example = "ENABLED")
-    @NotBlank(message = TranslationKey.Common.Label.DATA_STATUS)
-    @Pattern(regexp = "ENABLED|DISABLED", message = TranslationKey.Common.Label.DATA_STATUS)
-    private String dataStatus;
 }

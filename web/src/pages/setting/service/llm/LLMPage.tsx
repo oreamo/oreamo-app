@@ -12,6 +12,7 @@ import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useAuthorization } from "@/hooks/useAuthorization";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
 import { useTranslate } from "@/hooks/useTranslate";
+import { DataStatus } from "@/models/common-model";
 import { PageLayout } from "@/pages/_components/PageLayout";
 import { LLMConfigAccordion } from "@/pages/setting/service/llm/_components/LLMConfigAccordion";
 import { LLMConfigAddForm } from "@/pages/setting/service/llm/_components/LLMConfigAddForm";
@@ -37,6 +38,12 @@ export function LLMPage() {
   if (isPending) return null;
 
   const hasCreateAction = hasAction(ACTION.ACT_LLM_CONFIG_CREATE);
+  const enabledLLMConfigs = llmConfigs?.filter((llmConfig) => {
+    return llmConfig.dataStatus === DataStatus.ENABLED;
+  });
+  const archivedLLMConfigs = llmConfigs?.filter((llmConfig) => {
+    return llmConfig.dataStatus === DataStatus.DISABLED;
+  });
   const defaultModels = getCodeOptions("LLM_TYPE").map((option) => {
     return {
       typeName: option.label,
@@ -83,7 +90,7 @@ export function LLMPage() {
         </Callout>
       )}
       <Accordion.Group>
-        {llmConfigs?.map((llmConfig) => {
+        {enabledLLMConfigs?.map((llmConfig) => {
           return (
             <LLMConfigAccordion key={llmConfig.llmKey} llmConfig={llmConfig} />
           );
@@ -102,9 +109,34 @@ export function LLMPage() {
           </Button>
         </StyledLLMPageContainer>
       )}
+      {!!archivedLLMConfigs?.length && (
+        <StyledLLMPageArchivedSection direction="column" gap={2}>
+          <Text weight="bold" color="secondary">
+            {translate(TRANSLATION_KEY.llm.label.LLM_ARCHIVED)}
+          </Text>
+          <Accordion.Group>
+            {archivedLLMConfigs.map((llmConfig) => {
+              return (
+                <LLMConfigAccordion
+                  key={llmConfig.llmKey}
+                  llmConfig={llmConfig}
+                />
+              );
+            })}
+          </Accordion.Group>
+        </StyledLLMPageArchivedSection>
+      )}
     </PageLayout>
   );
 }
+
+const StyledLLMPageArchivedSection = styled(Flex)({
+  opacity: 0.6,
+
+  "&:hover, &:focus-within": {
+    opacity: 1,
+  },
+});
 
 const StyledLLMPageContainer = styled(Flex)(({ theme }) => ({
   "& > button": {

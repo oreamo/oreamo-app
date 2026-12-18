@@ -22,7 +22,7 @@ export function LLMConfigFields({
   readonly = false,
   children,
 }: LLMConfigFieldsProps) {
-  const { getCodeOptions } = useCodeOptions(["LLM_PROVIDER", "DATA_STATUS"]);
+  const { getCodeOptions } = useCodeOptions(["LLM_PROVIDER"]);
   const { translate } = useTranslate();
 
   const apiKeyGuideKey = isRegistered
@@ -96,18 +96,6 @@ export function LLMConfigFields({
             {translate(apiKeyGuideKey)}
           </Text>
         </Flex>
-      </DetailForm.Item>
-      <DetailForm.Item
-        title={translate(TRANSLATION_KEY.common.label.DATA_STATUS)}
-        required
-      >
-        <SelectInputField<LLMConfigUpdate, "dataStatus">
-          name="dataStatus"
-          label={translate(TRANSLATION_KEY.common.label.DATA_STATUS)}
-          options={getCodeOptions("DATA_STATUS")}
-          required
-          readonly={readonly}
-        />
       </DetailForm.Item>
     </>
   );

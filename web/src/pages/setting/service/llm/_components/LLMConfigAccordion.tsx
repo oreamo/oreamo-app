@@ -5,7 +5,6 @@ import { Flex } from "@/components/common/layout/Flex";
 import { TRANSLATION_KEY } from "@/constants/translation-constant";
 import { useCodeOptions } from "@/hooks/useCodeOptions";
 import { useTranslate } from "@/hooks/useTranslate";
-import { DataStatus } from "@/models/common-model";
 import { LLMConfig } from "@/models/llm-config-model";
 import { LLMConfigForm } from "@/pages/setting/service/llm/_components/LLMConfigForm";
 
@@ -14,11 +13,7 @@ interface LLMConfigAccordionProps {
 }
 
 export function LLMConfigAccordion({ llmConfig }: LLMConfigAccordionProps) {
-  const { getCodeOptions } = useCodeOptions([
-    "LLM_TYPE",
-    "LLM_PROVIDER",
-    "DATA_STATUS",
-  ]);
+  const { getCodeOptions } = useCodeOptions(["LLM_TYPE", "LLM_PROVIDER"]);
   const { translate } = useTranslate();
 
   const typeName =
@@ -29,10 +24,6 @@ export function LLMConfigAccordion({ llmConfig }: LLMConfigAccordionProps) {
     getCodeOptions("LLM_PROVIDER").find(
       (option) => option.value === llmConfig.llmProvider,
     )?.label ?? llmConfig.llmProvider;
-  const statusName =
-    getCodeOptions("DATA_STATUS").find(
-      (option) => option.value === llmConfig.dataStatus,
-    )?.label ?? llmConfig.dataStatus;
 
   return (
     <Accordion>
@@ -54,9 +45,6 @@ export function LLMConfigAccordion({ llmConfig }: LLMConfigAccordionProps) {
               size="small"
               color="primary"
             />
-          )}
-          {llmConfig.dataStatus === DataStatus.DISABLED && (
-            <Chip label={statusName} size="small" />
           )}
         </Flex>
       </Accordion.Summary>

@@ -4,9 +4,12 @@ import java.util.List;
 
 import com.oreamo.common.cipher.SecretCipher;
 import com.oreamo.common.constant.TranslationKey;
+import com.oreamo.common.enums.DataStatus;
 import com.oreamo.common.exception.RestException;
 import com.oreamo.llm.model.LLMConfig;
+import com.oreamo.llm.model.LLMConfigArchive;
 import com.oreamo.llm.model.LLMConfigDefaultUpdate;
+import com.oreamo.llm.model.LLMConfigRestore;
 import com.oreamo.llm.model.LLMConfigSave;
 import com.oreamo.llm.model.LLMConfigSearch;
 import com.oreamo.llm.model.LLMConfigUpdate;
@@ -59,8 +62,8 @@ public class LLMConfigService {
     public LLMConfig updateLLMConfig(LLMConfigUpdate llmConfigUpdate) {
         LLMConfigSearch llmConfigSearch = LLMConfigSearch.ofLLMKey(llmConfigUpdate.getLlmKey());
         LLMConfig llmConfig = getLLMConfig(llmConfigSearch);
-        if (llmConfig.getIsDefault() && llmConfigUpdate.isDisabled()) {
-            throw new RestException(TranslationKey.LLM.Message.LLM_DEFAULT_DISABLE_FAILURE);
+        if (llmConfig.isDisabled()) {
+            throw new RestException(TranslationKey.LLM.Message.LLM_ARCHIVED_FAILURE);
         }
 
         llmConfigUpdate.setLlmModel(llmConfigUpdate.getLlmModel().strip());
@@ -100,8 +103,42 @@ public class LLMConfigService {
         return getLLMConfig(llmConfigSearch);
     }
 
+    @Transactional
+    public LLMConfig archiveLLMConfig(LLMConfigArchive llmConfigArchive) {
+        LLMConfigSearch llmConfigSearch = LLMConfigSearch.ofLLMKey(llmConfigArchive.getLlmKey());
+        LLMConfig llmConfig = getLLMConfig(llmConfigSearch);
+        if (llmConfig.getIsDefault()) {
+            throw new RestException(TranslationKey.LLM.Message.LLM_DEFAULT_ARCHIVE_FAILURE);
+        }
+
+        int updatedCount = llmConfigRepository.updateLLMConfig(LLMConfigUpdate.ofDataStatus(
+                llmConfigArchive.getLlmKey(), DataStatus.DISABLED, llmConfigArchive.getAuthor()));
+        if (updatedCount == 0) {
+            throw new RestException(TranslationKey.Common.Message.UPDATE_FAILURE);
+        }
+
+        return getLLMConfig(llmConfigSearch);
+    }
+
+    @Transactional
+    public LLMConfig restoreLLMConfig(LLMConfigRestore llmConfigRestore) {
+        LLMConfigSearch llmConfigSearch = LLMConfigSearch.ofLLMKey(llmConfigRestore.getLlmKey());
+        getLLMConfig(llmConfigSearch);
+
+        int updatedCount = llmConfigRepository.updateLLMConfig(LLMConfigUpdate.ofDataStatus(
+                llmConfigRestore.getLlmKey(), DataStatus.ENABLED, llmConfigRestore.getAuthor()));
+        if (updatedCount == 0) {
+            throw new RestException(TranslationKey.Common.Message.UPDATE_FAILURE);
+        }
+
+        return getLLMConfig(llmConfigSearch);
+    }
+
     public void testLLMConfig(String llmKey) {
         LLMConfig llmConfig = getLLMConfig(LLMConfigSearch.ofLLMKey(llmKey));
+        if (llmConfig.isDisabled()) {
+            throw new RestException(TranslationKey.LLM.Message.LLM_ARCHIVED_FAILURE);
+        }
         llmConfigClient.postLLMConfigTest(llmConfig.getLlmKey()).unwrap();
     }
 
@@ -109,13 +146,6 @@ public class LLMConfigService {
     public void deleteLLMConfig(String llmKey) {
         LLMConfigSearch llmConfigSearch = LLMConfigSearch.ofLLMKey(llmKey);
         LLMConfig llmConfig = getLLMConfig(llmConfigSearch);
-
-        boolean isLastOfType =
-                llmConfigRepository.selectLLMConfigs(LLMConfigSearch.ofLLMType(llmConfig.getLlmType())).stream()
-                        .allMatch(other -> other.getLlmKey().equals(llmKey));
-        if (isLastOfType) {
-            throw new RestException(TranslationKey.LLM.Message.LLM_LAST_DELETE_FAILURE);
-        }
 
         if (llmConfig.getIsDefault()) {
             throw new RestException(TranslationKey.LLM.Message.LLM_DEFAULT_DELETE_FAILURE);

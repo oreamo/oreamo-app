@@ -59,9 +59,8 @@
           , #{llmProvider}
           , #{llmModel}
           , #{llmApiKey}
-          , #{dataStatus} = 'ENABLED'
-            AND NOT EXISTS (SELECT 1 FROM TB_LLM_CONFIG WHERE LLM_TYPE = #{llmType} AND IS_DEFAULT = TRUE)
-          , #{dataStatus}
+          , NOT EXISTS (SELECT 1 FROM TB_LLM_CONFIG WHERE LLM_TYPE = #{llmType} AND IS_DEFAULT = TRUE)
+          , 'ENABLED'
           , #{author}
           , #{author}
         )
