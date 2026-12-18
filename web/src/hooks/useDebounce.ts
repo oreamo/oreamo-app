@@ -5,7 +5,7 @@ interface UseDebounceOptions {
 }
 
 export function useDebounce(options?: UseDebounceOptions) {
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const debounceDelayTime = options?.delayTime ?? 1000;
 

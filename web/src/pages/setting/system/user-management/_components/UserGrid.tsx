@@ -44,8 +44,13 @@ export function UserGrid({
   const { getCodeOptions: getOptions } = useCodeOptions(["DATA_STATUS"]);
   const { translate } = useTranslate();
 
-  const { hasAction } = useAuthorization();
-  const doesNotHaveWriteAction = !hasAction(ACTION.ACT_USER_WRITE);
+  const { hasAction, hasActions } = useAuthorization();
+  const hasWriteActions = hasActions([
+    ACTION.ACT_USER_CREATE,
+    ACTION.ACT_USER_UPDATE,
+    ACTION.ACT_USER_DELETE,
+  ]);
+  const hasPasswordResetAction = hasAction(ACTION.ACT_USER_PASSWORD_RESET);
 
   const { data: roleInfos = [] } = useRoleInfos();
 
@@ -128,7 +133,7 @@ export function UserGrid({
       <DataGrid<User>
         title={translate(TRANSLATION_KEY.user.label.USER)}
         visibleRowCount={10}
-        readonly={doesNotHaveWriteAction}
+        readonly={!hasWriteActions && !hasPasswordResetAction}
         rowData={rowData}
         columnDefs={[
           {
@@ -177,7 +182,9 @@ export function UserGrid({
             width: GRID_WIDTH.lg,
             context: {
               align: "center",
-              visible: ({ gridMode }) => gridMode === "edit",
+              visible: ({ gridMode }) => {
+                return gridMode === "edit" && hasPasswordResetAction;
+              },
               cell: {
                 type: "button",
                 label: translate(TRANSLATION_KEY.common.label.RESET),
@@ -262,7 +269,7 @@ export function UserGrid({
         <UserDialog
           open={openUserDialog}
           userValue={detailUserTarget}
-          readonly={doesNotHaveWriteAction}
+          readonly={!hasWriteActions}
           onClose={handleCloseUserDialog}
         />
       )}

@@ -147,7 +147,7 @@ export function PasswordChangeForm({
           <DataForm.Column span>
             <Button
               type="button"
-              variant="outlined"
+              status="cancel"
               size="large"
               fullWidth
               onClick={handleCancelClick}
@@ -156,7 +156,7 @@ export function PasswordChangeForm({
             </Button>
             <Button
               type="button"
-              variant="contained"
+              status="submit"
               size="large"
               fullWidth
               onClick={handleSubmit}

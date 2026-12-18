@@ -34,7 +34,7 @@ public class TranslationController {
 
     @Operation(summary = "Get Translations")
     @GetMapping
-    @Authorize(action = ActionCode.ACT_TRANSLATION_READ)
+    @Authorize(actions = ActionCode.ACT_TRANSLATION_READ)
     public RestResponse<PageResponse<Translation>> getTranslations(
             @ModelAttribute TranslationSearch translationSearch) {
         Page<Translation> translations = translationService.getTranslations(translationSearch);
@@ -50,7 +50,7 @@ public class TranslationController {
 
     @Operation(summary = "Post Translation")
     @PostMapping
-    @Authorize(action = ActionCode.ACT_TRANSLATION_WRITE)
+    @Authorize(actions = ActionCode.ACT_TRANSLATION_CREATE)
     public RestResponse<Translation> postTranslation(@Valid @RequestBody TranslationSave translationSave) {
         Translation createdTranslation = translationService.saveTranslation(translationSave);
         return RestResponse.ofSuccess(createdTranslation);
@@ -58,7 +58,7 @@ public class TranslationController {
 
     @Operation(summary = "Put Translation")
     @PutMapping("/{translationCode}")
-    @Authorize(action = ActionCode.ACT_TRANSLATION_WRITE)
+    @Authorize(actions = ActionCode.ACT_TRANSLATION_UPDATE)
     public RestResponse<Translation> putTranslation(@Valid @RequestBody TranslationUpdate translationUpdate) {
         Translation updatedTranslation = translationService.updateTranslation(translationUpdate);
         return RestResponse.ofSuccess(updatedTranslation);
@@ -66,7 +66,7 @@ public class TranslationController {
 
     @Operation(summary = "Delete Translation")
     @DeleteMapping("/{translationCode}")
-    @Authorize(action = ActionCode.ACT_TRANSLATION_WRITE)
+    @Authorize(actions = ActionCode.ACT_TRANSLATION_DELETE)
     public RestResponse<Boolean> deleteTranslation(@Valid @RequestBody TranslationDelete translationDelete) {
         translationService.deleteTranslation(translationDelete);
         return RestResponse.ofSuccess(true);
@@ -74,8 +74,13 @@ public class TranslationController {
 
     @Operation(summary = "Operate Translations")
     @PostMapping("/operation")
-    @Authorize(action = ActionCode.ACT_TRANSLATION_WRITE)
-    public RestResponse<Boolean> operationTranslations(@Valid @RequestBody TranslationOperation translationOperation) {
+    @Authorize(
+            actions = {
+                ActionCode.ACT_TRANSLATION_CREATE,
+                ActionCode.ACT_TRANSLATION_UPDATE,
+                ActionCode.ACT_TRANSLATION_DELETE
+            })
+    public RestResponse<Boolean> operateTranslations(@Valid @RequestBody TranslationOperation translationOperation) {
         translationService.operateTranslations(translationOperation);
         return RestResponse.ofSuccess(true);
     }

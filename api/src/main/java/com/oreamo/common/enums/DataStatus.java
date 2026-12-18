@@ -18,4 +18,8 @@ public enum DataStatus implements ValueEnum {
     public boolean isEnabled() {
         return this.equals(ENABLED);
     }
+
+    public boolean isDisabled() {
+        return this.equals(DISABLED);
+    }
 }

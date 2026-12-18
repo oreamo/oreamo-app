@@ -18,7 +18,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class RoleUpdate extends OperationAuthor {
 
-    @Schema(description = "Role Code", example = "ROLE_USER")
+    @Schema(description = "Role Code", example = "ROLE_PROJECT_DEVELOPER")
     @NotBlank(message = TranslationKey.Authority.Label.ROLE_CODE)
     private String roleCode;
 

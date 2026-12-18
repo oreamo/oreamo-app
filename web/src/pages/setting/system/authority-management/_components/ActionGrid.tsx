@@ -38,8 +38,12 @@ export function ActionGrid({
     useCodeOptions(["DATA_STATUS", "ACTION_TYPE"]);
   const { translate } = useTranslate();
 
-  const { hasAction } = useAuthorization();
-  const doesNotHaveWriteAction = !hasAction(ACTION.ACT_ACTION_WRITE);
+  const { hasActions } = useAuthorization();
+  const hasWriteActions = hasActions([
+    ACTION.ACT_ACTION_CREATE,
+    ACTION.ACT_ACTION_UPDATE,
+    ACTION.ACT_ACTION_DELETE,
+  ]);
 
   const { mutate: operateActions } = useActionOperation();
 
@@ -92,7 +96,7 @@ export function ActionGrid({
         gridId="action-grid"
         title={translate(TRANSLATION_KEY.authority.label.ACTION)}
         grow
-        readonly={doesNotHaveWriteAction}
+        readonly={!hasWriteActions}
         rowData={rowData}
         columnDefs={[
           {
@@ -219,7 +223,7 @@ export function ActionGrid({
         <ActionDialog
           open={openActionDialog}
           actionValue={editActionTarget}
-          readonly={doesNotHaveWriteAction}
+          readonly={!hasWriteActions}
           onClose={handleCloseActionDialog}
         />
       )}

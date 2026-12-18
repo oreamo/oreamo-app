@@ -34,7 +34,7 @@ export function UserProfile() {
   const isSidebarOpen = useSidebarOpen();
   const { setOpen: setSidebarOpen } = useSidebarActions();
 
-  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const [anchorEl, setAnchorEl] = useState<HTMLElement>();
 
   const { isDesktop } = useMedia();
   const { translate } = useTranslate();
@@ -47,11 +47,11 @@ export function UserProfile() {
   };
 
   const handleDropdownClose = () => {
-    setAnchorEl(null);
+    setAnchorEl(undefined);
   };
 
   const handleEditProfileClick = () => {
-    setAnchorEl(null);
+    setAnchorEl(undefined);
     navigate(ROUTE.SETTING.USER_SETTING.PROFILE.URL);
   };
 
@@ -70,7 +70,7 @@ export function UserProfile() {
   };
 
   const handleLogoutClick = () => {
-    setAnchorEl(null);
+    setAnchorEl(undefined);
 
     logout(undefined, {
       onSuccess: () => {

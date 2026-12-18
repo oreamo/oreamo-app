@@ -51,7 +51,7 @@ export function DateRangeInput({
   const [internalValue, setInternalValue] = useState<DateRangeValue>(
     value ?? [undefined, undefined],
   );
-  const [containerEl, setContainerEl] = useState<HTMLDivElement | null>(null);
+  const [containerEl, setContainerEl] = useState<HTMLDivElement>();
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [rangePosition, setRangePosition] =
     useState<DateRangePosition>("start");
@@ -113,6 +113,10 @@ export function DateRangeInput({
     if (nextValue[0] === value?.[0] && nextValue[1] === value?.[1]) return;
 
     onChange?.(nextValue);
+  };
+
+  const handleContainerRef = (element: HTMLDivElement | null) => {
+    setContainerEl(element ?? undefined);
   };
 
   const handleCalendarOpen = () => {
@@ -210,7 +214,7 @@ export function DateRangeInput({
   ];
 
   return (
-    <StyledDateRangeInputContainer ref={setContainerEl} onBlur={handleBlur}>
+    <StyledDateRangeInputContainer ref={handleContainerRef} onBlur={handleBlur}>
       <TextInput
         value={formatRange()}
         label={label}

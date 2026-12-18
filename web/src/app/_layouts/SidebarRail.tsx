@@ -21,7 +21,7 @@ export function SidebarRail({ menus, onMenuClick }: SidebarRailProps) {
   const [subMenuFlyout, setSubMenuFlyout] = useState<{
     anchorEl: HTMLElement;
     menu: MenuTreeNode;
-  } | null>(null);
+  }>();
 
   const hasSubMenus = (menu: MenuTreeNode) => {
     return (menu.subMenus?.length ?? 0) > 0;
@@ -38,7 +38,7 @@ export function SidebarRail({ menus, onMenuClick }: SidebarRailProps) {
     menu: MenuTreeNode,
   ) => {
     if (!hasSubMenus(menu)) {
-      setSubMenuFlyout(null);
+      setSubMenuFlyout(undefined);
       return;
     }
 
@@ -58,7 +58,7 @@ export function SidebarRail({ menus, onMenuClick }: SidebarRailProps) {
   };
 
   const handleFlyoutClose = () => {
-    setSubMenuFlyout(null);
+    setSubMenuFlyout(undefined);
   };
 
   const handleFlyoutMenuClick = (menu: MenuTreeNode) => {

@@ -1,4 +1,4 @@
-INFRA := postgres redis localstack
+INFRA := postgres redis localstack litellm
 SERVICE := web api agent
 
 .PHONY: init up down lint lint-fix format format-fix build run stop logs status server help infra service open close $(INFRA) $(SERVICE)
@@ -53,7 +53,7 @@ help:
 	@echo "  run          Run the services directly in the background  (web, api, agent)"
 	@echo "  stop         Stop the services run directly               (web, api, agent)"
 	@echo "  logs         Show the logs of the containers              (web, api, agent)"
-	@echo "  status       Show whether the targets are running         (web, api, agent, postgres, redis, localstack, service, infra)"
+	@echo "  status       Show whether the targets are running         (web, api, agent, postgres, redis, localstack, litellm, service, infra)"
 	@echo "  build        Build the services                           (web, api, agent)"
 	@echo "  lint         Check lint                                   (web, agent)"
 	@echo "  lint-fix     Fix lint                                     (web, agent)"

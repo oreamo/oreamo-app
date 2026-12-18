@@ -14,13 +14,13 @@ export function useToggleIndicatorEffect({
   containerRef,
   value,
 }: UseToggleIndicatorEffectOptions) {
-  const [rect, setRect] = useState<IndicatorRect | null>(null);
+  const [rect, setRect] = useState<IndicatorRect>();
 
   useLayoutEffect(() => {
     const container = containerRef.current;
     const selectedButton = value
       ? container?.querySelector<HTMLElement>(`[data-value="${value}"]`)
-      : null;
+      : undefined;
 
     if (!selectedButton) {
       return;
@@ -40,6 +40,6 @@ export function useToggleIndicatorEffect({
   }, [containerRef, value]);
 
   return {
-    rect: value ? rect : null,
+    rect: value ? rect : undefined,
   };
 }

@@ -1,5 +1,6 @@
 package com.oreamo.core.security;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -47,8 +48,8 @@ public class AuthorizeAspect {
 
         List<RoleAction> roleActions = actionService.getRoleActions(ActionsSearch.ofEnabledRoleCode(roleCode));
 
-        boolean isNotAuthorized =
-                roleActions.stream().noneMatch(roleAction -> roleAction.isGranted(authorize.action()));
+        boolean isNotAuthorized = Arrays.stream(authorize.actions())
+                .anyMatch(actionCode -> roleActions.stream().noneMatch(roleAction -> roleAction.isGranted(actionCode)));
         if (isNotAuthorized) {
             throw new AccessDeniedException(AUTHORIZATION_FAILURE_MESSAGE);
         }

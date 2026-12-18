@@ -60,12 +60,12 @@ export function PasswordChangeModal({
       size="small"
       actions={[
         {
-          variant: "outlined",
+          status: "cancel",
           label: translate(TRANSLATION_KEY.common.label.CANCEL),
           onClick: handleClose,
         },
         {
-          variant: "contained",
+          status: "submit",
           label: translate(TRANSLATION_KEY.common.label.SAVE),
           onClick: handleSubmit,
         },

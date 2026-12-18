@@ -40,7 +40,7 @@ public class UserSave extends OperationAuthor {
     @Schema(description = "Password (initial password is used when empty)")
     private String password;
 
-    @Schema(description = "Role Code", example = "ROLE_USER")
+    @Schema(description = "Role Code", example = "ROLE_PROJECT_DEVELOPER")
     @NotBlank(message = TranslationKey.Authority.Label.ROLE)
     private String roleCode;
 

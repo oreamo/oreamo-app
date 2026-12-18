@@ -14,7 +14,7 @@ import lombok.Getter;
 @Schema(description = "user Information")
 public class SessionUserInfo {
 
-    @Schema(description = "Username", example = "oreamo-admin")
+    @Schema(description = "Username", example = "oreamo-service")
     private String username;
 
     @Schema(description = "Name", example = "Admin")
@@ -23,7 +23,7 @@ public class SessionUserInfo {
     @Schema(description = "Email", example = "user@example.com")
     private String email;
 
-    @Schema(description = "Role Code", example = "ROLE_ADMIN")
+    @Schema(description = "Role Code", example = "ROLE_SERVICE_ADMIN")
     private String roleCode;
 
     @Schema(description = "Role Actions")

@@ -16,7 +16,7 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 public class ActionsSearch extends Pagination {
 
-    @Schema(description = "Role Code", example = "ROLE_ADMIN")
+    @Schema(description = "Role Code", example = "ROLE_SERVICE_ADMIN")
     private String roleCode;
 
     @Schema(description = "Data Status", example = "ENABLED")

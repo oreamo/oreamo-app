@@ -41,8 +41,12 @@ export function RoleGrid({
     useCodeOptions(["DATA_STATUS"]);
   const { translate } = useTranslate();
 
-  const { hasAction } = useAuthorization();
-  const doesNotHaveWriteAction = !hasAction(ACTION.ACT_ROLE_WRITE);
+  const { hasActions } = useAuthorization();
+  const hasWriteActions = hasActions([
+    ACTION.ACT_ROLE_CREATE,
+    ACTION.ACT_ROLE_UPDATE,
+    ACTION.ACT_ROLE_DELETE,
+  ]);
 
   const { mutate: operateRoles } = useRoleOperation();
 
@@ -99,7 +103,7 @@ export function RoleGrid({
         childGridIds={["action-grid"]}
         title={translate(TRANSLATION_KEY.authority.label.ROLE)}
         grow
-        readonly={doesNotHaveWriteAction}
+        readonly={!hasWriteActions}
         rowData={rowData}
         columnDefs={[
           {
@@ -202,7 +206,7 @@ export function RoleGrid({
         <RoleDialog
           open={openRoleDialog}
           roleValue={editRoleTarget}
-          readonly={doesNotHaveWriteAction}
+          readonly={!hasWriteActions}
           onClose={handleCloseRoleDialog}
         />
       )}

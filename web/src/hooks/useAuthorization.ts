@@ -28,6 +28,10 @@ export function useAuthorization() {
     );
   };
 
+  const hasActions = (actionCodes: string[]) => {
+    return actionCodes.every((actionCode) => hasAction(actionCode));
+  };
+
   const currentMenuId = matchedMenuIds[matchedMenuIds.length - 1];
   const isAuthorizedMenu = validateAuthorization(currentMenuId);
 
@@ -36,5 +40,6 @@ export function useAuthorization() {
     isReadyToAuthorize: !isMenuTreePending && !isUserInfoPending,
     validateAuthorization,
     hasAction,
+    hasActions,
   };
 }

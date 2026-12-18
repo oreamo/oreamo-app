@@ -199,7 +199,7 @@ public class MenuService {
         MenuSearch parentMenuSearch = MenuSearch.ofMenuId(parentMenuId);
         Menu parentMenu = getMenu(parentMenuSearch);
 
-        if (!parentMenu.isEnabled()) {
+        if (parentMenu.isDisabled()) {
             throw new RestException(TranslationKey.Menu.Message.MENU_ENABLE_FAILURE_BY_DISABLED_PARENT_MENU);
         }
     }

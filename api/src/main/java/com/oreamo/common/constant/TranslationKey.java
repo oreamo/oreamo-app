@@ -88,6 +88,26 @@ public class TranslationKey {
         }
     }
 
+    public static class LLM {
+
+        public static class Label {
+
+            public static final String LLM_KEY = "llm.label.LLM_KEY";
+            public static final String LLM_TYPE = "llm.label.LLM_TYPE";
+            public static final String LLM_PROVIDER = "llm.label.LLM_PROVIDER";
+            public static final String LLM_MODEL = "llm.label.LLM_MODEL";
+            public static final String LLM_API_KEY = "llm.label.LLM_API_KEY";
+        }
+
+        public static class Message {
+
+            public static final String LLM_DEFAULT_DELETE_FAILURE = "llm.message.LLM_DEFAULT_DELETE_FAILURE";
+            public static final String LLM_DEFAULT_ARCHIVE_FAILURE = "llm.message.LLM_DEFAULT_ARCHIVE_FAILURE";
+            public static final String LLM_ARCHIVED_FAILURE = "llm.message.LLM_ARCHIVED_FAILURE";
+            public static final String LLM_DISABLED_DEFAULT_FAILURE = "llm.message.LLM_DISABLED_DEFAULT_FAILURE";
+        }
+    }
+
     public static class Menu {
 
         public static class Label {

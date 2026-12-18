@@ -60,10 +60,10 @@ export function ErrorContent({
         {description}
       </Text>
       <StyledErrorContentWrapper gap={1}>
-        <Button variant="outlined" onClick={handleGoHomeClick}>
+        <Button onClick={handleGoHomeClick}>
           {translate(TRANSLATION_KEY.common.label.HOME)}
         </Button>
-        <Button variant="outlined" onClick={handleReloadClick}>
+        <Button onClick={handleReloadClick}>
           {translate(TRANSLATION_KEY.common.label.RELOAD)}
         </Button>
         {actions}

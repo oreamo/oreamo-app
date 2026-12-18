@@ -2,6 +2,8 @@ package com.oreamo.common.dto;
 
 import java.util.List;
 
+import com.oreamo.common.exception.RestException;
+
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import lombok.*;
@@ -39,6 +41,15 @@ public class RestResponse<T> {
                     .failureLabelKeys(List.of(failureLabelKeys))
                     .build();
         }
+    }
+
+    public T unwrap() {
+        if (!succeed) {
+            throw new RestException(
+                    failure.getFailureMessageKey(),
+                    failure.getFailureLabelKeys().toArray(String[]::new));
+        }
+        return data;
     }
 
     public static <T> RestResponse<T> ofSuccess(T data) {

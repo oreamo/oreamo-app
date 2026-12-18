@@ -12,17 +12,6 @@ export interface DataFormProps<TFieldValues extends FieldValues> {
   onEnter?: () => void;
 }
 
-interface DataFormRowProps {
-  children: ReactNode;
-}
-
-interface DataFormColumnProps {
-  span?: boolean;
-  action?: boolean;
-  direction?: "row" | "column";
-  children: ReactNode;
-}
-
 export function DataForm<TFieldValues extends FieldValues>({
   form,
   children,
@@ -44,8 +33,19 @@ export function DataForm<TFieldValues extends FieldValues>({
   );
 }
 
+interface DataFormRowProps {
+  children: ReactNode;
+}
+
 function DataFormRow({ children }: DataFormRowProps) {
   return <StyledDataFormWrapper gap={3}>{children}</StyledDataFormWrapper>;
+}
+
+interface DataFormColumnProps {
+  span?: boolean;
+  action?: boolean;
+  direction?: "row" | "column";
+  children: ReactNode;
 }
 
 function DataFormColumn({

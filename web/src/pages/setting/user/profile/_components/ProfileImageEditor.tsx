@@ -27,7 +27,7 @@ export function ProfileImageEditor({ userInfo }: ProfileImageEditorProps) {
 
   const toast = useSystemToast();
 
-  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const [anchorEl, setAnchorEl] = useState<HTMLElement>();
 
   const { translate } = useTranslate();
 
@@ -40,11 +40,11 @@ export function ProfileImageEditor({ userInfo }: ProfileImageEditorProps) {
   };
 
   const handleDropdownClose = () => {
-    setAnchorEl(null);
+    setAnchorEl(undefined);
   };
 
   const handleUploadClick = () => {
-    setAnchorEl(null);
+    setAnchorEl(undefined);
     fileInputRef.current?.click();
   };
 
@@ -78,7 +78,7 @@ export function ProfileImageEditor({ userInfo }: ProfileImageEditorProps) {
   };
 
   const handleRemoveClick = () => {
-    setAnchorEl(null);
+    setAnchorEl(undefined);
 
     if (!userInfo.profileImageFileGroupId) return;
 

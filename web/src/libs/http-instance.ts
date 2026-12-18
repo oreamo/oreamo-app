@@ -15,7 +15,7 @@ export const httpInstance = axios.create({
   withCredentials: true,
 });
 
-let refreshPromise: Promise<unknown> | null = null;
+let refreshPromise: Promise<unknown> | undefined;
 
 httpInstance.interceptors.response.use(
   (response) => response,
@@ -37,7 +37,7 @@ httpInstance.interceptors.response.use(
     }
 
     refreshPromise ??= httpInstance.put("/session/refresh").finally(() => {
-      refreshPromise = null;
+      refreshPromise = undefined;
     });
 
     try {

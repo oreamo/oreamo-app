@@ -21,6 +21,8 @@ spring:
 app:
   client:
     base-url: http://localhost:3000
+  llm:
+    api-key-secret: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
   agent:
     base-url: http://localhost:8000
     server-key: ${OREAMO_SERVER_KEY:OREAMO_SERVER_KEY}

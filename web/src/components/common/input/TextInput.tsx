@@ -20,6 +20,7 @@ export interface TextInputProps {
   startAdornment?: ReactNode;
   endAdornment?: ReactNode;
   maxLength?: number;
+  format?: (value: string) => string;
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
   onKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void;
   onClick?: () => void;
@@ -41,6 +42,7 @@ export function TextInput({
   startAdornment,
   endAdornment,
   maxLength,
+  format,
   onChange,
   onKeyDown,
   onClick,
@@ -49,6 +51,18 @@ export function TextInput({
 }: TextInputProps) {
   const { scrollFadeRef } = useScrollFadeEffect<HTMLInputElement>({ value });
   const handleRef = useForkRef(ref, scrollFadeRef);
+
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    if (format) {
+      const input = event.target;
+      const cursor = input.selectionEnd ?? input.value.length;
+      const formattedCursor = format(input.value.slice(0, cursor)).length;
+      input.value = format(input.value);
+      input.setSelectionRange(formattedCursor, formattedCursor);
+    }
+
+    onChange?.(event);
+  };
 
   return (
     <TextField
@@ -78,7 +92,7 @@ export function TextInput({
           readOnly: disableEditing || readonly,
         },
       }}
-      onChange={onChange}
+      onChange={handleChange}
       onKeyDown={onKeyDown}
       onFocus={onFocus}
       onBlur={onBlur}

@@ -35,7 +35,7 @@ public class ActionController {
 
     @Operation(summary = "Get Actions")
     @GetMapping
-    @Authorize(action = ActionCode.ACT_ACTION_READ)
+    @Authorize(actions = ActionCode.ACT_ACTION_READ)
     public RestResponse<PageResponse<Action>> getActions(@ModelAttribute ActionsSearch actionsSearch) {
         Page<Action> actions = actionService.getActions(actionsSearch);
         return RestResponse.ofSuccess(PageResponse.ofPage(actions));
@@ -52,7 +52,7 @@ public class ActionController {
 
     @Operation(summary = "Get Action")
     @GetMapping("/{actionCode}")
-    @Authorize(action = ActionCode.ACT_ACTION_READ)
+    @Authorize(actions = ActionCode.ACT_ACTION_READ)
     public RestResponse<Action> getAction(@ModelAttribute ActionSearch actionSearch) {
         Action foundAction = actionService.getAction(actionSearch);
         return RestResponse.ofSuccess(foundAction);
@@ -60,7 +60,7 @@ public class ActionController {
 
     @Operation(summary = "Post Action")
     @PostMapping
-    @Authorize(action = ActionCode.ACT_ACTION_WRITE)
+    @Authorize(actions = ActionCode.ACT_ACTION_CREATE)
     public RestResponse<Action> postAction(@Valid @RequestBody ActionSave actionSave) {
         Action createdAction = actionService.saveAction(actionSave);
         return RestResponse.ofSuccess(createdAction);
@@ -68,7 +68,7 @@ public class ActionController {
 
     @Operation(summary = "Put Action")
     @PutMapping("/{actionCode}")
-    @Authorize(action = ActionCode.ACT_ACTION_WRITE)
+    @Authorize(actions = ActionCode.ACT_ACTION_UPDATE)
     public RestResponse<Void> putAction(@Valid @RequestBody ActionUpdate actionUpdate) {
         actionService.updateAction(actionUpdate);
         return RestResponse.ofSuccess(null);
@@ -76,7 +76,7 @@ public class ActionController {
 
     @Operation(summary = "Delete Action")
     @DeleteMapping("/{actionCode}")
-    @Authorize(action = ActionCode.ACT_ACTION_WRITE)
+    @Authorize(actions = ActionCode.ACT_ACTION_DELETE)
     public RestResponse<Boolean> deleteAction(@Valid @RequestBody ActionDelete actionDelete) {
         actionService.deleteAction(actionDelete);
         return RestResponse.ofSuccess(true);
@@ -84,8 +84,8 @@ public class ActionController {
 
     @Operation(summary = "Operate Actions")
     @PostMapping("/operation")
-    @Authorize(action = ActionCode.ACT_ACTION_WRITE)
-    public RestResponse<Boolean> operationActions(@Valid @RequestBody ActionOperation actionOperation) {
+    @Authorize(actions = {ActionCode.ACT_ACTION_CREATE, ActionCode.ACT_ACTION_UPDATE, ActionCode.ACT_ACTION_DELETE})
+    public RestResponse<Boolean> operateActions(@Valid @RequestBody ActionOperation actionOperation) {
         actionService.operateActions(actionOperation);
         return RestResponse.ofSuccess(true);
     }
