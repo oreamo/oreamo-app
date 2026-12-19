@@ -5,10 +5,10 @@
 - These are global Claude Code rules.
 - Has priority to any other Claude Code rules.
 
-### Application
+### Workspace
 
-- This repository is the root of the Oreamo application, which composes `web/`, `api/` and `agent/` into one application.
-- This repository is a monorepo of all services. Run git operations at the repository root.
+- This repository is a workspace for the Oreamo services: `web/`, `api/` and `agent/`.
+- Run git operations at the repository root.
 
 ### Rules
 

@@ -16,7 +16,7 @@ require_command "make"
 require_command "pnpm"
 require_command "uv"
 
-echo "oreamo-app: installing"
+echo "oreamo-workspace: installing"
 pnpm --dir "$root" install
 
 echo "web: installing"

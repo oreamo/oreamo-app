@@ -39,14 +39,14 @@ services:
     volumes:
       - ./litellm/config.yaml:/app/config.yaml:ro
   web:
-    image: ghcr.io/oreamo/oreamo-app-web:${OREAMO_VERSION}
+    image: ghcr.io/oreamo/oreamo-workspace-web:${OREAMO_VERSION}
     restart: unless-stopped
     ports:
       - "${WEB_PORT}:3000"
     environment:
       API_URL: ${API_URL}
   api:
-    image: ghcr.io/oreamo/oreamo-app-api:${OREAMO_VERSION}
+    image: ghcr.io/oreamo/oreamo-workspace-api:${OREAMO_VERSION}
     restart: unless-stopped
     ports:
       - "${API_PORT}:8080"
@@ -72,7 +72,7 @@ services:
       postgres:
         condition: service_healthy
   agent:
-    image: ghcr.io/oreamo/oreamo-app-agent:${OREAMO_VERSION}
+    image: ghcr.io/oreamo/oreamo-workspace-agent:${OREAMO_VERSION}
     restart: unless-stopped
     environment:
       DB_HOST: postgres

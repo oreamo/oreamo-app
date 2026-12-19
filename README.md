@@ -1,6 +1,6 @@
-# Oreamo Application
+# Oreamo Workspace
 
-Monorepo of the Oreamo services and their shared configuration.
+Workspace for developing the Oreamo services and their shared configuration.
 
 ## Services
 
@@ -10,9 +10,9 @@ Monorepo of the Oreamo services and their shared configuration.
 | `api/`    | API server (Spring Boot, MyBatis, PostgreSQL)  |
 | `agent/`  | Agent server (FastAPI, SQLAlchemy, PostgreSQL) |
 
-All services are managed in this repository as a monorepo.
+All services are developed together in this workspace.
 
-## Start Application
+## Start Services
 
 The commands run with `make` on macOS and Linux. On Windows, run them in WSL2 (Ubuntu).
 
