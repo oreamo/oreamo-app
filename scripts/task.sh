@@ -248,7 +248,7 @@ render() {
     fi
   done
 
-  printf "\033[Koreamo-app  \033[${color}m%s\033[90m%s\033[0m %5s %6s\n" \
+  printf "\033[Koreamo-workspace  \033[${color}m%s\033[90m%s\033[0m %5s %6s\n" \
     "$fill" "$rest" "$count/${#targets[@]}" "$(seconds $((last - start)))"
   printf "%s" "$lines"
 }

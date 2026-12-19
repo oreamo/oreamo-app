@@ -1,4 +1,4 @@
-name: oreamo-app
+name: oreamo-workspace
 
 services:
   postgres:
@@ -43,7 +43,7 @@ services:
       - ./agent/docker/litellm/config.yaml:/app/config.yaml:ro
   web:
     container_name: oreamo-web
-    image: oreamo-app-web:1.0.0
+    image: oreamo-workspace-web:1.0.0
     build: ./web
     ports:
       - "3000:3000"
@@ -51,7 +51,7 @@ services:
       API_URL: http://localhost:8080
   api:
     container_name: oreamo-api
-    image: oreamo-app-api:1.0.0
+    image: oreamo-workspace-api:1.0.0
     build: ./api
     ports:
       - "8080:8080"
@@ -78,7 +78,7 @@ services:
         condition: service_healthy
   agent:
     container_name: oreamo-agent
-    image: oreamo-app-agent:1.0.0
+    image: oreamo-workspace-agent:1.0.0
     build: ./agent
     ports:
       - "8000:8000"
